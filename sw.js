@@ -1,5 +1,5 @@
 // Service Worker for Ramesh Wedding DJ Pro Console (Network-First Strategy)
-const CACHE_NAME = 'wedding-dj-cache-v6';
+const CACHE_NAME = 'wedding-dj-cache-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Never intercept API calls, media files, or byte ranges
-  if (url.pathname.startsWith('/api/') || e.request.headers.has('range') || e.request.url.includes('.webm') || e.request.url.includes('.m4a')) {
+  if (url.pathname.startsWith('/api/') || e.request.headers.has('range') || e.request.url.includes('.webm') || e.request.url.includes('.m4a') || e.request.url.includes('.mp3') || e.request.url.includes('.wav')) {
     return;
   }
 
