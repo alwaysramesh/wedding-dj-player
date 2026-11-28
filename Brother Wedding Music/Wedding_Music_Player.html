@@ -225,67 +225,6 @@
             box-shadow: 0 0 8px rgba(244, 63, 94, 0.6);
         }
 
-        /* Live Crowd Request Alert Banner */
-        .crowd-alert-banner {
-            background: linear-gradient(90deg, #1c1505, #291e08, #1c1505);
-            border-bottom: 2px solid var(--gold);
-            padding: 10px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.25);
-            animation: slide-down 0.3s ease;
-            position: relative;
-            z-index: 99;
-        }
-        @keyframes slide-down {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .alert-content {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: #fff;
-        }
-        .alert-pulse {
-            font-size: 18px;
-            animation: bounce 1s infinite alternate;
-        }
-        @keyframes bounce {
-            from { transform: scale(1); }
-            to { transform: scale(1.25); }
-        }
-        .alert-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-alert-act {
-            border: none;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .btn-alert-act.play {
-            background: var(--gold);
-            color: #080a10;
-        }
-        .btn-alert-act.queue {
-            background: rgba(255, 255, 255, 0.15);
-            color: #fff;
-        }
-        .btn-alert-act.close {
-            background: none;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
         /* Language Quick Carousel (Mobile & Desktop) */
         .lang-carousel {
             height: 40px;
@@ -1102,30 +1041,6 @@
         .remote-duck-bar.active {
             background: var(--neon-red);
             box-shadow: 0 0 20px rgba(244, 63, 94, 0.6);
-        }
-
-        /* Crowd Request Kiosk View */
-        .crowd-kiosk-view {
-            display: none;
-            flex-direction: column;
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            max-width: 600px;
-            margin: 0 auto;
-            width: 100%;
-            gap: 14px;
-            padding-bottom: calc(90px + var(--safe-bottom));
-        }
-        .crowd-kiosk-view.active {
-            display: flex;
-        }
-        .kiosk-welcome-banner {
-            background: linear-gradient(135deg, #1c1503, #2e2005);
-            border: 1px solid var(--border-gold);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            text-align: center;
         }
 
         /* Mobile Bottom Nav Bar (<768px) */
@@ -2694,17 +2609,6 @@
             box-shadow: 0 0 14px var(--gold-glow);
         }
 
-        /* ---------- Crowd alert banner ---------- */
-        .crowd-alert-banner {
-            flex-shrink: 0;
-            flex-wrap: wrap;
-        }
-        .btn-alert-act.dismiss {
-            background: none;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
         /* ---------- Main scroll area ---------- */
         .app-main-container {
             position: relative;
@@ -2720,8 +2624,7 @@
         .stage-area,
         .dj-deck-view,
         .manager-view,
-        .favs-view,
-        .crowd-kiosk-view {
+        .favs-view {
             flex: none;
             overflow: visible;
             padding-bottom: 14px;
@@ -2905,13 +2808,6 @@
             flex-shrink: 0;
         }
 
-        /* ---------- Kiosk ---------- */
-        .kiosk-header { margin-bottom: 14px; }
-        .kiosk-songs-list {
-            display: flex;
-            flex-direction: column;
-        }
-
         /* ---------- DJ deck FX pads ---------- */
         .fx-pads-grid {
             display: grid;
@@ -3093,7 +2989,6 @@
                 border-radius: 10px;
             }
 
-            .crowd-alert-banner { padding: 10px 12px; }
 
             .days-nav-container { padding: 10px 12px 4px; }
             .carousel-wrapper .cero-carousel { padding: 4px 12px; }
@@ -3121,8 +3016,7 @@
 
             .dj-deck-view,
             .manager-view,
-            .favs-view,
-            .crowd-kiosk-view { padding: 12px 12px 14px; }
+            .favs-view { padding: 12px 12px 14px; }
             .deck-hero-card { padding: 16px 12px; border-radius: 20px; }
             .deck-vinyl { width: 104px; height: 104px; }
             .deck-song-title { font-size: 17px; }
@@ -3195,7 +3089,6 @@
             .fx-pads-grid { grid-template-columns: repeat(3, 1fr); }
             .form-row { grid-template-columns: 1fr; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .crowd-alert-banner > div:last-child { width: 100%; justify-content: flex-end; }
         }
         @media (max-width: 400px) {
             .header-left .brand-title { font-size: 12px; letter-spacing: 0.5px; }
@@ -3238,9 +3131,6 @@
         .mini-next { color:#94a3b8; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
         .nav-badge { position:absolute; top:-4px; right:-9px; min-width:16px; height:16px; padding:0 4px; border-radius:9px; background:#ef4444; color:white; font-size:9px; display:grid; place-items:center; }
         .m-nav-icon { position:relative; }
-        .qr-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; }
-        .qr-tab { padding:9px 6px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-muted); font-weight:800; cursor:pointer; }
-        .qr-tab.active { color:#071018; background:var(--gold); border-color:var(--gold); }
         .toast-notify.success { border-color:#10b981; } .toast-notify.warn { border-color:#f59e0b; } .toast-notify.danger { border-color:#ef4444; }
         .empty-state { text-align:center; padding:40px 20px; color:var(--text-muted); }
         .btn-card-act:disabled { opacity:.3; cursor:not-allowed; }
@@ -3258,7 +3148,6 @@
     <header class="app-header">
         <div class="header-left">
             <div class="brand-title">👑 GROOM-SIDE DJ PRO</div>
-            <div class="groom-brand-tag">🤵 Ladke Wale Console</div>
         </div>
 
         <div class="header-right">
@@ -3272,18 +3161,11 @@
                 🌐 <span class="btn-label">LIVE SONG</span>
             </button>
 
-            <!-- Requests (mobile only; desktop uses the mode pills) -->
-            <button class="btn-action-neon mobile-only" onclick="switchAppMode('crowd')" title="Guest Song Requests" aria-label="Guest requests">
-                💌
-            </button>
-
             <!-- Desktop View Switchers -->
             <div class="desktop-mode-pills">
                 <button class="mode-pill active" id="btn-mode-stage" onclick="switchAppMode('stage')">🎵 Library</button>
                 <button class="mode-pill" id="btn-mode-remote" onclick="switchAppMode('deck')">🎛️ DJ Deck</button>
-                <button class="mode-pill" id="btn-mode-manager" onclick="switchAppMode('manager')">📂 Manager</button>
                 <button class="mode-pill" id="btn-mode-favs" onclick="switchAppMode('favs')">❤️ Favs & Recents</button>
-                <button class="mode-pill" id="btn-mode-crowd" onclick="switchAppMode('crowd')">💌 Requests</button>
             </div>
 
             <!-- QR Modal Button -->
@@ -3292,22 +3174,6 @@
             </button>
         </div>
     </header>
-
-    <!-- Crowd Request Alert Banner -->
-    <div class="crowd-alert-banner" id="crowd-alert-banner" style="display:none;">
-        <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-size:20px;">💌</span>
-            <div>
-                <strong style="color:var(--gold-light); font-size:13px;" id="alert-text">Guest Song Request!</strong>
-                <div style="font-size:11px; color:var(--text-muted);">A guest requested a track from the kiosk</div>
-            </div>
-        </div>
-        <div style="display:flex; gap:8px;">
-            <button class="btn-alert-act play" id="btn-alert-play">▶ Play Now</button>
-            <button class="btn-alert-act queue" id="btn-alert-queue">➕ Add to Queue</button>
-            <button class="btn-alert-act dismiss" onclick="dismissCrowdAlert()">✕</button>
-        </div>
-    </div>
 
     <!-- MAIN APP CONTAINER -->
     <main class="app-main-container">
@@ -3520,125 +3386,7 @@
         </section>
 
         <!-- ============================================== -->
-        <!-- VIEW 3: SONG MANAGEMENT SYSTEM                 -->
-        <!-- ============================================== -->
-        <section class="manager-view" id="manager-view">
-            <h2 style="font-size:20px; font-weight:900; color:var(--gold-light); margin-bottom:4px;">📂 Song Library Manager</h2>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Upload audio files, detect duplicates, edit song metadata, and manage groom-side tracks.</p>
-
-            <!-- Library Stats Row -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-val" id="stat-total-songs">538</div>
-                    <div class="stat-lbl">Total Songs</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-val" id="stat-groom-songs">414</div>
-                    <div class="stat-lbl">Groom Focus</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-val" id="stat-storage-size">~3.8 GB</div>
-                    <div class="stat-lbl">Storage Size</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-val" id="stat-custom-songs">0</div>
-                    <div class="stat-lbl">Custom Tracks</div>
-                </div>
-            </div>
-
-            <!-- Upload Card -->
-            <div class="upload-card">
-                <div style="font-size:32px; margin-bottom:8px;">🎵</div>
-                <h3 style="color:#fff; font-size:15px; font-weight:800; margin-bottom:4px;">Add New Song to Wedding Library</h3>
-                <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">Supports MP3, WAV, M4A, WebM. Preserves existing folder structure.</p>
-
-                <input type="file" id="song-file-input" accept="audio/*" style="display:none;" onchange="handleSongFileSelect(event)">
-                <button class="btn-gold" onclick="document.getElementById('song-file-input').click()">📁 Select Audio File</button>
-
-                <div id="duplicate-warning" class="duplicate-banner">
-                    ⚠️ <strong>Duplicate Warning:</strong> A song with this title or file already exists in your library.
-                </div>
-
-                <div id="upload-form-fields" style="display:none; margin-top:14px;">
-                    <div class="form-row">
-                        <div>
-                            <label class="form-label">Song Title</label>
-                            <input type="text" class="form-input" id="new-song-title" placeholder="e.g. Tere Bina">
-                        </div>
-                        <div>
-                            <label class="form-label">Singer / Artist</label>
-                            <input type="text" class="form-input" id="new-song-artist" placeholder="e.g. A.R. Rahman">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div>
-                            <label class="form-label">Movie / Album</label>
-                            <input type="text" class="form-input" id="new-song-movie" placeholder="e.g. Guru">
-                        </div>
-                        <div>
-                            <label class="form-label">Ceremony / Function</label>
-                            <select class="form-input" id="new-song-function">
-                                <option value="Baraat Entry">Baraat Entry</option>
-                                <option value="Ghodi Procession">Ghodi Procession</option>
-                                <option value="Friends & Bhangra">Friends & Bhangra</option>
-                                <option value="Family Celebration">Family Celebration</option>
-                                <option value="Haldi Ceremony">Haldi Ceremony</option>
-                                <option value="Mayan Mandap">Mayan Mandap</option>
-                                <option value="Mehndi Celebration">Mehndi Celebration</option>
-                                <option value="Ladies Sangeet">Ladies Sangeet</option>
-                                <option value="Couple Dance">Couple Dance</option>
-                                <option value="DJ Club Anthems">DJ Club Anthems</option>
-                                <option value="Varmala & Jaimala">Varmala & Jaimala</option>
-                                <option value="Reception">Reception</option>
-                                <option value="Vidaai">Vidaai</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div>
-                            <label class="form-label">Wedding Day</label>
-                            <select class="form-input" id="new-song-day">
-                                <option value="day1">10 Dec: Mayan & Haldi</option>
-                                <option value="day2">11 Dec: Mehndi & Sangeet</option>
-                                <option value="day3">12 Dec: Wedding Day</option>
-                                <option value="bagheli">Bagheli Folk</option>
-                                <option value="bhojpuri">Bhojpuri Hits</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="form-label">Language</label>
-                            <select class="form-input" id="new-song-lang">
-                                <option value="Hindi & Bollywood">Hindi & Bollywood</option>
-                                <option value="Punjabi">Punjabi</option>
-                                <option value="Bhojpuri">Bhojpuri</option>
-                                <option value="Bagheli">Bagheli</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button class="btn-gold" style="width:100%; margin-top:8px;" onclick="saveNewSong()">💾 Save & Add to DJ Library</button>
-                </div>
-            </div>
-
-            <!-- Custom Songs List -->
-            <div style="margin-top:14px;">
-                <h3 style="color:#fff; font-size:14px; font-weight:800; margin-bottom:8px;">Custom Added Tracks (<span id="custom-songs-count">0</span>)</h3>
-                <div id="custom-songs-container">
-                    <p style="font-size:12px; color:var(--text-muted); text-align:center; padding:18px 0;">No custom songs added yet. Click 'Select Audio File' above to add any MP3!</p>
-                </div>
-            </div>
-
-            <!-- Hidden / Soft-Deleted Songs List -->
-            <div style="margin-top:20px;">
-                <h3 style="color:var(--text-muted); font-size:13px; font-weight:800; margin-bottom:8px;">Hidden Songs (<span id="hidden-songs-count">0</span>)</h3>
-                <div id="hidden-songs-container">
-                    <p style="font-size:11.5px; color:var(--text-muted); text-align:center; padding:10px 0;">No hidden songs.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================== -->
-        <!-- VIEW 4: FAVOURITES & RECENTLY PLAYED           -->
+        <!-- VIEW 3: FAVOURITES & RECENTLY PLAYED           -->
         <!-- ============================================== -->
         <section class="favs-view" id="favs-view">
             <div class="favs-nav-pills">
@@ -3648,26 +3396,6 @@
 
             <div id="favs-tab-content">
                 <!-- Rendered dynamically -->
-            </div>
-        </section>
-
-        <!-- ============================================== -->
-        <!-- VIEW 5: CROWD REQUEST KIOSK                    -->
-        <!-- ============================================== -->
-        <section class="crowd-kiosk-view" id="crowd-kiosk-view">
-            <div class="kiosk-header">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-                    <h2 style="font-size:22px; color:var(--req-pink); font-weight:900;">💌 Guest Song Request Kiosk</h2>
-                    <button class="btn-secondary dj-only" onclick="openRequestsModal()">📋 DJ Inbox (<span id="kiosk-inbox-count">0</span>)</button>
-                </div>
-                <p style="font-size:12px; color:var(--text-muted);">Pick any track from the Groom's Wedding Library to request the DJ!</p>
-            </div>
-            <div class="search-box" style="margin-bottom:14px;">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="kiosk-search-input" placeholder="Search songs to request..." autocomplete="off">
-            </div>
-            <div class="kiosk-songs-list" id="kiosk-songs-list">
-                <!-- Dynamically populated -->
             </div>
         </section>
 
@@ -3716,10 +3444,6 @@
         <button class="m-nav-tab" id="m-tab-remote" onclick="switchAppMode('deck')">
             <span class="m-nav-icon">🎛️</span>
             <span>DJ Deck</span>
-        </button>
-        <button class="m-nav-tab" id="m-tab-manager" onclick="switchAppMode('manager')">
-            <span class="m-nav-icon">📂</span>
-            <span>Manager</span>
         </button>
         <button class="m-nav-tab" id="m-tab-favs" onclick="switchAppMode('favs')">
             <span class="m-nav-icon">❤️</span>
@@ -3811,69 +3535,7 @@
         </div>
     </div>
 
-    <!-- 2. EDIT SONG METADATA MODAL -->
-    <div class="modal-overlay-custom" id="edit-song-modal">
-        <div class="modal-card-custom" style="max-width:440px;">
-            <button class="modal-close-btn" onclick="closeEditModal()">✕</button>
-            <h3 style="color:#fff; font-size:16px; font-weight:800; margin-bottom:12px;">✏️ Edit Song Details</h3>
-
-            <input type="hidden" id="edit-song-id">
-
-            <div class="form-row" style="grid-template-columns:1fr; margin-bottom:10px;">
-                <div>
-                    <label class="form-label">Song Title</label>
-                    <input type="text" class="form-input" id="edit-song-title">
-                </div>
-            </div>
-            <div class="form-row">
-                <div>
-                    <label class="form-label">Singer / Artist</label>
-                    <input type="text" class="form-input" id="edit-song-artist">
-                </div>
-                <div>
-                    <label class="form-label">Movie / Album</label>
-                    <input type="text" class="form-input" id="edit-song-movie">
-                </div>
-            </div>
-            <div class="form-row">
-                <div>
-                    <label class="form-label">Function</label>
-                    <select class="form-input" id="edit-song-function">
-                        <option value="Baraat Entry">Baraat Entry</option>
-                        <option value="Ghodi Procession">Ghodi Procession</option>
-                        <option value="Friends & Bhangra">Friends & Bhangra</option>
-                        <option value="Family Celebration">Family Celebration</option>
-                        <option value="Haldi Ceremony">Haldi Ceremony</option>
-                        <option value="Mayan Mandap">Mayan Mandap</option>
-                        <option value="Mehndi Celebration">Mehndi Celebration</option>
-                        <option value="Ladies Sangeet">Ladies Sangeet</option>
-                        <option value="Couple Dance">Couple Dance</option>
-                        <option value="DJ Club Anthems">DJ Club Anthems</option>
-                        <option value="Varmala & Jaimala">Varmala & Jaimala</option>
-                        <option value="Reception">Reception</option>
-                        <option value="Vidaai">Vidaai</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="form-label">Day</label>
-                    <select class="form-input" id="edit-song-day">
-                        <option value="day1">10 Dec: Mayan & Haldi</option>
-                        <option value="day2">11 Dec: Mehndi & Sangeet</option>
-                        <option value="day3">12 Dec: Wedding Day</option>
-                        <option value="bagheli">Bagheli Folk</option>
-                        <option value="bhojpuri">Bhojpuri Hits</option>
-                    </select>
-                </div>
-            </div>
-
-            <div style="display:flex; gap:8px; margin-top:14px;">
-                <button class="btn-gold" style="flex:1;" onclick="saveSongEdit()">💾 Save Changes</button>
-                <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. QUEUE MODAL -->
+    <!-- 2. QUEUE MODAL -->
     <div class="modal-overlay-custom" id="queue-modal-overlay">
         <div class="modal-card-custom" style="max-width:500px;">
             <button class="modal-close-btn" onclick="closeQueue()">✕</button>
@@ -3896,45 +3558,10 @@
                 <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;" id="qr-help-text">
                     Scan with your Android/iPhone camera to control the DJ sound directly from your phone!
                 </p>
-                <div class="qr-tabs">
-                    <button class="qr-tab active" id="qr-tab-remote" onclick="setQRTarget('remote')">🎛️ DJ Remote</button>
-                    <button class="qr-tab" id="qr-tab-kiosk" onclick="setQRTarget('kiosk')">💌 Guest Requests</button>
-                </div>
                 <div class="qr-code-mount" id="qr-code-mount"></div>
                 <div class="qr-url-text" id="qr-url-text" style="margin-top:12px; font-size:12px; font-weight:700; color:#fff; word-break:break-all;"></div>
                 <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Ensure phone and laptop are on the same Wi-Fi or laptop mobile hotspot.</p>
             </div>
-        </div>
-    </div>
-
-    <!-- 5. REQUESTS MODAL (DJ REVIEW) -->
-    <div class="modal-overlay-custom" id="requests-modal-overlay">
-        <div class="modal-card-custom" style="max-width:520px;">
-            <button class="modal-close-btn" onclick="closeRequestsModal()">✕</button>
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
-                <h3 style="color:var(--gold-light); font-size:18px; margin:0;">💌 Guest Song Requests (<span id="req-modal-count">0</span>)</h3>
-            </div>
-            <div class="requests-list-box" id="requests-list-box">
-                <!-- Dynamically populated -->
-            </div>
-        </div>
-    </div>
-
-    <!-- 6. SUBMIT REQUEST MODAL -->
-    <div class="modal-overlay-custom" id="submit-request-modal">
-        <div class="modal-card-custom" style="max-width:400px;">
-            <button class="modal-close-btn" onclick="closeSubmitRequestModal()">✕</button>
-            <h3 style="color:var(--gold-light); font-size:18px; margin-bottom:4px;">💌 Request This Song</h3>
-            <p style="font-size:13px; color:#fff; margin-bottom:14px;" id="modal-req-song-title">Song Name</p>
-            <div style="margin-bottom:12px;">
-                <label class="form-label">Your Name</label>
-                <input type="text" class="form-input" id="req-guest-name" placeholder="e.g. Rahul / Sharma Family">
-            </div>
-            <div style="margin-bottom:16px;">
-                <label class="form-label">Note for the DJ (Optional)</label>
-                <input type="text" class="form-input" id="req-guest-note" placeholder="e.g. Dedicated to Groom & Friends!">
-            </div>
-            <button class="btn-gold" style="width:100%;" onclick="submitGuestRequest()">Send Request to DJ</button>
         </div>
     </div>
 
@@ -14812,7 +14439,7 @@
             currentIndex: -1,
             isPlaying: false,
             playbackMode: 'remote', // 'remote' (Laptop DJ) or 'direct' (Phone Speaker)
-            appMode: 'stage', // 'stage', 'deck', 'manager', 'favs', 'crowd'
+            appMode: 'stage', // 'stage', 'deck', 'favs'
             serverPathMode: 'auto',
             retryFlipped: false,
             localFilesMap: new Map(),
@@ -14894,7 +14521,12 @@
             return audioCtx;
         }
 
+        // The Web Audio graph is only built when Bass Boost or Mic Duck is switched on.
+        // Routing <audio> through Web Audio makes phones stop the music when the screen
+        // locks, and it silences the audio entirely on file:// pages. Normal playback
+        // therefore uses the plain <audio> element, like a regular music app.
         function setupAudioGraph() {
+            if (!window.location.protocol.startsWith('http')) return;
             try {
                 const ctx = getAudioContext();
                 if (!audioSourceNode && audio) {
@@ -14973,11 +14605,18 @@
                     });
                 }
             } else {
+                markUserPause();
                 audio.pause();
                 state.isPlaying = false;
                 updatePlayStateUI();
             }
         }
+
+        // Remember when the user (or the Kill Switch) paused on purpose, so that only
+        // pauses caused by the screen locking / app switching get auto-resumed.
+        let lastUserPauseAt = 0;
+        let lastHiddenAt = 0;
+        function markUserPause() { lastUserPauseAt = Date.now(); }
 
         function playSongById(songId) {
             unlockAudioEngine();
@@ -15025,8 +14664,6 @@
                 }
                 hideLiveDock();
             }
-
-            setupAudioGraph();
 
             // Set source
             const filenameLower = song.filename ? song.filename.toLowerCase() : '';
@@ -15114,6 +14751,7 @@
 
         function killCurrentSound() {
             // Emergency stop pauses and rewinds without destroying the user's volume.
+            markUserPause();
             audio.pause();
             try { audio.currentTime = 0; } catch(e) {}
             state.isPlaying = false;
@@ -15269,17 +14907,10 @@
             state.isPartyMix = !state.isPartyMix;
             const btn = document.getElementById('deck-btn-party');
             if (btn) btn.classList.toggle('active', state.isPartyMix);
-            if (state.isPartyMix) {
-                toast('🎉 Party Mix: 2.5 min Fast Auto-Crossfade ON');
-                state.partyTimer = setInterval(() => {
-                    if (state.isPlaying && audio.currentTime >= 150) {
-                        smoothCrossfadeNext();
-                    }
-                }, 3000);
-            } else {
-                toast('🎉 Party Mix: OFF');
-                if (state.partyTimer) clearInterval(state.partyTimer);
-            }
+            // The 2.5 minute check runs from the audio 'timeupdate' event, which keeps
+            // firing with the screen off. (A setInterval timer is throttled in the background.)
+            state.partyAdvancedFor = null;
+            toast(state.isPartyMix ? '🎉 Party Mix: 2.5 min auto-next ON' : '🎉 Party Mix: OFF');
         }
 
         function toggleDucking() {
@@ -15287,6 +14918,13 @@
             setupAudioGraph();
             if (duckGainNode) {
                 duckGainNode.gain.value = state.isDucked ? 0.15 : 1.0;
+            } else if (state.isDucked) {
+                // No Web Audio graph available (file:// page): lower the element volume instead.
+                state.preDuckVolume = audio.volume;
+                audio.volume = Math.max(0, state.preDuckVolume * 0.15);
+            } else if (state.preDuckVolume != null) {
+                audio.volume = state.preDuckVolume;
+                state.preDuckVolume = null;
             }
             const btn = document.getElementById('deck-btn-duck');
             if (btn) btn.classList.toggle('active', state.isDucked);
@@ -15397,11 +15035,29 @@
         });
 
         audio.addEventListener('pause', () => {
+            // Spotify-like behaviour: if the browser paused the music only because the screen
+            // locked or the user switched apps (not a deliberate pause, not the end of the
+            // song), keep it playing.
+            const now = Date.now();
+            // Only within ~2 s of the page being hidden (screen lock / app switch). A pause that
+            // comes later (phone call, another app taking audio focus) is respected.
+            const justHidden = (now - lastHiddenAt) < 2000;
+            const deliberate = (now - lastUserPauseAt) < 1500;
+            const atEnd = audio.ended || (isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.5);
+            if (state.isPlaying && justHidden && !deliberate && !atEnd && !audio.error && audio.getAttribute('src')) {
+                const p = audio.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {
+                    state.isPlaying = false;
+                    updatePlayStateUI();
+                });
+                return;
+            }
             state.isPlaying = false;
             updatePlayStateUI();
             broadcastStateToRemotes();
         });
 
+        let lastPositionSecond = -1;
         audio.addEventListener('timeupdate', () => {
             if (!audio.duration || isNaN(audio.duration)) return;
             const cur = audio.currentTime;
@@ -15412,6 +15068,22 @@
             if (deskSlider) deskSlider.value = pct;
             if (deskTimeCur) deskTimeCur.textContent = formatTime(cur);
             if (deskTimeDur) deskTimeDur.textContent = formatTime(dur);
+
+            // Lock-screen progress bar
+            const sec = Math.floor(cur);
+            if (sec !== lastPositionSecond && 'mediaSession' in navigator && navigator.mediaSession.setPositionState) {
+                lastPositionSecond = sec;
+                try {
+                    navigator.mediaSession.setPositionState({ duration: dur, playbackRate: audio.playbackRate || 1, position: Math.min(cur, dur) });
+                } catch (e) {}
+            }
+
+            // Party Mix: move to the next song after 2.5 minutes (works with the screen off)
+            const song = getAllSongs()[state.currentIndex];
+            if (state.isPartyMix && state.isPlaying && cur >= 150 && song && state.partyAdvancedFor !== song.id) {
+                state.partyAdvancedFor = song.id;
+                smoothCrossfadeNext();
+            }
         });
 
         audio.addEventListener('ended', () => {
@@ -15452,17 +15124,55 @@
         }
 
         function updateMediaSession(song) {
-            if ('mediaSession' in navigator) {
-                navigator.mediaSession.metadata = new MediaMetadata({
-                    title: song.title,
-                    artist: `${song.artist}${song.movie ? ' • ' + song.movie : ''}`,
-                    album: "Brother's Wedding 2026",
-                    artwork: [
-                        { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
-                    ]
-                });
+            if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: song.title,
+                        artist: `${song.artist}${song.movie ? ' • ' + song.movie : ''}`,
+                        album: "Brother's Wedding 2026",
+                        artwork: [
+                            { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+                            { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
+                        ]
+                    });
+                } catch (e) {}
             }
         }
+
+        // Lock-screen / notification / headset controls (Play, Pause, Next, Previous, seek)
+        function setupMediaSessionHandlers() {
+            if (!('mediaSession' in navigator)) return;
+            const set = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {} };
+            set('play', () => { if (!state.isPlaying) togglePlayPause(); });
+            set('pause', () => { if (state.isPlaying) togglePlayPause(); });
+            set('stop', () => { if (state.isPlaying) togglePlayPause(); });
+            set('previoustrack', () => playPrev());
+            set('nexttrack', () => smoothCrossfadeNext());
+            set('seekbackward', (d) => jumpSeconds(-((d && d.seekOffset) || 10)));
+            set('seekforward', (d) => jumpSeconds((d && d.seekOffset) || 10));
+            set('seekto', (d) => {
+                if (d && isFinite(d.seekTime) && isFinite(audio.duration)) audio.currentTime = Math.min(d.seekTime, audio.duration);
+            });
+        }
+
+        // Keep music going when the screen turns off or another app is opened.
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                lastHiddenAt = Date.now();
+                return;
+            }
+            // Back in the app: wake the audio engine and re-sync the play/pause UI.
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            if (state.isPlaying && audio.paused && audio.getAttribute('src') && (Date.now() - lastUserPauseAt) > 1500 && !isLiveStreamActive) {
+                const p = audio.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {
+                    state.isPlaying = false;
+                    updatePlayStateUI();
+                });
+            }
+            updatePlayStateUI();
+        });
+        window.addEventListener('pagehide', () => { lastHiddenAt = Date.now(); });
 
         // ==============================================
         // 8. NAVIGATION & APP MODES
@@ -15473,35 +15183,22 @@
             // Desktop pills
             document.getElementById('btn-mode-stage')?.classList.toggle('active', mode === 'stage');
             document.getElementById('btn-mode-remote')?.classList.toggle('active', mode === 'deck');
-            document.getElementById('btn-mode-manager')?.classList.toggle('active', mode === 'manager');
             document.getElementById('btn-mode-favs')?.classList.toggle('active', mode === 'favs');
-            document.getElementById('btn-mode-crowd')?.classList.toggle('active', mode === 'crowd');
 
             // Mobile bottom tabs
             document.getElementById('m-tab-stage')?.classList.toggle('active', mode === 'stage');
             document.getElementById('m-tab-remote')?.classList.toggle('active', mode === 'deck');
-            document.getElementById('m-tab-manager')?.classList.toggle('active', mode === 'manager');
             document.getElementById('m-tab-favs')?.classList.toggle('active', mode === 'favs');
 
             const stageArea = document.getElementById('stage-area');
             const deckView = document.getElementById('pocket-remote-view');
-            const managerView = document.getElementById('manager-view');
             const favsView = document.getElementById('favs-view');
-            const crowdView = document.getElementById('crowd-kiosk-view');
 
             if (stageArea) stageArea.style.display = (mode === 'stage') ? 'flex' : 'none';
             if (deckView) deckView.classList.toggle('active', mode === 'deck');
-            if (managerView) {
-                managerView.classList.toggle('active', mode === 'manager');
-                if (mode === 'manager') renderManagerView();
-            }
             if (favsView) {
                 favsView.classList.toggle('active', mode === 'favs');
                 if (mode === 'favs') switchFavTab('favs');
-            }
-            if (crowdView) {
-                crowdView.classList.toggle('active', mode === 'crowd');
-                if (mode === 'crowd') renderKioskList();
             }
 
             window.scrollTo(0, 0);
@@ -15589,27 +15286,42 @@
             return list;
         }
 
-        function selectDay(dayKey) {
-            state.activeDay = dayKey;
+        function updateFilterSelectionUI() {
             document.querySelectorAll('.day-chip').forEach(chip => {
-                chip.classList.toggle('active', chip.dataset.day === dayKey);
+                chip.classList.toggle('active', chip.dataset.day === state.activeDay);
             });
+            document.querySelectorAll('.cero-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.cero === state.activeCero);
+            });
+            document.querySelectorAll('.lang-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.lang === state.activeLang);
+            });
+        }
+
+        function selectDay(dayKey) {
+            // Only one chip filter can be active at a time.
+            state.activeDay = dayKey;
+            state.activeCero = 'all';
+            state.activeLang = 'all';
+            updateFilterSelectionUI();
             renderSongList();
         }
 
         function selectCeremony(ceroId) {
+            // Clear day and language when a ceremony is selected.
+            state.activeDay = 'all';
             state.activeCero = ceroId;
-            document.querySelectorAll('.cero-pill').forEach(pill => {
-                pill.classList.toggle('active', pill.dataset.cero === ceroId);
-            });
+            state.activeLang = 'all';
+            updateFilterSelectionUI();
             renderSongList();
         }
 
         function selectLang(langId) {
+            // Clear day and ceremony when a language is selected.
+            state.activeDay = 'all';
+            state.activeCero = 'all';
             state.activeLang = langId;
-            document.querySelectorAll('.lang-pill').forEach(pill => {
-                pill.classList.toggle('active', pill.dataset.lang === langId);
-            });
+            updateFilterSelectionUI();
             renderSongList();
         }
 
@@ -15620,11 +15332,10 @@
             state.searchQuery = '';
             const searchInput = document.getElementById('main-search-input');
             if (searchInput) searchInput.value = '';
-            document.getElementById('search-clear-btn').style.display = 'none';
-
-            selectDay('all');
-            selectCeremony('all');
-            selectLang('all');
+            const clearBtn = document.getElementById('search-clear-btn');
+            if (clearBtn) clearBtn.style.display = 'none';
+            updateFilterSelectionUI();
+            renderSongList();
         }
 
         function clearSearch() {
@@ -16293,6 +16004,7 @@
 
         function playLiveDirect(ytId, title, artist) {
             closeLiveSongModal();
+            markUserPause();
             audio.pause();
             isLiveStreamActive = true;
             currentLiveTitle = title;
@@ -16408,19 +16120,10 @@
         // ==============================================
         // 15. QR CODE & MOBILE CONNECT
         // ==============================================
-        let qrTarget = 'remote';
-        function setQRTarget(target) {
-            qrTarget = target === 'kiosk' ? 'kiosk' : 'remote';
-            document.getElementById('qr-tab-remote')?.classList.toggle('active', qrTarget === 'remote');
-            document.getElementById('qr-tab-kiosk')?.classList.toggle('active', qrTarget === 'kiosk');
-            renderQRCode();
-        }
-
         function renderQRCode(baseUrl) {
             const mount = document.getElementById('qr-code-mount');
             const urlText = document.getElementById('qr-url-text');
-            let url = baseUrl || window.location.href.split('?')[0];
-            if (qrTarget === 'kiosk') url += '?mode=crowd';
+            const url = baseUrl || window.location.href.split('?')[0];
             if (urlText) urlText.textContent = url;
             if (mount) {
                 try { mount.innerHTML = QRCode(url).createSvgTag(5, 2); }
@@ -16473,11 +16176,6 @@
                         state.isDucked = !!data.is_ducked;
                         updatePlayStateUI();
                     }
-                });
-
-                sseSource.addEventListener('new_request', (e) => {
-                    const req = JSON.parse(e.data);
-                    showCrowdAlertBanner(req);
                 });
 
                 sseSource.onerror = () => {
@@ -16554,108 +16252,6 @@
             }).catch(() => {});
         }
 
-        // ==============================================
-        // 17. CROWD REQUESTS & KIOSK
-        // ==============================================
-        let pendingAlertRequest = null;
-
-        function showCrowdAlertBanner(req) {
-            pendingAlertRequest = req;
-            const banner = document.getElementById('crowd-alert-banner');
-            const alertText = document.getElementById('alert-text');
-            if (alertText) alertText.textContent = `💌 "${req.song_title}" requested by ${req.guest_name || 'Guest'}!`;
-            if (banner) banner.style.display = 'flex';
-
-            document.getElementById('btn-alert-play').onclick = () => {
-                playSongById(req.song_id);
-                dismissCrowdAlert();
-            };
-            document.getElementById('btn-alert-queue').onclick = () => {
-                addToQueue(req.song_id);
-                dismissCrowdAlert();
-            };
-        }
-
-        function dismissCrowdAlert() {
-            const banner = document.getElementById('crowd-alert-banner');
-            if (banner) banner.style.display = 'none';
-            pendingAlertRequest = null;
-        }
-
-        function renderKioskList() {
-            const list = document.getElementById('kiosk-songs-list');
-            if (!list) return;
-            const q = (document.getElementById('kiosk-search-input')?.value || '').trim().toLowerCase();
-            const songs = getActiveSongs().filter(s => !q || [s.title,s.artist,s.function,s.language].some(v => v && String(v).toLowerCase().includes(q)));
-            list.innerHTML = songs.map(s => `
-                <div class="manager-song-item" onclick="openSubmitRequestModal(${s.id})">
-                    <div>
-                        <div style="font-size:13px; font-weight:700; color:#fff;">${s.title}</div>
-                        <div style="font-size:11px; color:var(--text-muted);">${s.artist} • ${s.function}</div>
-                    </div>
-                    <button class="btn-gold" style="padding:4px 10px; font-size:11px;">Request 💌</button>
-                </div>
-            `).join('');
-        }
-
-        let requestingSongId = null;
-        function openSubmitRequestModal(songId) {
-            requestingSongId = songId;
-            const song = getAllSongs().find(s => s.id === songId);
-            if (!song) return;
-            document.getElementById('modal-req-song-title').textContent = `${song.title} - ${song.artist}`;
-            document.getElementById('submit-request-modal').classList.add('open');
-        }
-
-        function closeSubmitRequestModal() {
-            document.getElementById('submit-request-modal').classList.remove('open');
-        }
-
-        function submitGuestRequest() {
-            const name = document.getElementById('req-guest-name').value.trim() || 'A Wedding Guest';
-            const note = document.getElementById('req-guest-note').value.trim();
-            const song = getAllSongs().find(s => s.id === requestingSongId);
-
-            if (!song) return;
-
-            const reqPayload = {
-                song_id: song.id,
-                song_title: song.title,
-                artist: song.artist,
-                guest_name: name,
-                note: note
-            };
-
-            fetch('/api/requests', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(reqPayload)
-            }).then(() => {
-                toast('💌 Request sent to DJ!');
-                closeSubmitRequestModal();
-            }).catch(() => {
-                toast('💌 Request noted!');
-                closeSubmitRequestModal();
-            });
-        }
-
-        function openRequestsModal() {
-            const overlay = document.getElementById('requests-modal-overlay');
-            const box = document.getElementById('requests-list-box');
-            const count = document.getElementById('req-modal-count');
-            if (overlay) overlay.classList.add('open');
-            if (!box) return;
-            fetch('/api/requests').then(r => r.json()).then(data => {
-                const requests = data.requests || [];
-                if (count) count.textContent = requests.length;
-                const kc = document.getElementById('kiosk-inbox-count'); if (kc) kc.textContent = requests.length;
-                box.innerHTML = requests.length ? requests.map(r => `<div class="manager-song-item"><div><div style="font-weight:800;color:#fff;">${r.song_title}</div><div style="font-size:11px;color:var(--text-muted);">${r.guest_name || 'Guest'}${r.note ? ' • '+r.note : ''}</div></div><button class="btn-gold" onclick="playSongById(${r.song_id}); closeRequestsModal();">▶ Play</button></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);padding:24px;">No guest requests yet.</p>';
-            }).catch(() => { box.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:24px;">Requests are available when the DJ server is running.</p>'; });
-        }
-
-        function closeRequestsModal() {
-            document.getElementById('requests-modal-overlay').classList.remove('open');
-        }
 
         // ==============================================
         // 18. TOAST NOTIFICATION
@@ -16682,6 +16278,7 @@
             loadCustomSongs();
             loadSongOverrides();
             loadDeletedSongs();
+            setupMediaSessionHandlers();
 
             buildDayNav();
             buildCeremonyCarousel();
@@ -16689,11 +16286,6 @@
             renderSongList();
             initSSE();
 
-            const requestedMode = new URLSearchParams(location.search).get('mode');
-            if (requestedMode === 'crowd') switchAppMode('crowd');
-
-            const kioskSearch = document.getElementById('kiosk-search-input');
-            if (kioskSearch) kioskSearch.addEventListener('input', renderKioskList);
 
             // Setup search listener
             const searchInput = document.getElementById('main-search-input');
