@@ -10,7 +10,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👑%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="manifest.json">
     <script src="qrcode.min.js"></script>
-    <script src="https://www.youtube.com/iframe_api"></script>
+    <script async src="https://www.youtube.com/iframe_api"></script>
     <style>
 
 
@@ -2593,6 +2593,657 @@
             letter-spacing: 0.5px;
         }
 
+        /* ======================================================= */
+        /* 📱 RESPONSIVE LAYOUT LAYER                               */
+        /* Styles the class names used by the current HTML markup  */
+        /* (app-header, app-main-container, day-chip, cero-pill,   */
+        /* search-box, mini-*, fx-pad-btn, ...) and adapts them    */
+        /* for desktop, tablet, phone portrait & phone landscape.  */
+        /* ======================================================= */
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --mini-h: 82px;
+            --nav-h: 0px;
+        }
+
+        /* iOS Safari will not let you type into inputs with user-select:none */
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Page shell: header on top, one scrolling main area, fixed player/nav */
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+        }
+        .dj-glow-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 45%),
+                radial-gradient(circle at 85% 100%, rgba(192, 132, 252, 0.06), transparent 45%);
+        }
+
+        /* ---------- Header ---------- */
+        .app-header {
+            position: relative;
+            z-index: 100;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 60px;
+            padding: calc(var(--safe-top) + 8px) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .header-left .brand-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+        .groom-brand-tag { white-space: nowrap; flex-shrink: 0; }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .header-right .btn-emergency-stop,
+        .header-right .btn-action-neon {
+            white-space: nowrap;
+            min-height: 36px;
+        }
+        .desktop-mode-pills {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+        }
+        .mode-pill {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .mode-pill.active {
+            background: var(--gold);
+            color: #080a10;
+            box-shadow: 0 0 14px var(--gold-glow);
+        }
+
+        /* ---------- Crowd alert banner ---------- */
+        .crowd-alert-banner {
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+        .btn-alert-act.dismiss {
+            background: none;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ---------- Main scroll area ---------- */
+        .app-main-container {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            padding-bottom: calc(var(--mini-h) + var(--nav-h) + var(--safe-bottom) + 16px);
+        }
+        .stage-area,
+        .dj-deck-view,
+        .manager-view,
+        .favs-view,
+        .crowd-kiosk-view {
+            flex: none;
+            overflow: visible;
+            padding-bottom: 14px;
+        }
+        .stage-area { width: 100%; }
+
+        /* ---------- Day / ceremony / language chips ---------- */
+        .days-nav-container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 16px 6px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .days-nav-container::-webkit-scrollbar { display: none; }
+        .day-chip {
+            flex-shrink: 0;
+            white-space: nowrap;
+            min-height: 36px;
+            padding: 0 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .day-chip.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+        .carousel-wrapper { width: 100%; min-width: 0; }
+        .carousel-wrapper .cero-carousel {
+            height: auto;
+            padding: 4px 16px;
+            background: transparent;
+            border-bottom: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .cero-pill,
+        .carousel-wrapper .lang-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            min-height: 36px;
+            padding: 0 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .cero-pill.active,
+        .carousel-wrapper .lang-pill.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #080a10;
+            font-weight: 800;
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        /* ---------- Search & actions ---------- */
+        .search-actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 16px 12px;
+        }
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            font-size: 15px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .search-box input {
+            width: 100%;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 0 44px 0 42px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .search-box input::placeholder { color: var(--text-muted); }
+        .search-box input:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+        .search-clear-btn {
+            position: absolute;
+            right: 6px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .quick-action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .quick-action-buttons button {
+            min-height: 44px;
+            white-space: nowrap;
+        }
+
+        /* ---------- Stage title ---------- */
+        .stage-header-stats {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 16px 10px;
+        }
+        .stage-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.25;
+        }
+        .stage-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ---------- Song lists ---------- */
+        .mobile-song-cards {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 12px;
+        }
+        .desktop-table-wrapper { padding: 0 16px; }
+        .desktop-table td:last-child { white-space: nowrap; }
+        .desktop-table td .btn-card-act {
+            display: inline-flex;
+            vertical-align: middle;
+        }
+        .m-card-info { cursor: pointer; }
+        .m-card-badges { overflow: hidden; }
+        .badge-chip {
+            display: inline-block;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .manager-song-item > div:first-child {
+            flex: 1;
+            min-width: 0;
+        }
+        .manager-song-item > button,
+        .manager-song-item > div:last-child:not(:first-child) {
+            flex-shrink: 0;
+        }
+
+        /* ---------- Kiosk ---------- */
+        .kiosk-header { margin-bottom: 14px; }
+        .kiosk-songs-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- DJ deck FX pads ---------- */
+        .fx-pads-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+        .fx-pad-btn {
+            min-height: 48px;
+            padding: 8px 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            cursor: pointer;
+            transition: transform 0.1s ease, background 0.15s ease;
+        }
+        .fx-pad-btn:active {
+            transform: scale(0.94);
+            background: var(--gold);
+            color: #080a10;
+        }
+        .deck-pill { min-height: 40px; }
+        .deck-song-title { overflow-wrap: anywhere; }
+
+        /* ---------- Bottom mini player ---------- */
+        .bottom-mini-player {
+            gap: 12px;
+            height: calc(var(--mini-h) + var(--safe-bottom));
+            padding: 0 max(16px, env(safe-area-inset-right)) var(--safe-bottom) max(16px, env(safe-area-inset-left));
+        }
+        .mini-left-content {
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: 340px;
+        }
+        .mini-vinyl-wrapper { flex-shrink: 0; }
+        .mini-vinyl-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: 2px solid #000;
+        }
+        .mini-text-box {
+            flex: 1;
+            min-width: 0;
+        }
+        .mini-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mini-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+        .mini-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .mini-right-controls .btn-mini-ctrl {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ---------- Toast, modals, live dock ---------- */
+        .toast-notify {
+            bottom: calc(var(--mini-h) + var(--nav-h) + var(--safe-bottom) + 14px);
+            max-width: calc(100vw - 32px);
+        }
+        .modal-card-custom {
+            max-height: calc(100vh - 40px);
+            max-height: calc(100dvh - 40px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-close-btn {
+            width: 36px;
+            height: 36px;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+        }
+        .modal-close-btn + * { padding-right: 36px; }
+        #live-url-input { min-width: 0; }
+        .qr-code-mount {
+            display: flex;
+            justify-content: center;
+        }
+        .qr-code-mount img { max-width: 100%; height: auto !important; }
+        .live-video-dock {
+            bottom: calc(var(--mini-h) + var(--nav-h) + var(--safe-bottom) + 10px);
+        }
+        .btn-dock-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+        }
+        #yt-player-dock iframe {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+        }
+
+        /* Hover effects only on devices that really hover (avoids "stuck" hover on touch) */
+        @media (hover: none) {
+            .btn-gold:hover { transform: none; }
+            .live-hit-pill:hover { transform: none; }
+        }
+
+        /* ---------- Tablet & small laptop: mode pills drop to a 2nd header row ---------- */
+        @media (max-width: 1180px) {
+            .app-header { flex-wrap: wrap; row-gap: 8px; }
+            .header-right { display: contents; }
+            .header-left { flex: 1 1 auto; }
+            .desktop-mode-pills {
+                order: 10;
+                flex: 1 1 100%;
+                justify-content: center;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .desktop-mode-pills::-webkit-scrollbar { display: none; }
+        }
+        @media (max-width: 1024px) {
+            .desktop-table th:nth-child(5),
+            .desktop-table td:nth-child(5) { display: none; }
+            .desktop-table th,
+            .desktop-table td { padding: 10px 12px; }
+        }
+
+        /* ---------- Phones (portrait, and landscape via short touch screens) ---------- */
+        @media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+            :root {
+                --mini-h: 66px;
+                --nav-h: 56px;
+            }
+
+            .app-header {
+                flex-wrap: nowrap;
+                min-height: 54px;
+                gap: 8px;
+                padding: calc(var(--safe-top) + 8px) 12px 8px;
+            }
+            .header-right { display: flex; gap: 6px; }
+            .desktop-mode-pills { display: none; }
+            .btn-label { display: none; }
+            .header-right .btn-emergency-stop,
+            .header-right .btn-action-neon {
+                width: 38px;
+                height: 38px;
+                min-height: 38px;
+                padding: 0;
+                gap: 0;
+                justify-content: center;
+                font-size: 16px;
+                border-radius: 10px;
+            }
+
+            .crowd-alert-banner { padding: 10px 12px; }
+
+            .days-nav-container { padding: 10px 12px 4px; }
+            .carousel-wrapper .cero-carousel { padding: 4px 12px; }
+            .search-actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 0 12px 10px;
+            }
+            .quick-action-buttons {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            /* 16px prevents iOS auto-zoom when focusing inputs */
+            .search-box input,
+            .form-input { font-size: 16px; }
+            .stage-header-stats { padding: 2px 12px 8px; }
+            .stage-title { font-size: 16px; }
+
+            .mobile-song-cards { display: flex; }
+            .desktop-table-wrapper { display: none; }
+            .m-song-card { padding: 10px 12px; gap: 10px; }
+            .btn-card-act { width: 36px; height: 36px; }
+            .m-card-actions { gap: 4px; }
+
+            .dj-deck-view,
+            .manager-view,
+            .favs-view,
+            .crowd-kiosk-view { padding: 12px 12px 14px; }
+            .deck-hero-card { padding: 16px 12px; border-radius: 20px; }
+            .deck-vinyl { width: 104px; height: 104px; }
+            .deck-song-title { font-size: 17px; }
+            .deck-transports { gap: 8px; }
+            .deck-btn-play { width: 64px; height: 64px; font-size: 26px; flex-shrink: 0; }
+            .deck-btn-ctrl { width: 44px; height: 44px; flex-shrink: 0; }
+            .deck-btn-jump { padding: 10px 8px; font-size: 12px; }
+            .deck-module-title { flex-wrap: wrap; gap: 2px 8px; }
+
+            .bottom-mini-player {
+                bottom: calc(var(--nav-h) + var(--safe-bottom));
+                height: var(--mini-h);
+                padding: 0 12px;
+                gap: 8px;
+            }
+            .mini-left-content { gap: 10px; max-width: none; }
+            .mini-vinyl { width: 42px; height: 42px; }
+            .mini-title { font-size: 13px; }
+
+            .mobile-bottom-nav {
+                background: var(--bg-body);
+                height: calc(var(--nav-h) + var(--safe-bottom));
+                padding-bottom: var(--safe-bottom);
+            }
+            .m-nav-tab {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                padding: 4px 2px;
+                white-space: nowrap;
+            }
+            .m-nav-tab span:last-child {
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .toast-notify {
+                bottom: calc(var(--mini-h) + var(--nav-h) + var(--safe-bottom) + 12px);
+                white-space: normal;
+                text-align: center;
+                width: max-content;
+            }
+
+            .modal-overlay-custom {
+                padding: 12px;
+                padding-bottom: calc(12px + var(--safe-bottom));
+            }
+            .modal-card-custom {
+                padding: 20px 16px;
+                max-height: calc(100vh - 24px);
+                max-height: calc(100dvh - 24px - var(--safe-bottom));
+            }
+
+            .live-video-dock {
+                left: 12px;
+                right: 12px;
+                width: auto;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ---------- Small phones ---------- */
+        @media (max-width: 520px) {
+            .groom-brand-tag { display: none; }
+        }
+        @media (max-width: 480px) {
+            .deck-pills-grid { grid-template-columns: repeat(2, 1fr); }
+            .fx-pads-grid { grid-template-columns: repeat(3, 1fr); }
+            .form-row { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .crowd-alert-banner > div:last-child { width: 100%; justify-content: flex-end; }
+        }
+        @media (max-width: 400px) {
+            .header-left .brand-title { font-size: 12px; letter-spacing: 0.5px; }
+            /* Keep play + next in the mini bar; ±5s jumps stay in the DJ Deck */
+            .mini-right-controls .btn-mini-ctrl:nth-child(1),
+            .mini-right-controls .btn-mini-ctrl:nth-child(3) { display: none; }
+        }
+        @media (max-width: 360px) {
+            .deck-transports { gap: 6px; }
+            .deck-btn-play { width: 56px; height: 56px; font-size: 22px; }
+            .deck-btn-ctrl { width: 40px; height: 40px; font-size: 16px; }
+            .deck-btn-jump { padding: 8px 6px; font-size: 11px; }
+            .m-card-idx { width: 24px; }
+            .header-right .btn-emergency-stop,
+            .header-right .btn-action-neon { width: 34px; height: 34px; min-height: 34px; font-size: 15px; }
+        }
+
+
+        /* Meaning-based wedding color system */
+        :root { --accent:#f59e0b; --accent-rgb:245,158,11; --req-pink:#ec4899; }
+        .day-chip,.cero-pill,.carousel-wrapper .lang-pill { position:relative; overflow:hidden; }
+        .day-chip::before,.cero-pill::before,.carousel-wrapper .lang-pill::before { content:""; width:7px; height:7px; border-radius:50%; background:rgb(var(--chip-rgb,245,158,11)); box-shadow:0 0 9px rgba(var(--chip-rgb,245,158,11),.8); flex:none; }
+        .day-chip.active,.cero-pill.active,.carousel-wrapper .lang-pill.active { background:rgba(var(--chip-rgb,245,158,11),.2)!important; border-color:rgb(var(--chip-rgb,245,158,11))!important; color:#fff!important; box-shadow:0 0 16px rgba(var(--chip-rgb,245,158,11),.3)!important; }
+        .chip-count { padding:1px 6px; border-radius:10px; background:rgba(255,255,255,.09); font-size:9px; }
+        .song-row,.m-song-card,.manager-song-item.colored { --row-rgb:245,158,11; border-left:3px solid rgba(var(--row-rgb),.35); }
+        .song-row:hover td,.m-song-card:active { background:rgba(var(--row-rgb),.07)!important; }
+        .song-row.playing td,.song-row.current td,.m-song-card.playing,.m-song-card.current { background:linear-gradient(90deg,rgba(var(--row-rgb),.16),rgba(var(--row-rgb),.03))!important; border-color:rgb(var(--row-rgb))!important; }
+        .song-row.playing,.m-song-card.playing { box-shadow:inset 4px 0 0 rgb(var(--row-rgb)),0 0 18px rgba(var(--row-rgb),.12); }
+        .badge-chip.cero { color:rgb(var(--badge-rgb,245,158,11)); background:rgba(var(--badge-rgb,245,158,11),.14); border:1px solid rgba(var(--badge-rgb,245,158,11),.3); }
+        .badge-chip.lang { color:rgb(var(--badge-rgb,96,165,250)); background:rgba(var(--badge-rgb,96,165,250),.09); border:1px solid rgba(var(--badge-rgb,96,165,250),.23); }
+        .btn-row-play { padding:6px 11px; border-radius:8px; border:1px solid rgba(var(--row-rgb,245,158,11),.55); background:rgba(var(--row-rgb,245,158,11),.1); color:rgb(var(--row-rgb,245,158,11)); font-size:11px; font-weight:900; cursor:pointer; }
+        .btn-row-play:hover,.btn-row-play.is-current { color:#071018; background:rgb(var(--row-rgb,245,158,11)); box-shadow:0 0 14px rgba(var(--row-rgb,245,158,11),.35); }
+        .queue-btn.in-queue { color:#10b981; background:rgba(16,185,129,.14); }
+        .fav-btn.pop { animation:heart-pop .35s ease; }
+        @keyframes heart-pop { 50% { transform:scale(1.45) rotate(-8deg); } }
+        .played-mark { color:#64748b; font-size:10px; }
+        .song-row.was-played,.m-song-card.was-played { opacity:.78; }
+        .bottom-mini-player { border-top-color:rgba(var(--now-rgb,245,158,11),.65); }
+        .mini-progress-fill { background:rgb(var(--now-rgb,245,158,11)); box-shadow:0 0 10px rgb(var(--now-rgb,245,158,11)); }
+        .mini-next { color:#94a3b8; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+        .nav-badge { position:absolute; top:-4px; right:-9px; min-width:16px; height:16px; padding:0 4px; border-radius:9px; background:#ef4444; color:white; font-size:9px; display:grid; place-items:center; }
+        .m-nav-icon { position:relative; }
+        .qr-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; }
+        .qr-tab { padding:9px 6px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-muted); font-weight:800; cursor:pointer; }
+        .qr-tab.active { color:#071018; background:var(--gold); border-color:var(--gold); }
+        .toast-notify.success { border-color:#10b981; } .toast-notify.warn { border-color:#f59e0b; } .toast-notify.danger { border-color:#ef4444; }
+        .empty-state { text-align:center; padding:40px 20px; color:var(--text-muted); }
+        .btn-card-act:disabled { opacity:.3; cursor:not-allowed; }
 </style>
 </head>
 <body>
@@ -2652,7 +3303,7 @@
             </div>
         </div>
         <div style="display:flex; gap:8px;">
-            <button class="btn-alert-act play" id="btn-alert-play">▶ Play Next</button>
+            <button class="btn-alert-act play" id="btn-alert-play">▶ Play Now</button>
             <button class="btn-alert-act queue" id="btn-alert-queue">➕ Add to Queue</button>
             <button class="btn-alert-act dismiss" onclick="dismissCrowdAlert()">✕</button>
         </div>
@@ -2721,7 +3372,7 @@
                             <th>Song Title & Artist</th>
                             <th>Ceremony & Day</th>
                             <th>Language</th>
-                            <th>BPM & Intro</th>
+                            <th>Year</th>
                             <th style="width:130px; text-align:right;">Actions</th>
                         </tr>
                     </thead>
@@ -3005,7 +3656,10 @@
         <!-- ============================================== -->
         <section class="crowd-kiosk-view" id="crowd-kiosk-view">
             <div class="kiosk-header">
-                <h2 style="font-size:22px; color:var(--gold-light); font-weight:900;">💌 Guest Song Request Kiosk</h2>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                    <h2 style="font-size:22px; color:var(--req-pink); font-weight:900;">💌 Guest Song Request Kiosk</h2>
+                    <button class="btn-secondary dj-only" onclick="openRequestsModal()">📋 DJ Inbox (<span id="kiosk-inbox-count">0</span>)</button>
+                </div>
                 <p style="font-size:12px; color:var(--text-muted);">Pick any track from the Groom's Wedding Library to request the DJ!</p>
             </div>
             <div class="search-box" style="margin-bottom:14px;">
@@ -3038,6 +3692,7 @@
             <div class="mini-text-box">
                 <div class="mini-title" id="mini-title">Select a Song</div>
                 <div class="mini-sub" id="mini-sub">Groom-Side Wedding DJ Pro</div>
+                <div class="mini-next" id="mini-next"></div>
             </div>
         </div>
 
@@ -3071,7 +3726,7 @@
             <span>Favs & Rec</span>
         </button>
         <button class="m-nav-tab" id="m-tab-queue" onclick="openQueue()">
-            <span class="m-nav-icon">📑</span>
+            <span class="m-nav-icon">📑<span class="nav-badge" id="m-queue-badge" style="display:none;">0</span></span>
             <span>Queue</span>
         </button>
     </nav>
@@ -3237,10 +3892,14 @@
         <div class="modal-card-custom">
             <button class="modal-close-btn" onclick="closeQRModal()">✕</button>
             <div style="text-align:center;">
-                <h3 style="color:var(--gold-light); font-size:18px; margin-bottom:4px;">📱 Connect Mobile DJ Remote</h3>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
+                <h3 style="color:var(--gold-light); font-size:18px; margin-bottom:4px;">📱 Connect a Phone</h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;" id="qr-help-text">
                     Scan with your Android/iPhone camera to control the DJ sound directly from your phone!
                 </p>
+                <div class="qr-tabs">
+                    <button class="qr-tab active" id="qr-tab-remote" onclick="setQRTarget('remote')">🎛️ DJ Remote</button>
+                    <button class="qr-tab" id="qr-tab-kiosk" onclick="setQRTarget('kiosk')">💌 Guest Requests</button>
+                </div>
                 <div class="qr-code-mount" id="qr-code-mount"></div>
                 <div class="qr-url-text" id="qr-url-text" style="margin-top:12px; font-size:12px; font-weight:700; color:#fff; word-break:break-all;"></div>
                 <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Ensure phone and laptop are on the same Wi-Fi or laptop mobile hotspot.</p>
@@ -14101,6 +14760,35 @@
             { id: 'Bagheli', name: 'Bagheli Rewa Folk', icon: '🌾' }
         ];
 
+        const CEREMONY_GROUPS = {
+            'Baraat Entry': ['Baraat Entry','Baraat & Groom Entry'],
+            'Ghodi Procession': ['Ghodi Procession','Ghodi & Procession'],
+            'Friends & Bhangra': ['Friends & Bhangra','Friends Dance'],
+            'Family Celebration': ['Family Celebration','Family Dance'],
+            'Mayan Mandap': ['Mayan Mandap','Mayan & Mandap'],
+            'Haldi Ceremony': ['Haldi Ceremony','Punjabi Haldi'],
+            'Mehndi Celebration': ['Mehndi Celebration','Mehndi Ceremony'],
+            'Ladies Sangeet': ['Ladies Sangeet','Traditional Sangeet'],
+            'DJ Club Anthems': ['DJ Club Anthems','DJ Party Hits','Trending Hits'],
+            'Pheras & Mantras': ['Pheras & Mantras','Wedding Rituals & Pheras','Pheras Instrumental'],
+            'Reception': ['Reception','Grand Reception']
+        };
+        const DAY_COLORS = { all:'#f59e0b', day1:'#facc15', day2:'#22c55e', day3:'#f43f5e', bagheli:'#fb923c', bhojpuri:'#a855f7', dj:'#06b6d4' };
+        const CEREMONY_COLORS = {
+            'Haldi Ceremony':'#facc15','Punjabi Haldi':'#facc15','Mayan Mandap':'#a3e635','Mayan & Mandap':'#a3e635',
+            'Mehndi Ceremony':'#22c55e','Mehndi Celebration':'#22c55e','Ladies Sangeet':'#ec4899','Traditional Sangeet':'#ec4899',
+            'Couple Dance':'#fb7185','Family Dance':'#38bdf8','Family Celebration':'#38bdf8','Friends Dance':'#06b6d4','Friends & Bhangra':'#06b6d4',
+            'Baraat & Groom Entry':'#f97316','Baraat Entry':'#f97316','Ghodi & Procession':'#c084fc','Ghodi Procession':'#c084fc',
+            'Bride Entry':'#f0abfc','Varmala & Jaimala':'#f43f5e','Wedding Rituals & Pheras':'#fdba74','Pheras Instrumental':'#fdba74','Pheras & Mantras':'#fdba74',
+            'Grand Reception':'#818cf8','Reception':'#818cf8','Vidaai':'#93c5fd','DJ Party Hits':'#8b5cf6','DJ Club Anthems':'#8b5cf6',
+            'Trending Hits':'#ef4444','Evergreen Classics':'#2dd4bf','Funny & Entertaining':'#fb923c'
+        };
+        const LANGUAGE_COLORS = { 'Hindi & Bollywood':'#60a5fa', Punjabi:'#fbbf24', Bhojpuri:'#c084fc', Bagheli:'#2dd4bf' };
+        function hexRgb(hex) { const n=parseInt((hex||'#94a3b8').slice(1),16); return `${n>>16&255},${n>>8&255},${n&255}`; }
+        function ceremonyColor(s) { return CEREMONY_COLORS[s.function] || '#94a3b8'; }
+        function matchesCeremony(s,id) { return (CEREMONY_GROUPS[id] || [id]).includes(s.function); }
+        function setNowColor(song) { document.documentElement.style.setProperty('--now-rgb', hexRgb(song ? ceremonyColor(song) : '#f59e0b')); }
+
         // Fast Dictionary for Popular Live Stream Searches (Instant Zero-Lag Streaming)
         const LIVE_SONG_MAP = {
             'tere bina': { id: 'G5p-E_d56B0', title: 'Tere Bina', artist: 'A.R. Rahman • Guru' },
@@ -14190,6 +14878,7 @@
         let sseReconnectTimer = null;
         let sseReconnectDelay = 1000;
         let isServerConnected = false;
+        const IS_STAGE_HOST = ['localhost','127.0.0.1','::1','[::1]'].includes(window.location.hostname);
 
         // ==============================================
         // 4. AUDIO ENGINE & UNLOCK
@@ -14245,7 +14934,7 @@
             unlockAudioEngine();
 
             // If in remote mode and server is connected:
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('toggle');
                 state.isPlaying = !state.isPlaying;
                 updatePlayStateUI();
@@ -14253,16 +14942,14 @@
             }
 
             // Direct mode or fallback:
-            if (isLiveStreamActive && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
-                const s = ytPlayer.getPlayerState();
-                if (s === 1) {
-                    ytPlayer.pauseVideo();
-                    state.isPlaying = false;
-                } else {
-                    ytPlayer.playVideo();
-                    state.isPlaying = true;
+            if (isLiveStreamActive) {
+                const frame = document.querySelector('#yt-player-dock iframe');
+                if (frame && frame.contentWindow) {
+                    const func = state.isPlaying ? 'pauseVideo' : 'playVideo';
+                    frame.contentWindow.postMessage(JSON.stringify({ event:'command', func:func, args:[] }), '*');
+                    state.isPlaying = !state.isPlaying;
+                    updatePlayStateUI();
                 }
-                updatePlayStateUI();
                 return;
             }
 
@@ -14299,10 +14986,17 @@
             if (!song) return;
 
             // If in remote mode and connected to server:
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('play_song', { song_id: songId });
                 state.currentIndex = allSongs.findIndex(s => s.id === songId);
                 state.isPlaying = true;
+                if (miniTitle) miniTitle.textContent = song.title;
+                if (miniSub) miniSub.textContent = `${song.artist}${song.movie ? ' • ' + song.movie : ''}`;
+                const rt = document.getElementById('remote-live-title');
+                const ra = document.getElementById('remote-live-artist');
+                if (rt) rt.textContent = song.title;
+                if (ra) ra.textContent = `${song.artist}${song.movie ? ' • ' + song.movie : ''}`;
+                setNowColor(song);
                 updatePlayStateUI();
                 addToRecents(songId);
                 return;
@@ -14377,6 +15071,7 @@
             if (remoteArtist) remoteArtist.textContent = `${song.artist}${song.movie ? ' • ' + song.movie : ''}`;
             if (deckCero) deckCero.textContent = song.function;
             if (deckLang) deckLang.textContent = song.language;
+            setNowColor(song);
 
             addToRecents(song.id);
 
@@ -14389,8 +15084,15 @@
                         updateMediaSession(song);
                         broadcastStateToRemotes();
                     }).catch(err => {
+                        if (err && err.name === 'AbortError') return;
                         console.warn('Playback error:', err);
-                        handleFallback(song);
+                        if (err && err.name === 'NotAllowedError') {
+                            state.isPlaying = false;
+                            updatePlayStateUI();
+                            toast('Tap the page once, then press Play', 'warn');
+                            return;
+                        }
+                        // Media loading errors are handled by the audio error event.
                     });
                 }
             } else {
@@ -14411,21 +15113,19 @@
         }
 
         function killCurrentSound() {
-            // Emergency Kill Switch
+            // Emergency stop pauses and rewinds without destroying the user's volume.
             audio.pause();
-            audio.currentTime = 0;
+            try { audio.currentTime = 0; } catch(e) {}
             state.isPlaying = false;
-            state.savedVolume = audio.volume;
-            audio.volume = 0;
 
             if (isLiveStreamActive && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
                 ytPlayer.pauseVideo();
             }
 
             updatePlayStateUI();
-            toast('🛑 EMERGENCY STOP ACTIVATED - SOUND CUT OFF');
+            toast('🛑 EMERGENCY STOP ACTIVATED - SOUND CUT OFF', 'danger');
 
-            if (isServerConnected) {
+            if (!IS_STAGE_HOST && isServerConnected) {
                 sendRemoteControl('emergency_stop');
             }
         }
@@ -14434,28 +15134,28 @@
         // 6. DJ TRANSPORTS & AUDIO CONTROLS
         // ==============================================
         function jumpSeconds(secs) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+                sendRemoteControl('jump', { seconds: secs });
+                toast(secs > 0 ? `⏩ +${secs}s` : `⏪ ${secs}s`);
+                return;
+            }
             if (isLiveStreamActive && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
                 const cur = ytPlayer.getCurrentTime();
                 ytPlayer.seekTo(Math.max(0, cur + secs), true);
                 toast(secs > 0 ? `⏩ +${secs}s` : `⏪ ${secs}s`);
                 return;
             }
-            if (!audio.duration || isNaN(audio.duration)) return;
+            if (!audio.duration || isNaN(audio.duration)) { toast('Start a song first', 'warn'); return; }
             audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + secs));
             toast(secs > 0 ? `⏩ +${secs}s` : `⏪ ${secs}s`);
-            if (state.playbackMode === 'remote' && isServerConnected) {
-                sendRemoteControl('jump', { seconds: secs });
-            }
         }
 
         function playPrev() {
-            const activeSongs = getActiveSongs();
-            if (activeSongs.length === 0) return;
-            if (state.currentIndex <= 0) {
-                playSongById(activeSongs[activeSongs.length - 1].id);
-            } else {
-                playSongById(activeSongs[state.currentIndex - 1].id);
-            }
+            const songs = getFilteredSongs().length ? getFilteredSongs() : getActiveSongs();
+            if (!songs.length) return;
+            const current = getAllSongs()[state.currentIndex];
+            const pos = current ? songs.findIndex(s => s.id === current.id) : 0;
+            playSongById(songs[(pos - 1 + songs.length) % songs.length].id);
         }
 
         function smoothCrossfadeNext() {
@@ -14468,26 +15168,29 @@
                 return;
             }
 
-            const activeSongs = getActiveSongs();
+            const activeSongs = getFilteredSongs().length ? getFilteredSongs() : getActiveSongs();
             if (activeSongs.length === 0) return;
 
             if (state.isShuffle) {
-                const rIdx = Math.floor(Math.random() * activeSongs.length);
-                playSongById(activeSongs[rIdx].id);
+                const current = getAllSongs()[state.currentIndex];
+                let pick = activeSongs[Math.floor(Math.random() * activeSongs.length)];
+                if (activeSongs.length > 1) while (current && pick.id === current.id) pick = activeSongs[Math.floor(Math.random() * activeSongs.length)];
+                playSongById(pick.id);
                 return;
             }
 
-            let nextIdx = state.currentIndex + 1;
-            if (nextIdx >= activeSongs.length) nextIdx = 0;
-            playSongById(activeSongs[nextIdx].id);
+            const current = getAllSongs()[state.currentIndex];
+            const pos = current ? activeSongs.findIndex(s => s.id === current.id) : -1;
+            playSongById(activeSongs[(pos + 1) % activeSongs.length].id);
         }
 
         function seekSong(val) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+                sendRemoteControl('seek', { position: val });
+                return;
+            }
             if (!audio.duration || isNaN(audio.duration)) return;
             audio.currentTime = (val / 100) * audio.duration;
-            if (state.playbackMode === 'remote' && isServerConnected) {
-                sendRemoteControl('seek', { position: val });
-            }
         }
 
         function changeVolume(val) {
@@ -14498,7 +15201,7 @@
             const muteBtn = document.getElementById('deck-mute-btn');
             if (muteBtn) muteBtn.textContent = state.isMuted ? '🔇' : '🔊';
 
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('volume', { value: vol });
             }
         }
@@ -14520,7 +15223,7 @@
             const muteBtn = document.getElementById('deck-mute-btn');
             if (muteBtn) muteBtn.textContent = state.isMuted ? '🔇' : '🔊';
 
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('mute');
             }
         }
@@ -14532,7 +15235,7 @@
                 if (pill) pill.classList.toggle('active', s === secs);
             });
             toast(`⏩ Intro Skip: ${secs}s`);
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('intro_skip', { seconds: secs });
             }
         }
@@ -14540,13 +15243,13 @@
         function setPlaybackSpeed(spd) {
             state.playbackSpeed = spd;
             audio.playbackRate = spd;
-            [1.0, 1.05, 1.10, 1.15].forEach(s => {
-                const idStr = s.toString().replace('.', '');
-                const pill = document.getElementById(`deck-spd-${idStr}`);
-                if (pill) pill.classList.toggle('active', s === spd);
+            const speedIds = { '1': 'deck-spd-1', '1.05': 'deck-spd-105', '1.1': 'deck-spd-110', '1.15': 'deck-spd-115' };
+            Object.entries(speedIds).forEach(([s, id]) => {
+                const pill = document.getElementById(id);
+                if (pill) pill.classList.toggle('active', Number(s) === spd);
             });
             toast(`⏱️ Tempo: ${spd}x`);
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('tempo', { speed: spd });
             }
         }
@@ -14588,17 +15291,19 @@
             const btn = document.getElementById('deck-btn-duck');
             if (btn) btn.classList.toggle('active', state.isDucked);
             toast(state.isDucked ? '🎙️ Mic Ducking: ON (15% Vol)' : '🎙️ Mic Ducking: OFF');
-            if (state.playbackMode === 'remote' && isServerConnected) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('duck_toggle');
             }
         }
 
         function triggerFX(name) {
+            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+                sendRemoteControl('fx', { name: name });
+                toast(`⚡ FX sent to stage: ${name.toUpperCase()}`);
+                return;
+            }
             playFX(name);
             toast(`⚡ FX: ${name.toUpperCase()}`);
-            if (state.playbackMode === 'remote' && isServerConnected) {
-                sendRemoteControl('fx', { name: name });
-            }
         }
 
         function playFX(name) {
@@ -14792,7 +15497,7 @@
             }
             if (favsView) {
                 favsView.classList.toggle('active', mode === 'favs');
-                if (mode === 'favs') renderFavsAndRecents();
+                if (mode === 'favs') switchFavTab('favs');
             }
             if (crowdView) {
                 crowdView.classList.toggle('active', mode === 'crowd');
@@ -14856,13 +15561,14 @@
             let list = getActiveSongs();
 
             if (state.activeDay !== 'all') {
-                list = list.filter(s => s.day_key === state.activeDay);
+                if (state.activeDay === 'dj') list = list.filter(s => ['DJ Party Hits','DJ Club Anthems','Trending Hits'].includes(s.function));
+                else list = list.filter(s => s.day_key === state.activeDay);
             }
 
             if (state.activeCero === 'fav') {
                 list = list.filter(s => state.favorites.has(s.id));
             } else if (state.activeCero !== 'all') {
-                list = list.filter(s => s.function === state.activeCero);
+                list = list.filter(s => matchesCeremony(s, state.activeCero));
             }
 
             if (state.activeLang !== 'all') {
@@ -14986,7 +15692,7 @@
                         const isFav = state.favorites.has(s.id);
 
                         return `
-                            <div class="m-song-card ${isPlayingCur ? 'playing' : ''}" id="m-card-${s.id}">
+                            <div class="m-song-card ${isPlayingCur ? 'playing' : ''}" style="--row-rgb:${hexRgb(ceremonyColor(s))}" id="m-card-${s.id}">
                                 <div class="m-card-idx" onclick="event.stopPropagation(); playSongById(${s.id})">
                                     ${isPlayingCur ? `
                                         <div class="eq-bars">
@@ -14998,8 +15704,8 @@
                                     <div class="m-card-title">${s.title}</div>
                                     <div class="m-card-sub">${s.artist}${s.movie ? ' • ' + s.movie : ''}</div>
                                     <div class="m-card-badges">
-                                        <span class="badge-chip cero">${s.function}</span>
-                                        <span class="badge-chip">${s.language}</span>
+                                        <span class="badge-chip cero" style="--badge-rgb:${hexRgb(ceremonyColor(s))}">${s.function}</span>
+                                        <span class="badge-chip lang" style="--badge-rgb:${hexRgb(LANGUAGE_COLORS[s.language] || '#94a3b8')}">${s.language}</span>
                                     </div>
                                 </div>
                                 <div class="m-card-actions">
@@ -15027,7 +15733,7 @@
                     const isFav = state.favorites.has(s.id);
 
                     return `
-                        <tr class="${isPlayingCur ? 'playing' : ''}" id="desk-row-${s.id}">
+                        <tr class="song-row ${isPlayingCur ? 'playing' : ''}" style="--row-rgb:${hexRgb(ceremonyColor(s))}" id="desk-row-${s.id}">
                             <td>
                                 ${isPlayingCur ? `
                                     <div class="eq-bars">
@@ -15040,10 +15746,10 @@
                                 <div style="font-size:11.5px; color:var(--text-muted);">${s.artist}${s.movie ? ' • ' + s.movie : ''}</div>
                             </td>
                             <td>
-                                <span class="badge-chip cero">${s.function}</span>
+                                <span class="badge-chip cero" style="--badge-rgb:${hexRgb(ceremonyColor(s))}">${s.function}</span>
                             </td>
                             <td>
-                                <span class="badge-chip">${s.language}</span>
+                                <span class="badge-chip lang" style="--badge-rgb:${hexRgb(LANGUAGE_COLORS[s.language] || '#94a3b8')}">${s.language}</span>
                             </td>
                             <td>
                                 <span style="font-size:11.5px; font-family:monospace; color:var(--text-muted);">${s.bpm ? s.bpm + ' BPM' : '128 BPM'}</span>
@@ -15051,7 +15757,7 @@
                             <td style="text-align:right;">
                                 <button class="btn-card-act ${isFav ? 'is-fav' : ''}" onclick="toggleFav(${s.id})">${isFav ? '❤️' : '🤍'}</button>
                                 <button class="btn-card-act" onclick="addToQueue(${s.id})">➕</button>
-                                <button class="btn-gold" style="padding:4px 10px; font-size:11px;" onclick="event.stopPropagation(); playSongById(${s.id})">
+                                <button class="btn-row-play ${isCur ? 'is-current' : ''}" style="--row-rgb:${hexRgb(ceremonyColor(s))}" onclick="event.stopPropagation(); playSongById(${s.id})">
                                     ${isPlayingCur ? '❚❚ Pause' : '▶ Play'}
                                 </button>
                             </td>
@@ -15064,33 +15770,32 @@
         function buildDayNav() {
             const nav = document.getElementById('desktop-day-nav');
             if (!nav) return;
-            nav.innerHTML = DAYS.map(d => `
-                <button class="day-chip ${d.key === state.activeDay ? 'active' : ''}" data-day="${d.key}" onclick="selectDay('${d.key}')">
-                    ${d.name}
-                </button>
-            `).join('');
+            const all = getActiveSongs();
+            nav.innerHTML = DAYS.map(d => {
+                const count = d.key === 'all' ? all.length : d.key === 'dj' ? all.filter(s => ['DJ Party Hits','DJ Club Anthems','Trending Hits'].includes(s.function)).length : all.filter(s => s.day_key === d.key).length;
+                return `<button class="day-chip ${d.key === state.activeDay ? 'active' : ''}" style="--chip-rgb:${hexRgb(DAY_COLORS[d.key])}" data-day="${d.key}" onclick="selectDay('${d.key}')">${d.name} <span class="chip-count">${count}</span></button>`;
+            }).join('');
         }
 
         function buildCeremonyCarousel() {
             const car = document.getElementById('cero-carousel');
             if (!car) return;
-            car.innerHTML = CEREMONIES.map(c => `
-                <button class="cero-pill ${c.id === state.activeCero ? 'active' : ''}" data-cero="${c.id}" onclick="selectCeremony('${c.id}')">
-                    <span style="font-size:14px;">${c.icon}</span>
-                    <span>${c.name}</span>
-                </button>
-            `).join('');
+            const all = getActiveSongs();
+            car.innerHTML = CEREMONIES.map(c => {
+                const count = c.id === 'all' ? all.length : c.id === 'fav' ? state.favorites.size : all.filter(s => matchesCeremony(s, c.id)).length;
+                const color = c.id === 'fav' ? '#ec4899' : (CEREMONY_COLORS[(CEREMONY_GROUPS[c.id] || [c.id])[0]] || '#f59e0b');
+                return `<button class="cero-pill ${c.id === state.activeCero ? 'active' : ''}" style="--chip-rgb:${hexRgb(color)}" data-cero="${c.id}" onclick="selectCeremony('${c.id.replace(/'/g,"\\'")}')"><span>${c.icon}</span><span>${c.name}</span> <span class="chip-count">${count}</span></button>`;
+            }).join('');
         }
 
         function buildLanguageCarousel() {
             const car = document.getElementById('lang-carousel');
             if (!car) return;
-            car.innerHTML = LANGUAGES.map(l => `
-                <button class="lang-pill ${l.id === state.activeLang ? 'active' : ''}" data-lang="${l.id}" onclick="selectLang('${l.id}')">
-                    <span style="font-size:13px;">${l.icon}</span>
-                    <span>${l.name}</span>
-                </button>
-            `).join('');
+            const all = getActiveSongs();
+            car.innerHTML = LANGUAGES.map(l => {
+                const count = l.id === 'all' ? all.length : all.filter(s => s.language === l.id).length;
+                return `<button class="lang-pill ${l.id === state.activeLang ? 'active' : ''}" style="--chip-rgb:${hexRgb(LANGUAGE_COLORS[l.id] || '#f59e0b')}" data-lang="${l.id}" onclick="selectLang('${l.id.replace(/'/g,"\\'")}')"><span>${l.icon}</span><span>${l.name}</span> <span class="chip-count">${count}</span></button>`;
+            }).join('');
         }
 
         // ==============================================
@@ -15105,6 +15810,7 @@
                 toast('❤️ Added to Favourites');
             }
             saveFavorites();
+            buildCeremonyCarousel();
             renderSongList();
             updateFavBadges();
         }
@@ -15247,16 +15953,12 @@
             const warnBanner = document.getElementById('duplicate-warning');
             if (warnBanner) warnBanner.style.display = isDup ? 'block' : 'none';
 
-            // Prepare base64/object
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                pendingAudioUpload = {
-                    filename: file.name,
-                    size: file.size,
-                    dataUrl: e.target.result
-                };
+            pendingAudioUpload = {
+                filename: file.name,
+                size: file.size,
+                file: file,
+                objectUrl: URL.createObjectURL(file)
             };
-            reader.readAsDataURL(file);
         }
 
         function checkDuplicateSong(title, artist, filename) {
@@ -15295,7 +15997,7 @@
                 function: fn,
                 day_key: day,
                 language: lang,
-                audio_url: pendingAudioUpload ? pendingAudioUpload.dataUrl : '',
+                audio_url: pendingAudioUpload ? pendingAudioUpload.objectUrl : '',
                 filename: pendingAudioUpload ? pendingAudioUpload.filename : (title + '.mp3'),
                 size_mb: pendingAudioUpload ? (pendingAudioUpload.size / (1024 * 1024)).toFixed(1) : 4.0,
                 is_custom: true
@@ -15463,7 +16165,10 @@
         }
 
         function saveCustomSongs() {
-            localStorage.setItem('wedding_custom_songs', JSON.stringify(state.customSongs));
+            // Blob URLs only survive this browser session; save metadata without binary audio.
+            const metadata = state.customSongs.map(s => ({ ...s, audio_url: (s.audio_url || '').startsWith('blob:') ? '' : s.audio_url }));
+            try { localStorage.setItem('wedding_custom_songs', JSON.stringify(metadata)); }
+            catch(e) { toast('Browser storage is full; song is available for this session only', 'warn'); }
         }
 
         function loadCustomSongs() {
@@ -15623,6 +16328,8 @@
             const mount = document.getElementById('yt-player-dock');
             if (mount) mount.innerHTML = '<div id="yt-player-container"></div>';
             isLiveStreamActive = false;
+            state.isPlaying = false;
+            updatePlayStateUI();
         }
 
         // ==============================================
@@ -15651,6 +16358,13 @@
         function updateQueueUI() {
             const countBadge = document.getElementById('queue-badge-count');
             if (countBadge) countBadge.textContent = state.queue.length;
+            const navBadge = document.getElementById('m-queue-badge');
+            if (navBadge) { navBadge.textContent = state.queue.length; navBadge.style.display = state.queue.length ? '' : 'none'; }
+            const nextEl = document.getElementById('mini-next');
+            if (nextEl) {
+                const next = state.queue.length ? getAllSongs().find(s => s.id === state.queue[0]) : null;
+                nextEl.textContent = next ? `⏭ Up next: ${next.title}` : '';
+            }
 
             const box = document.getElementById('queue-items-box');
             if (!box) return;
@@ -15694,17 +16408,34 @@
         // ==============================================
         // 15. QR CODE & MOBILE CONNECT
         // ==============================================
-        function openQRModal() {
+        let qrTarget = 'remote';
+        function setQRTarget(target) {
+            qrTarget = target === 'kiosk' ? 'kiosk' : 'remote';
+            document.getElementById('qr-tab-remote')?.classList.toggle('active', qrTarget === 'remote');
+            document.getElementById('qr-tab-kiosk')?.classList.toggle('active', qrTarget === 'kiosk');
+            renderQRCode();
+        }
+
+        function renderQRCode(baseUrl) {
             const mount = document.getElementById('qr-code-mount');
             const urlText = document.getElementById('qr-url-text');
-            const currentUrl = window.location.href;
-
-            if (urlText) urlText.textContent = currentUrl;
+            let url = baseUrl || window.location.href.split('?')[0];
+            if (qrTarget === 'kiosk') url += '?mode=crowd';
+            if (urlText) urlText.textContent = url;
             if (mount) {
-                // Generate QR using SVG / API
-                mount.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}" alt="QR Code" style="width:200px; height:200px; border-radius:12px; background:#fff; padding:8px;">`;
+                try { mount.innerHTML = QRCode(url).createSvgTag(5, 2); }
+                catch(e) { mount.textContent = url; }
             }
+        }
+
+        function openQRModal() {
+            renderQRCode();
             document.getElementById('qr-modal-overlay').classList.add('open');
+            if (['localhost','127.0.0.1'].includes(window.location.hostname)) {
+                fetch('/api/ip').then(r => r.json()).then(info => {
+                    if (info.mobile_url) renderQRCode(info.mobile_url + window.location.pathname);
+                }).catch(() => {});
+            }
         }
 
         function closeQRModal() {
@@ -15727,12 +16458,12 @@
 
                 sseSource.addEventListener('control', (e) => {
                     const data = JSON.parse(e.data);
-                    handleRemoteCommand(data.action, data.payload);
+                    if (IS_STAGE_HOST) handleRemoteCommand(data.action, data.payload);
                 });
 
                 sseSource.addEventListener('state_sync', (e) => {
                     const data = JSON.parse(e.data);
-                    if (state.playbackMode === 'remote') {
+                    if (!IS_STAGE_HOST && state.playbackMode === 'remote') {
                         if (data.current_song_id && (state.currentIndex < 0 || getAllSongs()[state.currentIndex]?.id !== data.current_song_id)) {
                             const all = getAllSongs();
                             const idx = all.findIndex(s => s.id === data.current_song_id);
@@ -15796,6 +16527,7 @@
             else if (action === 'next') { smoothCrossfadeNext(); }
             else if (action === 'prev') { playPrev(); }
             else if (action === 'jump') { jumpSeconds(payload.seconds); }
+            else if (action === 'seek') { seekSong(payload.position); }
             else if (action === 'volume') { changeVolume(payload.value * 100); }
             else if (action === 'mute') { toggleMute(); }
             else if (action === 'intro_skip') { setIntroSkip(payload.seconds); }
@@ -15853,7 +16585,8 @@
         function renderKioskList() {
             const list = document.getElementById('kiosk-songs-list');
             if (!list) return;
-            const songs = getActiveSongs();
+            const q = (document.getElementById('kiosk-search-input')?.value || '').trim().toLowerCase();
+            const songs = getActiveSongs().filter(s => !q || [s.title,s.artist,s.function,s.language].some(v => v && String(v).toLowerCase().includes(q)));
             list.innerHTML = songs.map(s => `
                 <div class="manager-song-item" onclick="openSubmitRequestModal(${s.id})">
                     <div>
@@ -15906,6 +16639,20 @@
             });
         }
 
+        function openRequestsModal() {
+            const overlay = document.getElementById('requests-modal-overlay');
+            const box = document.getElementById('requests-list-box');
+            const count = document.getElementById('req-modal-count');
+            if (overlay) overlay.classList.add('open');
+            if (!box) return;
+            fetch('/api/requests').then(r => r.json()).then(data => {
+                const requests = data.requests || [];
+                if (count) count.textContent = requests.length;
+                const kc = document.getElementById('kiosk-inbox-count'); if (kc) kc.textContent = requests.length;
+                box.innerHTML = requests.length ? requests.map(r => `<div class="manager-song-item"><div><div style="font-weight:800;color:#fff;">${r.song_title}</div><div style="font-size:11px;color:var(--text-muted);">${r.guest_name || 'Guest'}${r.note ? ' • '+r.note : ''}</div></div><button class="btn-gold" onclick="playSongById(${r.song_id}); closeRequestsModal();">▶ Play</button></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);padding:24px;">No guest requests yet.</p>';
+            }).catch(() => { box.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:24px;">Requests are available when the DJ server is running.</p>'; });
+        }
+
         function closeRequestsModal() {
             document.getElementById('requests-modal-overlay').classList.remove('open');
         }
@@ -15914,10 +16661,11 @@
         // 18. TOAST NOTIFICATION
         // ==============================================
         let toastTimeout = null;
-        function toast(msg) {
+        function toast(msg, type = '') {
             const t = document.getElementById('toast-notify');
             if (!t) return;
             t.textContent = msg;
+            t.className = `toast-notify${type ? ' ' + type : ''}`;
             t.classList.add('show');
             if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
@@ -15941,6 +16689,12 @@
             renderSongList();
             initSSE();
 
+            const requestedMode = new URLSearchParams(location.search).get('mode');
+            if (requestedMode === 'crowd') switchAppMode('crowd');
+
+            const kioskSearch = document.getElementById('kiosk-search-input');
+            if (kioskSearch) kioskSearch.addEventListener('input', renderKioskList);
+
             // Setup search listener
             const searchInput = document.getElementById('main-search-input');
             const clearBtn = document.getElementById('search-clear-btn');
@@ -15954,13 +16708,12 @@
 
             // Setup keyboard shortcuts (Space = Play/Pause, Esc = Kill Switch, Left/Right = Skip)
             window.addEventListener('keydown', (e) => {
-                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
                 if (e.code === 'Space') {
                     e.preventDefault();
                     togglePlayPause();
                 } else if (e.code === 'Escape') {
-                    e.preventDefault();
-                    killCurrentSound();
+                    document.querySelectorAll('.modal-overlay-custom.open').forEach(m => m.classList.remove('open'));
                 } else if (e.code === 'ArrowRight') {
                     e.preventDefault();
                     jumpSeconds(5);
