@@ -14,6 +14,8 @@
     <style>
 
 
+
+
         :root {
             --bg-body: #07090e;
             --bg-surface: #0c101a;
@@ -3134,6 +3136,1026 @@
         .toast-notify.success { border-color:#10b981; } .toast-notify.warn { border-color:#f59e0b; } .toast-notify.danger { border-color:#ef4444; }
         .empty-state { text-align:center; padding:40px 20px; color:var(--text-muted); }
         .btn-card-act:disabled { opacity:.3; cursor:not-allowed; }
+
+
+        /* =================================================== */
+        /* 👑 GROOM-SIDE PRO MOBILE DJ & SONG MANAGEMENT STYLES */
+        /* =================================================== */
+
+        /* Views */
+        .dj-deck-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 680px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dj-deck-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .manager-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .manager-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .favs-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .favs-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* Top Bar in Deck */
+        .deck-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .conn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            color: #10b981;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .conn-badge.reconnecting {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+        }
+        .conn-badge.direct {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #06b6d4;
+        }
+        .conn-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .playback-mode-toggle {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 2px;
+            gap: 2px;
+        }
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn.active {
+            background: var(--gold-gradient);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        .btn-emergency-stop {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border: 1px solid #f87171;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s ease;
+        }
+        .btn-emergency-stop:active {
+            transform: scale(0.95);
+        }
+
+        /* Hero DJ Deck Card */
+        .deck-hero-card {
+            background: linear-gradient(145deg, #13192c 0%, #090c16 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.75), 0 0 25px rgba(245, 158, 11, 0.15);
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .deck-vinyl-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .deck-vinyl {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #252a38 0%, #11141e 55%, #05070c 100%);
+            border: 3px solid rgba(245, 158, 11, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 25px rgba(245, 158, 11, 0.25);
+            transition: transform 0.2s ease;
+        }
+        .deck-vinyl.spinning {
+            animation: spin 3s linear infinite;
+        }
+        .deck-vinyl-center {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        .deck-song-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .deck-song-artist {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .deck-badges-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Scrubber */
+        .deck-scrubber {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .deck-time {
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 40px;
+        }
+        .deck-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            outline: none;
+            cursor: pointer;
+        }
+        .deck-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            cursor: pointer;
+        }
+
+        /* Big Thumb DJ Transports */
+        .deck-transports {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .deck-btn-play {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: #07090e;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 28px var(--gold-glow);
+            transition: transform 0.15s ease;
+        }
+        .deck-btn-play:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-ctrl {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-btn-ctrl:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-jump {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .deck-btn-jump:active {
+            transform: scale(0.95);
+        }
+
+        /* Volume Box */
+        .deck-volume-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 23, 38, 0.75);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-mute-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* DJ Module */
+        .deck-module {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-module-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .deck-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .deck-pill {
+            padding: 9px 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        /* Groom Jump Grid */
+        .groom-jump-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .groom-jump-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .groom-jump-btn:hover, .groom-jump-btn:active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-light);
+        }
+
+        /* Song Manager View */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+        .stat-lbl {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .upload-card {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px dashed var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .duplicate-banner {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #fff;
+            text-align: left;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .form-input {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 12px;
+            outline: none;
+        }
+        .form-label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .manager-song-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .manager-song-item.hidden-song {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        /* Favs & Recents View */
+        .favs-nav-pills {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .fav-pill {
+            flex: 1;
+            padding: 9px;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fav-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+        }
+
+        /* Brand Tag */
+        .groom-brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+
+
+        /* =================================================== */
+        /* 👑 GROOM-SIDE PRO MOBILE DJ & SONG MANAGEMENT STYLES */
+        /* =================================================== */
+
+        /* Views */
+        .dj-deck-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 680px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dj-deck-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .manager-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .manager-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .favs-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .favs-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* Top Bar in Deck */
+        .deck-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .conn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            color: #10b981;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .conn-badge.reconnecting {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+        }
+        .conn-badge.direct {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #06b6d4;
+        }
+        .conn-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .playback-mode-toggle {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 2px;
+            gap: 2px;
+        }
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn.active {
+            background: var(--gold-gradient);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        .btn-emergency-stop {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border: 1px solid #f87171;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s ease;
+        }
+        .btn-emergency-stop:active {
+            transform: scale(0.95);
+        }
+
+        /* Hero DJ Deck Card */
+        .deck-hero-card {
+            background: linear-gradient(145deg, #13192c 0%, #090c16 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.75), 0 0 25px rgba(245, 158, 11, 0.15);
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .deck-vinyl-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .deck-vinyl {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #252a38 0%, #11141e 55%, #05070c 100%);
+            border: 3px solid rgba(245, 158, 11, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 25px rgba(245, 158, 11, 0.25);
+            transition: transform 0.2s ease;
+        }
+        .deck-vinyl.spinning {
+            animation: spin 3s linear infinite;
+        }
+        .deck-vinyl-center {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        .deck-song-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .deck-song-artist {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .deck-badges-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Scrubber */
+        .deck-scrubber {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .deck-time {
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 40px;
+        }
+        .deck-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            outline: none;
+            cursor: pointer;
+        }
+        .deck-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            cursor: pointer;
+        }
+
+        /* Big Thumb DJ Transports */
+        .deck-transports {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .deck-btn-play {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: #07090e;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 28px var(--gold-glow);
+            transition: transform 0.15s ease;
+        }
+        .deck-btn-play:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-ctrl {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-btn-ctrl:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-jump {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .deck-btn-jump:active {
+            transform: scale(0.95);
+        }
+
+        /* Volume Box */
+        .deck-volume-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 23, 38, 0.75);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-mute-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* DJ Module */
+        .deck-module {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-module-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .deck-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .deck-pill {
+            padding: 9px 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        /* Groom Jump Grid */
+        .groom-jump-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .groom-jump-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .groom-jump-btn:hover, .groom-jump-btn:active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-light);
+        }
+
+        /* Song Manager View */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+        .stat-lbl {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .upload-card {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px dashed var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .duplicate-banner {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #fff;
+            text-align: left;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .form-input {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 12px;
+            outline: none;
+        }
+        .form-label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .manager-song-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .manager-song-item.hidden-song {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        /* Favs & Recents View */
+        .favs-nav-pills {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .fav-pill {
+            flex: 1;
+            padding: 9px;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fav-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+        }
+
+        /* Brand Tag */
+        .groom-brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
 </style>
 </head>
 <body>
@@ -3148,32 +4170,51 @@
     <header class="app-header">
         <div class="header-left">
             <div class="brand-title">👑 GROOM-SIDE DJ PRO</div>
+            <div class="groom-brand-tag">🤵 Ladke Wale Console</div>
         </div>
 
         <div class="header-right">
             <!-- Emergency Stop Kill Switch -->
-            <button class="btn-emergency-stop" onclick="killCurrentSound()" title="Emergency Sound Cutoff (Space / Esc)" aria-label="Kill switch">
-                🛑 <span class="btn-label">KILL SWITCH</span>
+            <button class="btn-emergency-stop" onclick="killCurrentSound()" title="Emergency Sound Cutoff (Space / Esc)">
+                🛑 KILL SWITCH
             </button>
 
             <!-- Live Streaming button -->
-            <button class="btn-action-neon live" onclick="openLiveSongModal()" title="Play Any Live Song from YouTube/Internet" aria-label="Live song">
-                🌐 <span class="btn-label">LIVE SONG</span>
+            <button class="btn-action-neon live" onclick="openLiveSongModal()" title="Play Any Live Song from YouTube/Internet">
+                🌐 LIVE SONG
             </button>
 
             <!-- Desktop View Switchers -->
             <div class="desktop-mode-pills">
                 <button class="mode-pill active" id="btn-mode-stage" onclick="switchAppMode('stage')">🎵 Library</button>
                 <button class="mode-pill" id="btn-mode-remote" onclick="switchAppMode('deck')">🎛️ DJ Deck</button>
+                <button class="mode-pill" id="btn-mode-manager" onclick="switchAppMode('manager')">📂 Manager</button>
                 <button class="mode-pill" id="btn-mode-favs" onclick="switchAppMode('favs')">❤️ Favs & Recents</button>
+                <button class="mode-pill" id="btn-mode-crowd" onclick="switchAppMode('crowd')">💌 Requests</button>
             </div>
 
             <!-- QR Modal Button -->
-            <button class="btn-action-neon" onclick="openQRModal()" title="Connect Phone via QR Code" aria-label="QR link">
-                📱 <span class="btn-label">QR Link</span>
+            <button class="btn-action-neon" onclick="openQRModal()" title="Connect Phone via QR Code">
+                📱 QR Link
             </button>
         </div>
     </header>
+
+    <!-- Crowd Request Alert Banner -->
+    <div class="crowd-alert-banner" id="crowd-alert-banner" style="display:none;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:20px;">💌</span>
+            <div>
+                <strong style="color:var(--gold-light); font-size:13px;" id="alert-text">Guest Song Request!</strong>
+                <div style="font-size:11px; color:var(--text-muted);">A guest requested a track from the kiosk</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+            <button class="btn-alert-act play" id="btn-alert-play">▶ Play Next</button>
+            <button class="btn-alert-act queue" id="btn-alert-queue">➕ Add to Queue</button>
+            <button class="btn-alert-act dismiss" onclick="dismissCrowdAlert()">✕</button>
+        </div>
+    </div>
 
     <!-- MAIN APP CONTAINER -->
     <main class="app-main-container">
@@ -3206,7 +4247,7 @@
             <div class="search-actions-bar">
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="main-search-input" placeholder="Search 538+ tracks by title, singer, movie, ceremony..." autocomplete="off">
+                    <input type="text" id="main-search-input" placeholder="Search 566+ tracks by title, singer, movie, ceremony..." autocomplete="off">
                     <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" style="display:none;">✕</button>
                 </div>
 
@@ -3220,7 +4261,7 @@
             <div class="stage-header-stats">
                 <div>
                     <h2 class="stage-title" id="stage-title">All Wedding Tracks</h2>
-                    <p class="stage-subtitle" id="stage-meta">538 Songs • Instant High-Res Play</p>
+                    <p class="stage-subtitle" id="stage-meta">566 Songs • Instant High-Res Play</p>
                 </div>
             </div>
 
@@ -3238,7 +4279,7 @@
                             <th>Song Title & Artist</th>
                             <th>Ceremony & Day</th>
                             <th>Language</th>
-                            <th>Year</th>
+                            <th>BPM & Intro</th>
                             <th style="width:130px; text-align:right;">Actions</th>
                         </tr>
                     </thead>
@@ -3317,7 +4358,7 @@
                     <span>⚡ SOUND FX PADS (1-TAP TRIGGER)</span>
                     <span style="font-size:9.5px; opacity:0.8;">INSTANT CROWD HYPE</span>
                 </div>
-                <div class="fx-pads-grid">
+                <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;">
                     <button class="fx-pad-btn" onclick="triggerFX('horn')">📢 Horn</button>
                     <button class="fx-pad-btn" onclick="triggerFX('dhol')">🥁 Dhol</button>
                     <button class="fx-pad-btn" onclick="triggerFX('cheer')">👏 Cheer</button>
@@ -3386,7 +4427,125 @@
         </section>
 
         <!-- ============================================== -->
-        <!-- VIEW 3: FAVOURITES & RECENTLY PLAYED           -->
+        <!-- VIEW 3: SONG MANAGEMENT SYSTEM                 -->
+        <!-- ============================================== -->
+        <section class="manager-view" id="manager-view">
+            <h2 style="font-size:20px; font-weight:900; color:var(--gold-light); margin-bottom:4px;">📂 Song Library Manager</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Upload audio files, detect duplicates, edit song metadata, and manage groom-side tracks.</p>
+
+            <!-- Library Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-total-songs">566</div>
+                    <div class="stat-lbl">Total Songs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-groom-songs">442</div>
+                    <div class="stat-lbl">Groom Focus</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-storage-size">~4.1 GB</div>
+                    <div class="stat-lbl">Storage Size</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-custom-songs">0</div>
+                    <div class="stat-lbl">Custom Tracks</div>
+                </div>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="upload-card">
+                <div style="font-size:32px; margin-bottom:8px;">🎵</div>
+                <h3 style="color:#fff; font-size:15px; font-weight:800; margin-bottom:4px;">Add New Song to Wedding Library</h3>
+                <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">Supports MP3, WAV, M4A, WebM. Preserves existing folder structure.</p>
+
+                <input type="file" id="song-file-input" accept="audio/*" style="display:none;" onchange="handleSongFileSelect(event)">
+                <button class="btn-gold" onclick="document.getElementById('song-file-input').click()">📁 Select Audio File</button>
+
+                <div id="duplicate-warning" class="duplicate-banner">
+                    ⚠️ <strong>Duplicate Warning:</strong> A song with this title or file already exists in your library.
+                </div>
+
+                <div id="upload-form-fields" style="display:none; margin-top:14px;">
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Song Title</label>
+                            <input type="text" class="form-input" id="new-song-title" placeholder="e.g. Tere Bina">
+                        </div>
+                        <div>
+                            <label class="form-label">Singer / Artist</label>
+                            <input type="text" class="form-input" id="new-song-artist" placeholder="e.g. A.R. Rahman">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Movie / Album</label>
+                            <input type="text" class="form-input" id="new-song-movie" placeholder="e.g. Guru">
+                        </div>
+                        <div>
+                            <label class="form-label">Ceremony / Function</label>
+                            <select class="form-input" id="new-song-function">
+                                <option value="Baraat Entry">Baraat Entry</option>
+                                <option value="Ghodi Procession">Ghodi Procession</option>
+                                <option value="Friends & Bhangra">Friends & Bhangra</option>
+                                <option value="Family Celebration">Family Celebration</option>
+                                <option value="Haldi Ceremony">Haldi Ceremony</option>
+                                <option value="Mayan Mandap">Mayan Mandap</option>
+                                <option value="Mehndi Celebration">Mehndi Celebration</option>
+                                <option value="Ladies Sangeet">Ladies Sangeet</option>
+                                <option value="Couple Dance">Couple Dance</option>
+                                <option value="DJ Club Anthems">DJ Club Anthems</option>
+                                <option value="Varmala & Jaimala">Varmala & Jaimala</option>
+                                <option value="Reception">Reception</option>
+                                <option value="Vidaai">Vidaai</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Wedding Day</label>
+                            <select class="form-input" id="new-song-day">
+                                <option value="day1">10 Dec: Mayan & Haldi</option>
+                                <option value="day2">11 Dec: Mehndi & Sangeet</option>
+                                <option value="day3">12 Dec: Wedding Day</option>
+                                <option value="bagheli">Bagheli Folk</option>
+                                <option value="bhojpuri">Bhojpuri Hits</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Language</label>
+                            <select class="form-input" id="new-song-lang">
+                                <option value="Hindi & Bollywood">Hindi & Bollywood</option>
+                                <option value="Punjabi">Punjabi</option>
+                                <option value="Bhojpuri">Bhojpuri</option>
+                                <option value="Bagheli">Bagheli</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn-gold" style="width:100%; margin-top:8px;" onclick="saveNewSong()">💾 Save & Add to DJ Library</button>
+                </div>
+            </div>
+
+            <!-- Custom Songs List -->
+            <div style="margin-top:14px;">
+                <h3 style="color:#fff; font-size:14px; font-weight:800; margin-bottom:8px;">Custom Added Tracks (<span id="custom-songs-count">0</span>)</h3>
+                <div id="custom-songs-container">
+                    <p style="font-size:12px; color:var(--text-muted); text-align:center; padding:18px 0;">No custom songs added yet. Click 'Select Audio File' above to add any MP3!</p>
+                </div>
+            </div>
+
+            <!-- Hidden / Soft-Deleted Songs List -->
+            <div style="margin-top:20px;">
+                <h3 style="color:var(--text-muted); font-size:13px; font-weight:800; margin-bottom:8px;">Hidden Songs (<span id="hidden-songs-count">0</span>)</h3>
+                <div id="hidden-songs-container">
+                    <p style="font-size:11.5px; color:var(--text-muted); text-align:center; padding:10px 0;">No hidden songs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 4: FAVOURITES & RECENTLY PLAYED           -->
         <!-- ============================================== -->
         <section class="favs-view" id="favs-view">
             <div class="favs-nav-pills">
@@ -3396,6 +4555,23 @@
 
             <div id="favs-tab-content">
                 <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 5: CROWD REQUEST KIOSK                    -->
+        <!-- ============================================== -->
+        <section class="crowd-kiosk-view" id="crowd-kiosk-view">
+            <div class="kiosk-header">
+                <h2 style="font-size:22px; color:var(--gold-light); font-weight:900;">💌 Guest Song Request Kiosk</h2>
+                <p style="font-size:12px; color:var(--text-muted);">Pick any track from the Groom's Wedding Library to request the DJ!</p>
+            </div>
+            <div class="search-box" style="margin-bottom:14px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="kiosk-search-input" placeholder="Search songs to request..." autocomplete="off">
+            </div>
+            <div class="kiosk-songs-list" id="kiosk-songs-list">
+                <!-- Dynamically populated -->
             </div>
         </section>
 
@@ -3420,7 +4596,6 @@
             <div class="mini-text-box">
                 <div class="mini-title" id="mini-title">Select a Song</div>
                 <div class="mini-sub" id="mini-sub">Groom-Side Wedding DJ Pro</div>
-                <div class="mini-next" id="mini-next"></div>
             </div>
         </div>
 
@@ -3445,12 +4620,16 @@
             <span class="m-nav-icon">🎛️</span>
             <span>DJ Deck</span>
         </button>
+        <button class="m-nav-tab" id="m-tab-manager" onclick="switchAppMode('manager')">
+            <span class="m-nav-icon">📂</span>
+            <span>Manager</span>
+        </button>
         <button class="m-nav-tab" id="m-tab-favs" onclick="switchAppMode('favs')">
             <span class="m-nav-icon">❤️</span>
             <span>Favs & Rec</span>
         </button>
         <button class="m-nav-tab" id="m-tab-queue" onclick="openQueue()">
-            <span class="m-nav-icon">📑<span class="nav-badge" id="m-queue-badge" style="display:none;">0</span></span>
+            <span class="m-nav-icon">📑</span>
             <span>Queue</span>
         </button>
     </nav>
@@ -3535,7 +4714,69 @@
         </div>
     </div>
 
-    <!-- 2. QUEUE MODAL -->
+    <!-- 2. EDIT SONG METADATA MODAL -->
+    <div class="modal-overlay-custom" id="edit-song-modal">
+        <div class="modal-card-custom" style="max-width:440px;">
+            <button class="modal-close-btn" onclick="closeEditModal()">✕</button>
+            <h3 style="color:#fff; font-size:16px; font-weight:800; margin-bottom:12px;">✏️ Edit Song Details</h3>
+
+            <input type="hidden" id="edit-song-id">
+
+            <div class="form-row" style="grid-template-columns:1fr; margin-bottom:10px;">
+                <div>
+                    <label class="form-label">Song Title</label>
+                    <input type="text" class="form-input" id="edit-song-title">
+                </div>
+            </div>
+            <div class="form-row">
+                <div>
+                    <label class="form-label">Singer / Artist</label>
+                    <input type="text" class="form-input" id="edit-song-artist">
+                </div>
+                <div>
+                    <label class="form-label">Movie / Album</label>
+                    <input type="text" class="form-input" id="edit-song-movie">
+                </div>
+            </div>
+            <div class="form-row">
+                <div>
+                    <label class="form-label">Function</label>
+                    <select class="form-input" id="edit-song-function">
+                        <option value="Baraat Entry">Baraat Entry</option>
+                        <option value="Ghodi Procession">Ghodi Procession</option>
+                        <option value="Friends & Bhangra">Friends & Bhangra</option>
+                        <option value="Family Celebration">Family Celebration</option>
+                        <option value="Haldi Ceremony">Haldi Ceremony</option>
+                        <option value="Mayan Mandap">Mayan Mandap</option>
+                        <option value="Mehndi Celebration">Mehndi Celebration</option>
+                        <option value="Ladies Sangeet">Ladies Sangeet</option>
+                        <option value="Couple Dance">Couple Dance</option>
+                        <option value="DJ Club Anthems">DJ Club Anthems</option>
+                        <option value="Varmala & Jaimala">Varmala & Jaimala</option>
+                        <option value="Reception">Reception</option>
+                        <option value="Vidaai">Vidaai</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Day</label>
+                    <select class="form-input" id="edit-song-day">
+                        <option value="day1">10 Dec: Mayan & Haldi</option>
+                        <option value="day2">11 Dec: Mehndi & Sangeet</option>
+                        <option value="day3">12 Dec: Wedding Day</option>
+                        <option value="bagheli">Bagheli Folk</option>
+                        <option value="bhojpuri">Bhojpuri Hits</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:14px;">
+                <button class="btn-gold" style="flex:1;" onclick="saveSongEdit()">💾 Save Changes</button>
+                <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. QUEUE MODAL -->
     <div class="modal-overlay-custom" id="queue-modal-overlay">
         <div class="modal-card-custom" style="max-width:500px;">
             <button class="modal-close-btn" onclick="closeQueue()">✕</button>
@@ -3554,14 +4795,45 @@
         <div class="modal-card-custom">
             <button class="modal-close-btn" onclick="closeQRModal()">✕</button>
             <div style="text-align:center;">
-                <h3 style="color:var(--gold-light); font-size:18px; margin-bottom:4px;">📱 Connect a Phone</h3>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;" id="qr-help-text">
+                <h3 style="color:var(--gold-light); font-size:18px; margin-bottom:4px;">📱 Connect Mobile DJ Remote</h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
                     Scan with your Android/iPhone camera to control the DJ sound directly from your phone!
                 </p>
                 <div class="qr-code-mount" id="qr-code-mount"></div>
                 <div class="qr-url-text" id="qr-url-text" style="margin-top:12px; font-size:12px; font-weight:700; color:#fff; word-break:break-all;"></div>
                 <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Ensure phone and laptop are on the same Wi-Fi or laptop mobile hotspot.</p>
             </div>
+        </div>
+    </div>
+
+    <!-- 5. REQUESTS MODAL (DJ REVIEW) -->
+    <div class="modal-overlay-custom" id="requests-modal-overlay">
+        <div class="modal-card-custom" style="max-width:520px;">
+            <button class="modal-close-btn" onclick="closeRequestsModal()">✕</button>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+                <h3 style="color:var(--gold-light); font-size:18px; margin:0;">💌 Guest Song Requests (<span id="req-modal-count">0</span>)</h3>
+            </div>
+            <div class="requests-list-box" id="requests-list-box">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. SUBMIT REQUEST MODAL -->
+    <div class="modal-overlay-custom" id="submit-request-modal">
+        <div class="modal-card-custom" style="max-width:400px;">
+            <button class="modal-close-btn" onclick="closeSubmitRequestModal()">✕</button>
+            <h3 style="color:var(--gold-light); font-size:18px; margin-bottom:4px;">💌 Request This Song</h3>
+            <p style="font-size:13px; color:#fff; margin-bottom:14px;" id="modal-req-song-title">Song Name</p>
+            <div style="margin-bottom:12px;">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-input" id="req-guest-name" placeholder="e.g. Rahul / Sharma Family">
+            </div>
+            <div style="margin-bottom:16px;">
+                <label class="form-label">Note for the DJ (Optional)</label>
+                <input type="text" class="form-input" id="req-guest-note" placeholder="e.g. Dedicated to Groom & Friends!">
+            </div>
+            <button class="btn-gold" style="width:100%;" onclick="submitGuestRequest()">Send Request to DJ</button>
         </div>
     </div>
 
@@ -14344,6 +15616,566 @@
     "yt_id": "",
     "size_mb": 10.8,
     "sha256": "ddf6f70f87128fca"
+  },
+  {
+    "id": 539,
+    "title": "Nashik Dhol Tasha Baraat DJ Mix",
+    "artist": "DJ Dhol Tasha",
+    "movie": "Baraat Full Taal",
+    "year": "Trending 2024-2026",
+    "bpm": 138,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Nashik Dhol Tasha Baraat DJ Mix - DJ Dhol Tasha.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Nashik Dhol Tasha Baraat DJ Mix - DJ Dhol Tasha.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Nashik Dhol Tasha Baraat DJ Mix - DJ Dhol Tasha.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.0,
+    "sha256": "8c084f3715a9e3d8"
+  },
+  {
+    "id": 540,
+    "title": "Nagin Band Baaja Baraat DJ Mix",
+    "artist": "Brass Band DJ",
+    "movie": "Band Baaja Taal",
+    "year": "Trending 2024-2026",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Nagin Band Baaja Baraat DJ Mix - Brass Band DJ.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Nagin Band Baaja Baraat DJ Mix - Brass Band DJ.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Nagin Band Baaja Baraat DJ Mix - Brass Band DJ.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.9,
+    "sha256": "42a92f72d2b8aa62"
+  },
+  {
+    "id": 541,
+    "title": "Punjabi Dhol Baraat Taal",
+    "artist": "Punjabi Dhol Masters",
+    "movie": "Dhol Taal Special",
+    "year": "Trending 2024-2026",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Ghodi Procession",
+    "day_key": "day3",
+    "language": "Punjabi",
+    "filename": "Punjabi Dhol Baraat Taal - Punjabi Dhol Masters.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Punjabi Dhol Baraat Taal - Punjabi Dhol Masters.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Punjabi Dhol Baraat Taal - Punjabi Dhol Masters.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.5,
+    "sha256": "abb66fb0b4eaa562"
+  },
+  {
+    "id": 542,
+    "title": "Desi Band Baaja Baraat Dhol Mix",
+    "artist": "Royal Brass Band",
+    "movie": "Baraat Band Baaja",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Ghodi Procession",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Desi Band Baaja Baraat Dhol Mix - Royal Brass Band.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Desi Band Baaja Baraat Dhol Mix - Royal Brass Band.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Desi Band Baaja Baraat Dhol Mix - Royal Brass Band.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.8,
+    "sha256": "05f9c2756b7532af"
+  },
+  {
+    "id": 543,
+    "title": "Dhol Nagada Baraat Full Taal",
+    "artist": "DJ Taal",
+    "movie": "Baraat Taal",
+    "year": "Trending 2024-2026",
+    "bpm": 136,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Dhol Nagada Baraat Full Taal - DJ Taal.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Dhol Nagada Baraat Full Taal - DJ Taal.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Dhol Nagada Baraat Full Taal - DJ Taal.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.1,
+    "sha256": "cdf83b74b4aedec3"
+  },
+  {
+    "id": 544,
+    "title": "Aail Ba Baraat Bhojpuri DJ",
+    "artist": "Pawan Singh",
+    "movie": "Bhojpuri Vivah DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Aail Ba Baraat Bhojpuri DJ - Pawan Singh.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Aail Ba Baraat Bhojpuri DJ - Pawan Singh.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Aail Ba Baraat Bhojpuri DJ - Pawan Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.2,
+    "sha256": "21a28deea449806b"
+  },
+  {
+    "id": 545,
+    "title": "Nache Barati Bhojpuri DJ",
+    "artist": "Khesari Lal Yadav",
+    "movie": "Bhojpuri Baraat DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Nache Barati Bhojpuri DJ - Khesari Lal Yadav.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Nache Barati Bhojpuri DJ - Khesari Lal Yadav.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Nache Barati Bhojpuri DJ - Khesari Lal Yadav.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.4,
+    "sha256": "3ecdef822d367992"
+  },
+  {
+    "id": 546,
+    "title": "Dhol Baje Shahnai Baje Bhojpuri",
+    "artist": "Manoj Tiwari",
+    "movie": "Vivah Utsav",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Dhol Baje Shahnai Baje Bhojpuri - Manoj Tiwari.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Dhol Baje Shahnai Baje Bhojpuri - Manoj Tiwari.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Dhol Baje Shahnai Baje Bhojpuri - Manoj Tiwari.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 12.9,
+    "sha256": "22a704737748f9f3"
+  },
+  {
+    "id": 547,
+    "title": "Bhojpuri Band Baaja Baraat DJ",
+    "artist": "Shilpi Raj",
+    "movie": "Bhojpuri Band Baaja",
+    "year": "Trending 2024-2026",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Ghodi Procession",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Bhojpuri Band Baaja Baraat DJ - Shilpi Raj.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Bhojpuri Band Baaja Baraat DJ - Shilpi Raj.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Bhojpuri Band Baaja Baraat DJ - Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.2,
+    "sha256": "b328d2bf4db47fe4"
+  },
+  {
+    "id": 548,
+    "title": "Saj Dhaj Ke Aail Dulha",
+    "artist": "Ankush Raja",
+    "movie": "Bhojpuri Dulha DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Saj Dhaj Ke Aail Dulha - Ankush Raja.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Saj Dhaj Ke Aail Dulha - Ankush Raja.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Saj Dhaj Ke Aail Dulha - Ankush Raja.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.2,
+    "sha256": "bbf471ee6ea1b64b"
+  },
+  {
+    "id": 549,
+    "title": "Rewa Wali Baraat DJ Mix",
+    "artist": "Avinash Tiwari",
+    "movie": "Rewa Barat DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Rewa Wali Baraat DJ Mix - Avinash Tiwari.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Rewa Wali Baraat DJ Mix - Avinash Tiwari.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Rewa Wali Baraat DJ Mix - Avinash Tiwari.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.2,
+    "sha256": "d8a0e6b0c06d5d44"
+  },
+  {
+    "id": 550,
+    "title": "Bagheli Barat Dhol Taal DJ",
+    "artist": "Bagheli DJ",
+    "movie": "Vindhya Taal DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Bagheli Barat Dhol Taal DJ - Bagheli DJ.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Barat Dhol Taal DJ - Bagheli DJ.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Barat Dhol Taal DJ - Bagheli DJ.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 2.1,
+    "sha256": "b619770d5b360d1b"
+  },
+  {
+    "id": 551,
+    "title": "Rewa Ke Dulha Baraat DJ",
+    "artist": "Abhishek Rashik",
+    "movie": "Rewa Special",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Ghodi Procession",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Rewa Ke Dulha Baraat DJ - Abhishek Rashik.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Rewa Ke Dulha Baraat DJ - Abhishek Rashik.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Rewa Ke Dulha Baraat DJ - Abhishek Rashik.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.4,
+    "sha256": "f80e3bc73d73c72a"
+  },
+  {
+    "id": 552,
+    "title": "Bagheli Band Baaja Baraat Song",
+    "artist": "Subham Tiwari",
+    "movie": "Bagheli Vivah DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Ghodi Procession",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Bagheli Band Baaja Baraat Song - Subham Tiwari.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Band Baaja Baraat Song - Subham Tiwari.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Band Baaja Baraat Song - Subham Tiwari.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 10.6,
+    "sha256": "ae796fdc5c3ed203"
+  },
+  {
+    "id": 553,
+    "title": "Bagheli Rai Dholak Taal Dance",
+    "artist": "Rewa Lok DJ",
+    "movie": "Bagheli Folk DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Friends & Bhangra",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Bagheli Rai Dholak Taal Dance - Rewa Lok DJ.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Rai Dholak Taal Dance - Rewa Lok DJ.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Rai Dholak Taal Dance - Rewa Lok DJ.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.7,
+    "sha256": "a58144c3cc58cd18"
+  },
+  {
+    "id": 554,
+    "title": "Naatu Naatu (Hindi DJ Bass)",
+    "artist": "Vishal Mishra, Rahul Sipligunj",
+    "movie": "RRR",
+    "year": "Trending 2024-2026",
+    "bpm": 136,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Naatu Naatu (Hindi DJ Bass) - Vishal Mishra.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Naatu Naatu (Hindi DJ Bass) - Vishal Mishra.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Naatu Naatu (Hindi DJ Bass) - Vishal Mishra.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.9,
+    "sha256": "cdd78f433ef0b6ad"
+  },
+  {
+    "id": 555,
+    "title": "Subha Hone Na De (DJ Mix)",
+    "artist": "Mika Singh, Shefali Alvares",
+    "movie": "Desi Boyz",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Subha Hone Na De (DJ Mix) - Mika Singh.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Subha Hone Na De (DJ Mix) - Mika Singh.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Subha Hone Na De (DJ Mix) - Mika Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.4,
+    "sha256": "87fae74778b0d86b"
+  },
+  {
+    "id": 556,
+    "title": "Kar Gayi Chull (DJ Taal)",
+    "artist": "Badshah, Fazilpuria",
+    "movie": "Kapoor & Sons",
+    "year": "Trending 2024-2026",
+    "bpm": 126,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Friends & Bhangra",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Kar Gayi Chull (DJ Taal) - Badshah.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Kar Gayi Chull (DJ Taal) - Badshah.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Kar Gayi Chull (DJ Taal) - Badshah.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.5,
+    "sha256": "0c0d153a3e8b3a2e"
+  },
+  {
+    "id": 557,
+    "title": "Ghungroo (Party Taal)",
+    "artist": "Arijit Singh, Shilpa Rao",
+    "movie": "War",
+    "year": "Trending 2024-2026",
+    "bpm": 122,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Ghungroo (Party Taal) - Arijit Singh.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Ghungroo (Party Taal) - Arijit Singh.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Ghungroo (Party Taal) - Arijit Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.1,
+    "sha256": "d91ee7d251aa7957"
+  },
+  {
+    "id": 558,
+    "title": "Tukur Tukur (Baraat Dance)",
+    "artist": "Arijit Singh, Kanika Kapoor",
+    "movie": "Dilwale",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Family Celebration",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Tukur Tukur (Baraat Dance) - Arijit Singh.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Tukur Tukur (Baraat Dance) - Arijit Singh.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Tukur Tukur (Baraat Dance) - Arijit Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 8.6,
+    "sha256": "fc8ae38119da877c"
+  },
+  {
+    "id": 559,
+    "title": "Nashik Dhol Feel The Bass (Full Taal)",
+    "artist": "DJ Nashik Dhol",
+    "movie": "Full Taal Hard Bass",
+    "year": "Trending 2025-2026",
+    "bpm": 140,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Nashik Dhol Feel The Bass - DJ Nashik Dhol.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Nashik Dhol Feel The Bass - DJ Nashik Dhol.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Nashik Dhol Feel The Bass - DJ Nashik Dhol.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.0,
+    "sha256": "8c084f3715a9e3d8"
+  },
+  {
+    "id": 560,
+    "title": "Kadak Local Dhol Tasha Tapori Mix",
+    "artist": "DJ Tapori Taal",
+    "movie": "Baraat Mahol Special",
+    "year": "Trending 2025-2026",
+    "bpm": 138,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Kadak Local Dhol Tasha Tapori Mix - DJ Tapori Taal.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Kadak Local Dhol Tasha Tapori Mix - DJ Tapori Taal.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Kadak Local Dhol Tasha Tapori Mix - DJ Tapori Taal.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.3,
+    "sha256": "e1aaeffa98fb6e63"
+  },
+  {
+    "id": 561,
+    "title": "Bani Laika (DJ Taal)",
+    "artist": "Pawan Singh, Shilpi Raj",
+    "movie": "Bhojpuri Trending 2025",
+    "year": "Trending 2025-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Bani Laika - Pawan Singh, Shilpi Raj.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Bani Laika - Pawan Singh, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Bani Laika - Pawan Singh, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.8,
+    "sha256": "5e12df1c02020d3f"
+  },
+  {
+    "id": 562,
+    "title": "Babuaan VS Ahiraan (DJ Anthem)",
+    "artist": "Pawan Singh, Khesari Lal, Shilpi Raj",
+    "movie": "Powerhouse DJ Mix",
+    "year": "Trending 2025-2026",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Babuaan VS Ahiraan - Pawan Singh, Khesari Lal.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Babuaan VS Ahiraan - Pawan Singh, Khesari Lal.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Babuaan VS Ahiraan - Pawan Singh, Khesari Lal.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.9,
+    "sha256": "dec4307cc7a636af"
+  },
+  {
+    "id": 563,
+    "title": "Dil Ke Dhadkan (Bagheli Hit)",
+    "artist": "Abhishek Rashik, Avinash Tiwari",
+    "movie": "Rewa Bagheli Special",
+    "year": "Trending 2025-2026",
+    "bpm": 122,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Couple Dance",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Dil Ke Dhadkan - Abhishek Rashik, Avinash Tiwari.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Dil Ke Dhadkan - Abhishek Rashik, Avinash Tiwari.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Dil Ke Dhadkan - Abhishek Rashik, Avinash Tiwari.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.1,
+    "sha256": "930222448d7acacc"
+  },
+  {
+    "id": 564,
+    "title": "Ee Chanda (Bagheli DJ)",
+    "artist": "Abhishek Rashik, Avinash Tiwari",
+    "movie": "Vindhya Bagheli",
+    "year": "Trending 2025-2026",
+    "bpm": 124,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Ladies Sangeet",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Ee Chanda - Abhishek Rashik, Avinash Tiwari.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Ee Chanda - Abhishek Rashik, Avinash Tiwari.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Ee Chanda - Abhishek Rashik, Avinash Tiwari.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.7,
+    "sha256": "9a0fab0fdb898256"
+  },
+  {
+    "id": 565,
+    "title": "Badhaura Ghumaye De (Rewa Folk DJ)",
+    "artist": "Abhishek Rashik, Avinash Tiwari",
+    "movie": "Rewa Barat Fun",
+    "year": "Trending 2025-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Friends & Bhangra",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Badhaura Ghumaye De - Abhishek Rashik, Avinash Tiwari.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Badhaura Ghumaye De - Abhishek Rashik, Avinash Tiwari.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Badhaura Ghumaye De - Abhishek Rashik, Avinash Tiwari.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 8.8,
+    "sha256": "c4f58682175cf284"
+  },
+  {
+    "id": 566,
+    "title": "Hamari Dulahi Ko Kya Dekha Hai",
+    "artist": "Abhishek Rashik, Avinash Tiwari",
+    "movie": "Rewa Vivah Comedy DJ",
+    "year": "Trending 2025-2026",
+    "bpm": 126,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Family Celebration",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Hamari Dulahi Ko Kya Dekha Hai - Abhishek Rashik.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Hamari Dulahi Ko Kya Dekha Hai - Abhishek Rashik.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Hamari Dulahi Ko Kya Dekha Hai - Abhishek Rashik.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.7,
+    "sha256": "13a4a4e32f7dfc12"
   }
 ];
 
@@ -14351,7 +16183,7 @@
         // 2. CONSTANTS & GROOM-SIDE WEDDING STRUCTURE
         // ==============================================
         const DAYS = [
-            { key: 'all', name: '✨ All 538 Songs' },
+            { key: 'all', name: '✨ All 566 Songs' },
             { key: 'day1', name: '10 Dec: Mayan, Tel & Haldi' },
             { key: 'day2', name: '11 Dec: Mehndi & Sangeet' },
             { key: 'day3', name: '12 Dec: Baraat & Wedding' },
@@ -14387,35 +16219,6 @@
             { id: 'Bagheli', name: 'Bagheli Rewa Folk', icon: '🌾' }
         ];
 
-        const CEREMONY_GROUPS = {
-            'Baraat Entry': ['Baraat Entry','Baraat & Groom Entry'],
-            'Ghodi Procession': ['Ghodi Procession','Ghodi & Procession'],
-            'Friends & Bhangra': ['Friends & Bhangra','Friends Dance'],
-            'Family Celebration': ['Family Celebration','Family Dance'],
-            'Mayan Mandap': ['Mayan Mandap','Mayan & Mandap'],
-            'Haldi Ceremony': ['Haldi Ceremony','Punjabi Haldi'],
-            'Mehndi Celebration': ['Mehndi Celebration','Mehndi Ceremony'],
-            'Ladies Sangeet': ['Ladies Sangeet','Traditional Sangeet'],
-            'DJ Club Anthems': ['DJ Club Anthems','DJ Party Hits','Trending Hits'],
-            'Pheras & Mantras': ['Pheras & Mantras','Wedding Rituals & Pheras','Pheras Instrumental'],
-            'Reception': ['Reception','Grand Reception']
-        };
-        const DAY_COLORS = { all:'#f59e0b', day1:'#facc15', day2:'#22c55e', day3:'#f43f5e', bagheli:'#fb923c', bhojpuri:'#a855f7', dj:'#06b6d4' };
-        const CEREMONY_COLORS = {
-            'Haldi Ceremony':'#facc15','Punjabi Haldi':'#facc15','Mayan Mandap':'#a3e635','Mayan & Mandap':'#a3e635',
-            'Mehndi Ceremony':'#22c55e','Mehndi Celebration':'#22c55e','Ladies Sangeet':'#ec4899','Traditional Sangeet':'#ec4899',
-            'Couple Dance':'#fb7185','Family Dance':'#38bdf8','Family Celebration':'#38bdf8','Friends Dance':'#06b6d4','Friends & Bhangra':'#06b6d4',
-            'Baraat & Groom Entry':'#f97316','Baraat Entry':'#f97316','Ghodi & Procession':'#c084fc','Ghodi Procession':'#c084fc',
-            'Bride Entry':'#f0abfc','Varmala & Jaimala':'#f43f5e','Wedding Rituals & Pheras':'#fdba74','Pheras Instrumental':'#fdba74','Pheras & Mantras':'#fdba74',
-            'Grand Reception':'#818cf8','Reception':'#818cf8','Vidaai':'#93c5fd','DJ Party Hits':'#8b5cf6','DJ Club Anthems':'#8b5cf6',
-            'Trending Hits':'#ef4444','Evergreen Classics':'#2dd4bf','Funny & Entertaining':'#fb923c'
-        };
-        const LANGUAGE_COLORS = { 'Hindi & Bollywood':'#60a5fa', Punjabi:'#fbbf24', Bhojpuri:'#c084fc', Bagheli:'#2dd4bf' };
-        function hexRgb(hex) { const n=parseInt((hex||'#94a3b8').slice(1),16); return `${n>>16&255},${n>>8&255},${n&255}`; }
-        function ceremonyColor(s) { return CEREMONY_COLORS[s.function] || '#94a3b8'; }
-        function matchesCeremony(s,id) { return (CEREMONY_GROUPS[id] || [id]).includes(s.function); }
-        function setNowColor(song) { document.documentElement.style.setProperty('--now-rgb', hexRgb(song ? ceremonyColor(song) : '#f59e0b')); }
-
         // Fast Dictionary for Popular Live Stream Searches (Instant Zero-Lag Streaming)
         const LIVE_SONG_MAP = {
             'tere bina': { id: 'G5p-E_d56B0', title: 'Tere Bina', artist: 'A.R. Rahman • Guru' },
@@ -14439,7 +16242,7 @@
             currentIndex: -1,
             isPlaying: false,
             playbackMode: 'remote', // 'remote' (Laptop DJ) or 'direct' (Phone Speaker)
-            appMode: 'stage', // 'stage', 'deck', 'favs'
+            appMode: 'stage', // 'stage', 'deck', 'manager', 'favs', 'crowd'
             serverPathMode: 'auto',
             retryFlipped: false,
             localFilesMap: new Map(),
@@ -14505,7 +16308,6 @@
         let sseReconnectTimer = null;
         let sseReconnectDelay = 1000;
         let isServerConnected = false;
-        const IS_STAGE_HOST = ['localhost','127.0.0.1','::1','[::1]'].includes(window.location.hostname);
 
         // ==============================================
         // 4. AUDIO ENGINE & UNLOCK
@@ -14521,12 +16323,7 @@
             return audioCtx;
         }
 
-        // The Web Audio graph is only built when Bass Boost or Mic Duck is switched on.
-        // Routing <audio> through Web Audio makes phones stop the music when the screen
-        // locks, and it silences the audio entirely on file:// pages. Normal playback
-        // therefore uses the plain <audio> element, like a regular music app.
         function setupAudioGraph() {
-            if (!window.location.protocol.startsWith('http')) return;
             try {
                 const ctx = getAudioContext();
                 if (!audioSourceNode && audio) {
@@ -14566,7 +16363,7 @@
             unlockAudioEngine();
 
             // If in remote mode and server is connected:
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('toggle');
                 state.isPlaying = !state.isPlaying;
                 updatePlayStateUI();
@@ -14574,14 +16371,16 @@
             }
 
             // Direct mode or fallback:
-            if (isLiveStreamActive) {
-                const frame = document.querySelector('#yt-player-dock iframe');
-                if (frame && frame.contentWindow) {
-                    const func = state.isPlaying ? 'pauseVideo' : 'playVideo';
-                    frame.contentWindow.postMessage(JSON.stringify({ event:'command', func:func, args:[] }), '*');
-                    state.isPlaying = !state.isPlaying;
-                    updatePlayStateUI();
+            if (isLiveStreamActive && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+                const s = ytPlayer.getPlayerState();
+                if (s === 1) {
+                    ytPlayer.pauseVideo();
+                    state.isPlaying = false;
+                } else {
+                    ytPlayer.playVideo();
+                    state.isPlaying = true;
                 }
+                updatePlayStateUI();
                 return;
             }
 
@@ -14605,18 +16404,11 @@
                     });
                 }
             } else {
-                markUserPause();
                 audio.pause();
                 state.isPlaying = false;
                 updatePlayStateUI();
             }
         }
-
-        // Remember when the user (or the Kill Switch) paused on purpose, so that only
-        // pauses caused by the screen locking / app switching get auto-resumed.
-        let lastUserPauseAt = 0;
-        let lastHiddenAt = 0;
-        function markUserPause() { lastUserPauseAt = Date.now(); }
 
         function playSongById(songId) {
             unlockAudioEngine();
@@ -14625,17 +16417,10 @@
             if (!song) return;
 
             // If in remote mode and connected to server:
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('play_song', { song_id: songId });
                 state.currentIndex = allSongs.findIndex(s => s.id === songId);
                 state.isPlaying = true;
-                if (miniTitle) miniTitle.textContent = song.title;
-                if (miniSub) miniSub.textContent = `${song.artist}${song.movie ? ' • ' + song.movie : ''}`;
-                const rt = document.getElementById('remote-live-title');
-                const ra = document.getElementById('remote-live-artist');
-                if (rt) rt.textContent = song.title;
-                if (ra) ra.textContent = `${song.artist}${song.movie ? ' • ' + song.movie : ''}`;
-                setNowColor(song);
                 updatePlayStateUI();
                 addToRecents(songId);
                 return;
@@ -14664,6 +16449,8 @@
                 }
                 hideLiveDock();
             }
+
+            setupAudioGraph();
 
             // Set source
             const filenameLower = song.filename ? song.filename.toLowerCase() : '';
@@ -14708,7 +16495,6 @@
             if (remoteArtist) remoteArtist.textContent = `${song.artist}${song.movie ? ' • ' + song.movie : ''}`;
             if (deckCero) deckCero.textContent = song.function;
             if (deckLang) deckLang.textContent = song.language;
-            setNowColor(song);
 
             addToRecents(song.id);
 
@@ -14721,15 +16507,8 @@
                         updateMediaSession(song);
                         broadcastStateToRemotes();
                     }).catch(err => {
-                        if (err && err.name === 'AbortError') return;
                         console.warn('Playback error:', err);
-                        if (err && err.name === 'NotAllowedError') {
-                            state.isPlaying = false;
-                            updatePlayStateUI();
-                            toast('Tap the page once, then press Play', 'warn');
-                            return;
-                        }
-                        // Media loading errors are handled by the audio error event.
+                        handleFallback(song);
                     });
                 }
             } else {
@@ -14750,20 +16529,21 @@
         }
 
         function killCurrentSound() {
-            // Emergency stop pauses and rewinds without destroying the user's volume.
-            markUserPause();
+            // Emergency Kill Switch
             audio.pause();
-            try { audio.currentTime = 0; } catch(e) {}
+            audio.currentTime = 0;
             state.isPlaying = false;
+            state.savedVolume = audio.volume;
+            audio.volume = 0;
 
             if (isLiveStreamActive && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
                 ytPlayer.pauseVideo();
             }
 
             updatePlayStateUI();
-            toast('🛑 EMERGENCY STOP ACTIVATED - SOUND CUT OFF', 'danger');
+            toast('🛑 EMERGENCY STOP ACTIVATED - SOUND CUT OFF');
 
-            if (!IS_STAGE_HOST && isServerConnected) {
+            if (isServerConnected) {
                 sendRemoteControl('emergency_stop');
             }
         }
@@ -14772,28 +16552,28 @@
         // 6. DJ TRANSPORTS & AUDIO CONTROLS
         // ==============================================
         function jumpSeconds(secs) {
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
-                sendRemoteControl('jump', { seconds: secs });
-                toast(secs > 0 ? `⏩ +${secs}s` : `⏪ ${secs}s`);
-                return;
-            }
             if (isLiveStreamActive && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
                 const cur = ytPlayer.getCurrentTime();
                 ytPlayer.seekTo(Math.max(0, cur + secs), true);
                 toast(secs > 0 ? `⏩ +${secs}s` : `⏪ ${secs}s`);
                 return;
             }
-            if (!audio.duration || isNaN(audio.duration)) { toast('Start a song first', 'warn'); return; }
+            if (!audio.duration || isNaN(audio.duration)) return;
             audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + secs));
             toast(secs > 0 ? `⏩ +${secs}s` : `⏪ ${secs}s`);
+            if (state.playbackMode === 'remote' && isServerConnected) {
+                sendRemoteControl('jump', { seconds: secs });
+            }
         }
 
         function playPrev() {
-            const songs = getFilteredSongs().length ? getFilteredSongs() : getActiveSongs();
-            if (!songs.length) return;
-            const current = getAllSongs()[state.currentIndex];
-            const pos = current ? songs.findIndex(s => s.id === current.id) : 0;
-            playSongById(songs[(pos - 1 + songs.length) % songs.length].id);
+            const activeSongs = getActiveSongs();
+            if (activeSongs.length === 0) return;
+            if (state.currentIndex <= 0) {
+                playSongById(activeSongs[activeSongs.length - 1].id);
+            } else {
+                playSongById(activeSongs[state.currentIndex - 1].id);
+            }
         }
 
         function smoothCrossfadeNext() {
@@ -14806,29 +16586,26 @@
                 return;
             }
 
-            const activeSongs = getFilteredSongs().length ? getFilteredSongs() : getActiveSongs();
+            const activeSongs = getActiveSongs();
             if (activeSongs.length === 0) return;
 
             if (state.isShuffle) {
-                const current = getAllSongs()[state.currentIndex];
-                let pick = activeSongs[Math.floor(Math.random() * activeSongs.length)];
-                if (activeSongs.length > 1) while (current && pick.id === current.id) pick = activeSongs[Math.floor(Math.random() * activeSongs.length)];
-                playSongById(pick.id);
+                const rIdx = Math.floor(Math.random() * activeSongs.length);
+                playSongById(activeSongs[rIdx].id);
                 return;
             }
 
-            const current = getAllSongs()[state.currentIndex];
-            const pos = current ? activeSongs.findIndex(s => s.id === current.id) : -1;
-            playSongById(activeSongs[(pos + 1) % activeSongs.length].id);
+            let nextIdx = state.currentIndex + 1;
+            if (nextIdx >= activeSongs.length) nextIdx = 0;
+            playSongById(activeSongs[nextIdx].id);
         }
 
         function seekSong(val) {
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
-                sendRemoteControl('seek', { position: val });
-                return;
-            }
             if (!audio.duration || isNaN(audio.duration)) return;
             audio.currentTime = (val / 100) * audio.duration;
+            if (state.playbackMode === 'remote' && isServerConnected) {
+                sendRemoteControl('seek', { position: val });
+            }
         }
 
         function changeVolume(val) {
@@ -14839,7 +16616,7 @@
             const muteBtn = document.getElementById('deck-mute-btn');
             if (muteBtn) muteBtn.textContent = state.isMuted ? '🔇' : '🔊';
 
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('volume', { value: vol });
             }
         }
@@ -14861,7 +16638,7 @@
             const muteBtn = document.getElementById('deck-mute-btn');
             if (muteBtn) muteBtn.textContent = state.isMuted ? '🔇' : '🔊';
 
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('mute');
             }
         }
@@ -14873,7 +16650,7 @@
                 if (pill) pill.classList.toggle('active', s === secs);
             });
             toast(`⏩ Intro Skip: ${secs}s`);
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('intro_skip', { seconds: secs });
             }
         }
@@ -14881,13 +16658,13 @@
         function setPlaybackSpeed(spd) {
             state.playbackSpeed = spd;
             audio.playbackRate = spd;
-            const speedIds = { '1': 'deck-spd-1', '1.05': 'deck-spd-105', '1.1': 'deck-spd-110', '1.15': 'deck-spd-115' };
-            Object.entries(speedIds).forEach(([s, id]) => {
-                const pill = document.getElementById(id);
-                if (pill) pill.classList.toggle('active', Number(s) === spd);
+            [1.0, 1.05, 1.10, 1.15].forEach(s => {
+                const idStr = s.toString().replace('.', '');
+                const pill = document.getElementById(`deck-spd-${idStr}`);
+                if (pill) pill.classList.toggle('active', s === spd);
             });
             toast(`⏱️ Tempo: ${spd}x`);
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('tempo', { speed: spd });
             }
         }
@@ -14907,10 +16684,17 @@
             state.isPartyMix = !state.isPartyMix;
             const btn = document.getElementById('deck-btn-party');
             if (btn) btn.classList.toggle('active', state.isPartyMix);
-            // The 2.5 minute check runs from the audio 'timeupdate' event, which keeps
-            // firing with the screen off. (A setInterval timer is throttled in the background.)
-            state.partyAdvancedFor = null;
-            toast(state.isPartyMix ? '🎉 Party Mix: 2.5 min auto-next ON' : '🎉 Party Mix: OFF');
+            if (state.isPartyMix) {
+                toast('🎉 Party Mix: 2.5 min Fast Auto-Crossfade ON');
+                state.partyTimer = setInterval(() => {
+                    if (state.isPlaying && audio.currentTime >= 150) {
+                        smoothCrossfadeNext();
+                    }
+                }, 3000);
+            } else {
+                toast('🎉 Party Mix: OFF');
+                if (state.partyTimer) clearInterval(state.partyTimer);
+            }
         }
 
         function toggleDucking() {
@@ -14918,30 +16702,21 @@
             setupAudioGraph();
             if (duckGainNode) {
                 duckGainNode.gain.value = state.isDucked ? 0.15 : 1.0;
-            } else if (state.isDucked) {
-                // No Web Audio graph available (file:// page): lower the element volume instead.
-                state.preDuckVolume = audio.volume;
-                audio.volume = Math.max(0, state.preDuckVolume * 0.15);
-            } else if (state.preDuckVolume != null) {
-                audio.volume = state.preDuckVolume;
-                state.preDuckVolume = null;
             }
             const btn = document.getElementById('deck-btn-duck');
             if (btn) btn.classList.toggle('active', state.isDucked);
             toast(state.isDucked ? '🎙️ Mic Ducking: ON (15% Vol)' : '🎙️ Mic Ducking: OFF');
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
+            if (state.playbackMode === 'remote' && isServerConnected) {
                 sendRemoteControl('duck_toggle');
             }
         }
 
         function triggerFX(name) {
-            if (!IS_STAGE_HOST && state.playbackMode === 'remote' && isServerConnected) {
-                sendRemoteControl('fx', { name: name });
-                toast(`⚡ FX sent to stage: ${name.toUpperCase()}`);
-                return;
-            }
             playFX(name);
             toast(`⚡ FX: ${name.toUpperCase()}`);
+            if (state.playbackMode === 'remote' && isServerConnected) {
+                sendRemoteControl('fx', { name: name });
+            }
         }
 
         function playFX(name) {
@@ -15035,29 +16810,11 @@
         });
 
         audio.addEventListener('pause', () => {
-            // Spotify-like behaviour: if the browser paused the music only because the screen
-            // locked or the user switched apps (not a deliberate pause, not the end of the
-            // song), keep it playing.
-            const now = Date.now();
-            // Only within ~2 s of the page being hidden (screen lock / app switch). A pause that
-            // comes later (phone call, another app taking audio focus) is respected.
-            const justHidden = (now - lastHiddenAt) < 2000;
-            const deliberate = (now - lastUserPauseAt) < 1500;
-            const atEnd = audio.ended || (isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.5);
-            if (state.isPlaying && justHidden && !deliberate && !atEnd && !audio.error && audio.getAttribute('src')) {
-                const p = audio.play();
-                if (p && typeof p.catch === 'function') p.catch(() => {
-                    state.isPlaying = false;
-                    updatePlayStateUI();
-                });
-                return;
-            }
             state.isPlaying = false;
             updatePlayStateUI();
             broadcastStateToRemotes();
         });
 
-        let lastPositionSecond = -1;
         audio.addEventListener('timeupdate', () => {
             if (!audio.duration || isNaN(audio.duration)) return;
             const cur = audio.currentTime;
@@ -15068,22 +16825,6 @@
             if (deskSlider) deskSlider.value = pct;
             if (deskTimeCur) deskTimeCur.textContent = formatTime(cur);
             if (deskTimeDur) deskTimeDur.textContent = formatTime(dur);
-
-            // Lock-screen progress bar
-            const sec = Math.floor(cur);
-            if (sec !== lastPositionSecond && 'mediaSession' in navigator && navigator.mediaSession.setPositionState) {
-                lastPositionSecond = sec;
-                try {
-                    navigator.mediaSession.setPositionState({ duration: dur, playbackRate: audio.playbackRate || 1, position: Math.min(cur, dur) });
-                } catch (e) {}
-            }
-
-            // Party Mix: move to the next song after 2.5 minutes (works with the screen off)
-            const song = getAllSongs()[state.currentIndex];
-            if (state.isPartyMix && state.isPlaying && cur >= 150 && song && state.partyAdvancedFor !== song.id) {
-                state.partyAdvancedFor = song.id;
-                smoothCrossfadeNext();
-            }
         });
 
         audio.addEventListener('ended', () => {
@@ -15124,55 +16865,17 @@
         }
 
         function updateMediaSession(song) {
-            if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
-                try {
-                    navigator.mediaSession.metadata = new MediaMetadata({
-                        title: song.title,
-                        artist: `${song.artist}${song.movie ? ' • ' + song.movie : ''}`,
-                        album: "Brother's Wedding 2026",
-                        artwork: [
-                            { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-                            { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
-                        ]
-                    });
-                } catch (e) {}
-            }
-        }
-
-        // Lock-screen / notification / headset controls (Play, Pause, Next, Previous, seek)
-        function setupMediaSessionHandlers() {
-            if (!('mediaSession' in navigator)) return;
-            const set = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {} };
-            set('play', () => { if (!state.isPlaying) togglePlayPause(); });
-            set('pause', () => { if (state.isPlaying) togglePlayPause(); });
-            set('stop', () => { if (state.isPlaying) togglePlayPause(); });
-            set('previoustrack', () => playPrev());
-            set('nexttrack', () => smoothCrossfadeNext());
-            set('seekbackward', (d) => jumpSeconds(-((d && d.seekOffset) || 10)));
-            set('seekforward', (d) => jumpSeconds((d && d.seekOffset) || 10));
-            set('seekto', (d) => {
-                if (d && isFinite(d.seekTime) && isFinite(audio.duration)) audio.currentTime = Math.min(d.seekTime, audio.duration);
-            });
-        }
-
-        // Keep music going when the screen turns off or another app is opened.
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                lastHiddenAt = Date.now();
-                return;
-            }
-            // Back in the app: wake the audio engine and re-sync the play/pause UI.
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-            if (state.isPlaying && audio.paused && audio.getAttribute('src') && (Date.now() - lastUserPauseAt) > 1500 && !isLiveStreamActive) {
-                const p = audio.play();
-                if (p && typeof p.catch === 'function') p.catch(() => {
-                    state.isPlaying = false;
-                    updatePlayStateUI();
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: song.title,
+                    artist: `${song.artist}${song.movie ? ' • ' + song.movie : ''}`,
+                    album: "Brother's Wedding 2026",
+                    artwork: [
+                        { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
+                    ]
                 });
             }
-            updatePlayStateUI();
-        });
-        window.addEventListener('pagehide', () => { lastHiddenAt = Date.now(); });
+        }
 
         // ==============================================
         // 8. NAVIGATION & APP MODES
@@ -15183,27 +16886,38 @@
             // Desktop pills
             document.getElementById('btn-mode-stage')?.classList.toggle('active', mode === 'stage');
             document.getElementById('btn-mode-remote')?.classList.toggle('active', mode === 'deck');
+            document.getElementById('btn-mode-manager')?.classList.toggle('active', mode === 'manager');
             document.getElementById('btn-mode-favs')?.classList.toggle('active', mode === 'favs');
+            document.getElementById('btn-mode-crowd')?.classList.toggle('active', mode === 'crowd');
 
             // Mobile bottom tabs
             document.getElementById('m-tab-stage')?.classList.toggle('active', mode === 'stage');
             document.getElementById('m-tab-remote')?.classList.toggle('active', mode === 'deck');
+            document.getElementById('m-tab-manager')?.classList.toggle('active', mode === 'manager');
             document.getElementById('m-tab-favs')?.classList.toggle('active', mode === 'favs');
 
             const stageArea = document.getElementById('stage-area');
             const deckView = document.getElementById('pocket-remote-view');
+            const managerView = document.getElementById('manager-view');
             const favsView = document.getElementById('favs-view');
+            const crowdView = document.getElementById('crowd-kiosk-view');
 
             if (stageArea) stageArea.style.display = (mode === 'stage') ? 'flex' : 'none';
             if (deckView) deckView.classList.toggle('active', mode === 'deck');
+            if (managerView) {
+                managerView.classList.toggle('active', mode === 'manager');
+                if (mode === 'manager') renderManagerView();
+            }
             if (favsView) {
                 favsView.classList.toggle('active', mode === 'favs');
-                if (mode === 'favs') switchFavTab('favs');
+                if (mode === 'favs') renderFavsAndRecents();
+            }
+            if (crowdView) {
+                crowdView.classList.toggle('active', mode === 'crowd');
+                if (mode === 'crowd') renderKioskList();
             }
 
             window.scrollTo(0, 0);
-            const mainScroll = document.querySelector('.app-main-container');
-            if (mainScroll) mainScroll.scrollTop = 0;
         }
 
         function setPlaybackMode(mode) {
@@ -15258,14 +16972,13 @@
             let list = getActiveSongs();
 
             if (state.activeDay !== 'all') {
-                if (state.activeDay === 'dj') list = list.filter(s => ['DJ Party Hits','DJ Club Anthems','Trending Hits'].includes(s.function));
-                else list = list.filter(s => s.day_key === state.activeDay);
+                list = list.filter(s => s.day_key === state.activeDay);
             }
 
             if (state.activeCero === 'fav') {
                 list = list.filter(s => state.favorites.has(s.id));
             } else if (state.activeCero !== 'all') {
-                list = list.filter(s => matchesCeremony(s, state.activeCero));
+                list = list.filter(s => s.function === state.activeCero);
             }
 
             if (state.activeLang !== 'all') {
@@ -15286,42 +16999,27 @@
             return list;
         }
 
-        function updateFilterSelectionUI() {
-            document.querySelectorAll('.day-chip').forEach(chip => {
-                chip.classList.toggle('active', chip.dataset.day === state.activeDay);
-            });
-            document.querySelectorAll('.cero-pill').forEach(pill => {
-                pill.classList.toggle('active', pill.dataset.cero === state.activeCero);
-            });
-            document.querySelectorAll('.lang-pill').forEach(pill => {
-                pill.classList.toggle('active', pill.dataset.lang === state.activeLang);
-            });
-        }
-
         function selectDay(dayKey) {
-            // Only one chip filter can be active at a time.
             state.activeDay = dayKey;
-            state.activeCero = 'all';
-            state.activeLang = 'all';
-            updateFilterSelectionUI();
+            document.querySelectorAll('.day-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.day === dayKey);
+            });
             renderSongList();
         }
 
         function selectCeremony(ceroId) {
-            // Clear day and language when a ceremony is selected.
-            state.activeDay = 'all';
             state.activeCero = ceroId;
-            state.activeLang = 'all';
-            updateFilterSelectionUI();
+            document.querySelectorAll('.cero-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.cero === ceroId);
+            });
             renderSongList();
         }
 
         function selectLang(langId) {
-            // Clear day and ceremony when a language is selected.
-            state.activeDay = 'all';
-            state.activeCero = 'all';
             state.activeLang = langId;
-            updateFilterSelectionUI();
+            document.querySelectorAll('.lang-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.lang === langId);
+            });
             renderSongList();
         }
 
@@ -15332,10 +17030,11 @@
             state.searchQuery = '';
             const searchInput = document.getElementById('main-search-input');
             if (searchInput) searchInput.value = '';
-            const clearBtn = document.getElementById('search-clear-btn');
-            if (clearBtn) clearBtn.style.display = 'none';
-            updateFilterSelectionUI();
-            renderSongList();
+            document.getElementById('search-clear-btn').style.display = 'none';
+
+            selectDay('all');
+            selectCeremony('all');
+            selectLang('all');
         }
 
         function clearSearch() {
@@ -15403,7 +17102,7 @@
                         const isFav = state.favorites.has(s.id);
 
                         return `
-                            <div class="m-song-card ${isPlayingCur ? 'playing' : ''}" style="--row-rgb:${hexRgb(ceremonyColor(s))}" id="m-card-${s.id}">
+                            <div class="m-song-card ${isPlayingCur ? 'playing' : ''}" id="m-card-${s.id}">
                                 <div class="m-card-idx" onclick="event.stopPropagation(); playSongById(${s.id})">
                                     ${isPlayingCur ? `
                                         <div class="eq-bars">
@@ -15415,8 +17114,8 @@
                                     <div class="m-card-title">${s.title}</div>
                                     <div class="m-card-sub">${s.artist}${s.movie ? ' • ' + s.movie : ''}</div>
                                     <div class="m-card-badges">
-                                        <span class="badge-chip cero" style="--badge-rgb:${hexRgb(ceremonyColor(s))}">${s.function}</span>
-                                        <span class="badge-chip lang" style="--badge-rgb:${hexRgb(LANGUAGE_COLORS[s.language] || '#94a3b8')}">${s.language}</span>
+                                        <span class="badge-chip cero">${s.function}</span>
+                                        <span class="badge-chip">${s.language}</span>
                                     </div>
                                 </div>
                                 <div class="m-card-actions">
@@ -15444,7 +17143,7 @@
                     const isFav = state.favorites.has(s.id);
 
                     return `
-                        <tr class="song-row ${isPlayingCur ? 'playing' : ''}" style="--row-rgb:${hexRgb(ceremonyColor(s))}" id="desk-row-${s.id}">
+                        <tr class="${isPlayingCur ? 'playing' : ''}" id="desk-row-${s.id}">
                             <td>
                                 ${isPlayingCur ? `
                                     <div class="eq-bars">
@@ -15457,10 +17156,10 @@
                                 <div style="font-size:11.5px; color:var(--text-muted);">${s.artist}${s.movie ? ' • ' + s.movie : ''}</div>
                             </td>
                             <td>
-                                <span class="badge-chip cero" style="--badge-rgb:${hexRgb(ceremonyColor(s))}">${s.function}</span>
+                                <span class="badge-chip cero">${s.function}</span>
                             </td>
                             <td>
-                                <span class="badge-chip lang" style="--badge-rgb:${hexRgb(LANGUAGE_COLORS[s.language] || '#94a3b8')}">${s.language}</span>
+                                <span class="badge-chip">${s.language}</span>
                             </td>
                             <td>
                                 <span style="font-size:11.5px; font-family:monospace; color:var(--text-muted);">${s.bpm ? s.bpm + ' BPM' : '128 BPM'}</span>
@@ -15468,7 +17167,7 @@
                             <td style="text-align:right;">
                                 <button class="btn-card-act ${isFav ? 'is-fav' : ''}" onclick="toggleFav(${s.id})">${isFav ? '❤️' : '🤍'}</button>
                                 <button class="btn-card-act" onclick="addToQueue(${s.id})">➕</button>
-                                <button class="btn-row-play ${isCur ? 'is-current' : ''}" style="--row-rgb:${hexRgb(ceremonyColor(s))}" onclick="event.stopPropagation(); playSongById(${s.id})">
+                                <button class="btn-gold" style="padding:4px 10px; font-size:11px;" onclick="event.stopPropagation(); playSongById(${s.id})">
                                     ${isPlayingCur ? '❚❚ Pause' : '▶ Play'}
                                 </button>
                             </td>
@@ -15481,32 +17180,33 @@
         function buildDayNav() {
             const nav = document.getElementById('desktop-day-nav');
             if (!nav) return;
-            const all = getActiveSongs();
-            nav.innerHTML = DAYS.map(d => {
-                const count = d.key === 'all' ? all.length : d.key === 'dj' ? all.filter(s => ['DJ Party Hits','DJ Club Anthems','Trending Hits'].includes(s.function)).length : all.filter(s => s.day_key === d.key).length;
-                return `<button class="day-chip ${d.key === state.activeDay ? 'active' : ''}" style="--chip-rgb:${hexRgb(DAY_COLORS[d.key])}" data-day="${d.key}" onclick="selectDay('${d.key}')">${d.name} <span class="chip-count">${count}</span></button>`;
-            }).join('');
+            nav.innerHTML = DAYS.map(d => `
+                <button class="day-chip ${d.key === state.activeDay ? 'active' : ''}" data-day="${d.key}" onclick="selectDay('${d.key}')">
+                    ${d.name}
+                </button>
+            `).join('');
         }
 
         function buildCeremonyCarousel() {
             const car = document.getElementById('cero-carousel');
             if (!car) return;
-            const all = getActiveSongs();
-            car.innerHTML = CEREMONIES.map(c => {
-                const count = c.id === 'all' ? all.length : c.id === 'fav' ? state.favorites.size : all.filter(s => matchesCeremony(s, c.id)).length;
-                const color = c.id === 'fav' ? '#ec4899' : (CEREMONY_COLORS[(CEREMONY_GROUPS[c.id] || [c.id])[0]] || '#f59e0b');
-                return `<button class="cero-pill ${c.id === state.activeCero ? 'active' : ''}" style="--chip-rgb:${hexRgb(color)}" data-cero="${c.id}" onclick="selectCeremony('${c.id.replace(/'/g,"\\'")}')"><span>${c.icon}</span><span>${c.name}</span> <span class="chip-count">${count}</span></button>`;
-            }).join('');
+            car.innerHTML = CEREMONIES.map(c => `
+                <button class="cero-pill ${c.id === state.activeCero ? 'active' : ''}" data-cero="${c.id}" onclick="selectCeremony('${c.id}')">
+                    <span style="font-size:14px;">${c.icon}</span>
+                    <span>${c.name}</span>
+                </button>
+            `).join('');
         }
 
         function buildLanguageCarousel() {
             const car = document.getElementById('lang-carousel');
             if (!car) return;
-            const all = getActiveSongs();
-            car.innerHTML = LANGUAGES.map(l => {
-                const count = l.id === 'all' ? all.length : all.filter(s => s.language === l.id).length;
-                return `<button class="lang-pill ${l.id === state.activeLang ? 'active' : ''}" style="--chip-rgb:${hexRgb(LANGUAGE_COLORS[l.id] || '#f59e0b')}" data-lang="${l.id}" onclick="selectLang('${l.id.replace(/'/g,"\\'")}')"><span>${l.icon}</span><span>${l.name}</span> <span class="chip-count">${count}</span></button>`;
-            }).join('');
+            car.innerHTML = LANGUAGES.map(l => `
+                <button class="lang-pill ${l.id === state.activeLang ? 'active' : ''}" data-lang="${l.id}" onclick="selectLang('${l.id}')">
+                    <span style="font-size:13px;">${l.icon}</span>
+                    <span>${l.name}</span>
+                </button>
+            `).join('');
         }
 
         // ==============================================
@@ -15521,7 +17221,6 @@
                 toast('❤️ Added to Favourites');
             }
             saveFavorites();
-            buildCeremonyCarousel();
             renderSongList();
             updateFavBadges();
         }
@@ -15664,12 +17363,16 @@
             const warnBanner = document.getElementById('duplicate-warning');
             if (warnBanner) warnBanner.style.display = isDup ? 'block' : 'none';
 
-            pendingAudioUpload = {
-                filename: file.name,
-                size: file.size,
-                file: file,
-                objectUrl: URL.createObjectURL(file)
+            // Prepare base64/object
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                pendingAudioUpload = {
+                    filename: file.name,
+                    size: file.size,
+                    dataUrl: e.target.result
+                };
             };
+            reader.readAsDataURL(file);
         }
 
         function checkDuplicateSong(title, artist, filename) {
@@ -15708,7 +17411,7 @@
                 function: fn,
                 day_key: day,
                 language: lang,
-                audio_url: pendingAudioUpload ? pendingAudioUpload.objectUrl : '',
+                audio_url: pendingAudioUpload ? pendingAudioUpload.dataUrl : '',
                 filename: pendingAudioUpload ? pendingAudioUpload.filename : (title + '.mp3'),
                 size_mb: pendingAudioUpload ? (pendingAudioUpload.size / (1024 * 1024)).toFixed(1) : 4.0,
                 is_custom: true
@@ -15876,10 +17579,7 @@
         }
 
         function saveCustomSongs() {
-            // Blob URLs only survive this browser session; save metadata without binary audio.
-            const metadata = state.customSongs.map(s => ({ ...s, audio_url: (s.audio_url || '').startsWith('blob:') ? '' : s.audio_url }));
-            try { localStorage.setItem('wedding_custom_songs', JSON.stringify(metadata)); }
-            catch(e) { toast('Browser storage is full; song is available for this session only', 'warn'); }
+            localStorage.setItem('wedding_custom_songs', JSON.stringify(state.customSongs));
         }
 
         function loadCustomSongs() {
@@ -16004,7 +17704,6 @@
 
         function playLiveDirect(ytId, title, artist) {
             closeLiveSongModal();
-            markUserPause();
             audio.pause();
             isLiveStreamActive = true;
             currentLiveTitle = title;
@@ -16040,8 +17739,6 @@
             const mount = document.getElementById('yt-player-dock');
             if (mount) mount.innerHTML = '<div id="yt-player-container"></div>';
             isLiveStreamActive = false;
-            state.isPlaying = false;
-            updatePlayStateUI();
         }
 
         // ==============================================
@@ -16070,13 +17767,6 @@
         function updateQueueUI() {
             const countBadge = document.getElementById('queue-badge-count');
             if (countBadge) countBadge.textContent = state.queue.length;
-            const navBadge = document.getElementById('m-queue-badge');
-            if (navBadge) { navBadge.textContent = state.queue.length; navBadge.style.display = state.queue.length ? '' : 'none'; }
-            const nextEl = document.getElementById('mini-next');
-            if (nextEl) {
-                const next = state.queue.length ? getAllSongs().find(s => s.id === state.queue[0]) : null;
-                nextEl.textContent = next ? `⏭ Up next: ${next.title}` : '';
-            }
 
             const box = document.getElementById('queue-items-box');
             if (!box) return;
@@ -16120,25 +17810,17 @@
         // ==============================================
         // 15. QR CODE & MOBILE CONNECT
         // ==============================================
-        function renderQRCode(baseUrl) {
+        function openQRModal() {
             const mount = document.getElementById('qr-code-mount');
             const urlText = document.getElementById('qr-url-text');
-            const url = baseUrl || window.location.href.split('?')[0];
-            if (urlText) urlText.textContent = url;
-            if (mount) {
-                try { mount.innerHTML = QRCode(url).createSvgTag(5, 2); }
-                catch(e) { mount.textContent = url; }
-            }
-        }
+            const currentUrl = window.location.href;
 
-        function openQRModal() {
-            renderQRCode();
-            document.getElementById('qr-modal-overlay').classList.add('open');
-            if (['localhost','127.0.0.1'].includes(window.location.hostname)) {
-                fetch('/api/ip').then(r => r.json()).then(info => {
-                    if (info.mobile_url) renderQRCode(info.mobile_url + window.location.pathname);
-                }).catch(() => {});
+            if (urlText) urlText.textContent = currentUrl;
+            if (mount) {
+                // Generate QR using SVG / API
+                mount.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}" alt="QR Code" style="width:200px; height:200px; border-radius:12px; background:#fff; padding:8px;">`;
             }
+            document.getElementById('qr-modal-overlay').classList.add('open');
         }
 
         function closeQRModal() {
@@ -16161,12 +17843,12 @@
 
                 sseSource.addEventListener('control', (e) => {
                     const data = JSON.parse(e.data);
-                    if (IS_STAGE_HOST) handleRemoteCommand(data.action, data.payload);
+                    handleRemoteCommand(data.action, data.payload);
                 });
 
                 sseSource.addEventListener('state_sync', (e) => {
                     const data = JSON.parse(e.data);
-                    if (!IS_STAGE_HOST && state.playbackMode === 'remote') {
+                    if (state.playbackMode === 'remote') {
                         if (data.current_song_id && (state.currentIndex < 0 || getAllSongs()[state.currentIndex]?.id !== data.current_song_id)) {
                             const all = getAllSongs();
                             const idx = all.findIndex(s => s.id === data.current_song_id);
@@ -16176,6 +17858,11 @@
                         state.isDucked = !!data.is_ducked;
                         updatePlayStateUI();
                     }
+                });
+
+                sseSource.addEventListener('new_request', (e) => {
+                    const req = JSON.parse(e.data);
+                    showCrowdAlertBanner(req);
                 });
 
                 sseSource.onerror = () => {
@@ -16225,7 +17912,6 @@
             else if (action === 'next') { smoothCrossfadeNext(); }
             else if (action === 'prev') { playPrev(); }
             else if (action === 'jump') { jumpSeconds(payload.seconds); }
-            else if (action === 'seek') { seekSong(payload.position); }
             else if (action === 'volume') { changeVolume(payload.value * 100); }
             else if (action === 'mute') { toggleMute(); }
             else if (action === 'intro_skip') { setIntroSkip(payload.seconds); }
@@ -16252,16 +17938,102 @@
             }).catch(() => {});
         }
 
+        // ==============================================
+        // 17. CROWD REQUESTS & KIOSK
+        // ==============================================
+        let pendingAlertRequest = null;
+
+        function showCrowdAlertBanner(req) {
+            pendingAlertRequest = req;
+            const banner = document.getElementById('crowd-alert-banner');
+            const alertText = document.getElementById('alert-text');
+            if (alertText) alertText.textContent = `💌 "${req.song_title}" requested by ${req.guest_name || 'Guest'}!`;
+            if (banner) banner.style.display = 'flex';
+
+            document.getElementById('btn-alert-play').onclick = () => {
+                playSongById(req.song_id);
+                dismissCrowdAlert();
+            };
+            document.getElementById('btn-alert-queue').onclick = () => {
+                addToQueue(req.song_id);
+                dismissCrowdAlert();
+            };
+        }
+
+        function dismissCrowdAlert() {
+            const banner = document.getElementById('crowd-alert-banner');
+            if (banner) banner.style.display = 'none';
+            pendingAlertRequest = null;
+        }
+
+        function renderKioskList() {
+            const list = document.getElementById('kiosk-songs-list');
+            if (!list) return;
+            const songs = getActiveSongs();
+            list.innerHTML = songs.map(s => `
+                <div class="manager-song-item" onclick="openSubmitRequestModal(${s.id})">
+                    <div>
+                        <div style="font-size:13px; font-weight:700; color:#fff;">${s.title}</div>
+                        <div style="font-size:11px; color:var(--text-muted);">${s.artist} • ${s.function}</div>
+                    </div>
+                    <button class="btn-gold" style="padding:4px 10px; font-size:11px;">Request 💌</button>
+                </div>
+            `).join('');
+        }
+
+        let requestingSongId = null;
+        function openSubmitRequestModal(songId) {
+            requestingSongId = songId;
+            const song = getAllSongs().find(s => s.id === songId);
+            if (!song) return;
+            document.getElementById('modal-req-song-title').textContent = `${song.title} - ${song.artist}`;
+            document.getElementById('submit-request-modal').classList.add('open');
+        }
+
+        function closeSubmitRequestModal() {
+            document.getElementById('submit-request-modal').classList.remove('open');
+        }
+
+        function submitGuestRequest() {
+            const name = document.getElementById('req-guest-name').value.trim() || 'A Wedding Guest';
+            const note = document.getElementById('req-guest-note').value.trim();
+            const song = getAllSongs().find(s => s.id === requestingSongId);
+
+            if (!song) return;
+
+            const reqPayload = {
+                song_id: song.id,
+                song_title: song.title,
+                artist: song.artist,
+                guest_name: name,
+                note: note
+            };
+
+            fetch('/api/requests', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(reqPayload)
+            }).then(() => {
+                toast('💌 Request sent to DJ!');
+                closeSubmitRequestModal();
+            }).catch(() => {
+                toast('💌 Request noted!');
+                closeSubmitRequestModal();
+            });
+        }
+
+        function closeRequestsModal() {
+            document.getElementById('requests-modal-overlay').classList.remove('open');
+        }
 
         // ==============================================
         // 18. TOAST NOTIFICATION
         // ==============================================
         let toastTimeout = null;
-        function toast(msg, type = '') {
+        function toast(msg) {
             const t = document.getElementById('toast-notify');
             if (!t) return;
             t.textContent = msg;
-            t.className = `toast-notify${type ? ' ' + type : ''}`;
             t.classList.add('show');
             if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
@@ -16278,14 +18050,12 @@
             loadCustomSongs();
             loadSongOverrides();
             loadDeletedSongs();
-            setupMediaSessionHandlers();
 
             buildDayNav();
             buildCeremonyCarousel();
             buildLanguageCarousel();
             renderSongList();
             initSSE();
-
 
             // Setup search listener
             const searchInput = document.getElementById('main-search-input');
@@ -16300,12 +18070,13 @@
 
             // Setup keyboard shortcuts (Space = Play/Pause, Esc = Kill Switch, Left/Right = Skip)
             window.addEventListener('keydown', (e) => {
-                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
                 if (e.code === 'Space') {
                     e.preventDefault();
                     togglePlayPause();
                 } else if (e.code === 'Escape') {
-                    document.querySelectorAll('.modal-overlay-custom.open').forEach(m => m.classList.remove('open'));
+                    e.preventDefault();
+                    killCurrentSound();
                 } else if (e.code === 'ArrowRight') {
                     e.preventDefault();
                     jumpSeconds(5);

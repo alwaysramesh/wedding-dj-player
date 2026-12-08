@@ -11,3 +11,6 @@ Thumbs.db
 
 # Temp files
 *.compressed.webm
+
+# Local offline All Songs pack (too large for single GitHub push; kept locally for DJ server)
+All Songs/
