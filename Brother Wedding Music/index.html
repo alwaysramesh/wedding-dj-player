@@ -16,6 +16,7 @@
 
 
 
+
         :root {
             --bg-body: #07090e;
             --bg-surface: #0c101a;
@@ -4156,6 +4157,516 @@
             letter-spacing: 0.5px;
         }
 
+
+
+        /* =================================================== */
+        /* 👑 GROOM-SIDE PRO MOBILE DJ & SONG MANAGEMENT STYLES */
+        /* =================================================== */
+
+        /* Views */
+        .dj-deck-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 680px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dj-deck-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .manager-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .manager-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .favs-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .favs-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* Top Bar in Deck */
+        .deck-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .conn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            color: #10b981;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .conn-badge.reconnecting {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+        }
+        .conn-badge.direct {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #06b6d4;
+        }
+        .conn-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .playback-mode-toggle {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 2px;
+            gap: 2px;
+        }
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn.active {
+            background: var(--gold-gradient);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        .btn-emergency-stop {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border: 1px solid #f87171;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s ease;
+        }
+        .btn-emergency-stop:active {
+            transform: scale(0.95);
+        }
+
+        /* Hero DJ Deck Card */
+        .deck-hero-card {
+            background: linear-gradient(145deg, #13192c 0%, #090c16 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.75), 0 0 25px rgba(245, 158, 11, 0.15);
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .deck-vinyl-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .deck-vinyl {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #252a38 0%, #11141e 55%, #05070c 100%);
+            border: 3px solid rgba(245, 158, 11, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 25px rgba(245, 158, 11, 0.25);
+            transition: transform 0.2s ease;
+        }
+        .deck-vinyl.spinning {
+            animation: spin 3s linear infinite;
+        }
+        .deck-vinyl-center {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        .deck-song-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .deck-song-artist {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .deck-badges-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Scrubber */
+        .deck-scrubber {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .deck-time {
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 40px;
+        }
+        .deck-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            outline: none;
+            cursor: pointer;
+        }
+        .deck-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            cursor: pointer;
+        }
+
+        /* Big Thumb DJ Transports */
+        .deck-transports {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .deck-btn-play {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: #07090e;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 28px var(--gold-glow);
+            transition: transform 0.15s ease;
+        }
+        .deck-btn-play:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-ctrl {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-btn-ctrl:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-jump {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .deck-btn-jump:active {
+            transform: scale(0.95);
+        }
+
+        /* Volume Box */
+        .deck-volume-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 23, 38, 0.75);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-mute-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* DJ Module */
+        .deck-module {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-module-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .deck-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .deck-pill {
+            padding: 9px 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        /* Groom Jump Grid */
+        .groom-jump-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .groom-jump-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .groom-jump-btn:hover, .groom-jump-btn:active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-light);
+        }
+
+        /* Song Manager View */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+        .stat-lbl {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .upload-card {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px dashed var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .duplicate-banner {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #fff;
+            text-align: left;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .form-input {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 12px;
+            outline: none;
+        }
+        .form-label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .manager-song-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .manager-song-item.hidden-song {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        /* Favs & Recents View */
+        .favs-nav-pills {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .fav-pill {
+            flex: 1;
+            padding: 9px;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fav-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+        }
+
+        /* Brand Tag */
+        .groom-brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
 </style>
 </head>
 <body>
@@ -4247,7 +4758,7 @@
             <div class="search-actions-bar">
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="main-search-input" placeholder="Search 566+ tracks by title, singer, movie, ceremony..." autocomplete="off">
+                    <input type="text" id="main-search-input" placeholder="Search 594+ tracks by title, singer, movie, ceremony..." autocomplete="off">
                     <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" style="display:none;">✕</button>
                 </div>
 
@@ -4261,7 +4772,7 @@
             <div class="stage-header-stats">
                 <div>
                     <h2 class="stage-title" id="stage-title">All Wedding Tracks</h2>
-                    <p class="stage-subtitle" id="stage-meta">566 Songs • Instant High-Res Play</p>
+                    <p class="stage-subtitle" id="stage-meta">594 Songs • Instant High-Res Play</p>
                 </div>
             </div>
 
@@ -4436,15 +4947,15 @@
             <!-- Library Stats Row -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-total-songs">566</div>
+                    <div class="stat-val" id="stat-total-songs">594</div>
                     <div class="stat-lbl">Total Songs</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-groom-songs">442</div>
+                    <div class="stat-val" id="stat-groom-songs">470</div>
                     <div class="stat-lbl">Groom Focus</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-storage-size">~4.1 GB</div>
+                    <div class="stat-val" id="stat-storage-size">~5.6 GB</div>
                     <div class="stat-lbl">Storage Size</div>
                 </div>
                 <div class="stat-card">
@@ -16176,6 +16687,566 @@
     "yt_id": "",
     "size_mb": 7.7,
     "sha256": "13a4a4e32f7dfc12"
+  },
+  {
+    "id": 567,
+    "title": "Tu Aaute Hai Kareja Ma (Bagheli DJ)",
+    "artist": "Deepak Pandey Bagheli",
+    "movie": "Rewa Bagheli DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Tu Aaute Hai Kareja Ma - Deepak Pandey Bagheli.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Tu Aaute Hai Kareja Ma - Deepak Pandey Bagheli.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Tu Aaute Hai Kareja Ma - Deepak Pandey Bagheli.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.2,
+    "sha256": "32c9779fbd4ed7a3"
+  },
+  {
+    "id": 568,
+    "title": "Tahalaka Machai Ke Gai (Bagheli DJ)",
+    "artist": "Deepak Pandey Bagheli",
+    "movie": "Rewa Vindhya DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Tahalaka Machai Ke Gai - Deepak Pandey Bagheli.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Tahalaka Machai Ke Gai - Deepak Pandey Bagheli.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Tahalaka Machai Ke Gai - Deepak Pandey Bagheli.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.1,
+    "sha256": "f009d41c16cbd43b"
+  },
+  {
+    "id": 569,
+    "title": "Dilbar Jani (Bagheli DJ Hit)",
+    "artist": "Sudhir Pandey",
+    "movie": "Baghelkhandi DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Dilbar Jani - Sudhir Pandey Bagheli.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Dilbar Jani - Sudhir Pandey Bagheli.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Dilbar Jani - Sudhir Pandey Bagheli.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.9,
+    "sha256": "5e41e11756eebb1c"
+  },
+  {
+    "id": 570,
+    "title": "Dettol Daari Ke (Bagheli Thumka DJ)",
+    "artist": "Sudhir Pandey",
+    "movie": "Rewa Satna DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Friends & Bhangra",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Dettol Daari Ke - Sudhir Pandey Bagheli.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Dettol Daari Ke - Sudhir Pandey Bagheli.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Dettol Daari Ke - Sudhir Pandey Bagheli.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.5,
+    "sha256": "b775cfc4a4a7795a"
+  },
+  {
+    "id": 571,
+    "title": "Tohre Nainan Ke Jadu (Bagheli DJ)",
+    "artist": "Rewa Vindhya DJ",
+    "movie": "Bagheli Folk Fusion",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Couple Dance",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Tohre Nainan Ke Jadu - Rewa Vindhya DJ.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Tohre Nainan Ke Jadu - Rewa Vindhya DJ.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Tohre Nainan Ke Jadu - Rewa Vindhya DJ.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.9,
+    "sha256": "4501c6fae36f9518"
+  },
+  {
+    "id": 572,
+    "title": "Bagheli Banjo Band Baja Barat Mix",
+    "artist": "Vindhya Brass Band",
+    "movie": "Rewa Barat Special",
+    "year": "Trending 2024-2026",
+    "bpm": 138,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Bagheli Banjo Band Baja Barat Mix - Vindhya Brass Band.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Banjo Band Baja Barat Mix - Vindhya Brass Band.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Banjo Band Baja Barat Mix - Vindhya Brass Band.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 1.5,
+    "sha256": "302a954d210ab23e"
+  },
+  {
+    "id": 573,
+    "title": "Bagheli Fagua Hard Bass DJ Dance",
+    "artist": "DK Music Bagheli",
+    "movie": "Baghelkhandi DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 136,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Bagheli Fagua Hard Bass DJ Dance - DK Music Bagheli.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Fagua Hard Bass DJ Dance - DK Music Bagheli.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Bagheli Fagua Hard Bass DJ Dance - DK Music Bagheli.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.7,
+    "sha256": "edde6830314b3e55"
+  },
+  {
+    "id": 574,
+    "title": "Rewa Satna Shadi Thumka DJ Mix",
+    "artist": "Rewa DJ Mixers",
+    "movie": "Bagheli Shadi Dance",
+    "year": "Trending 2024-2026",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Rewa Satna Shadi Thumka DJ Mix - Rewa DJ Mixers.mp3",
+    "root_path": "All Songs/03 - Rewadi Bagheli Barat DJ/Rewa Satna Shadi Thumka DJ Mix - Rewa DJ Mixers.mp3",
+    "sub_path": "../All Songs/03 - Rewadi Bagheli Barat DJ/Rewa Satna Shadi Thumka DJ Mix - Rewa DJ Mixers.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 11.4,
+    "sha256": "7cc13c945d91019f"
+  },
+  {
+    "id": 575,
+    "title": "Momo Ke Chatni (CG DJ Mix)",
+    "artist": "Sunil Soni, Kanchan Joshi",
+    "movie": "CG Trending 2025",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Momo Ke Chatni - Sunil Soni, Kanchan Joshi.mp3",
+    "root_path": "All Songs/05 - Chhattisgarhi DJ Hits/Momo Ke Chatni - Sunil Soni, Kanchan Joshi.mp3",
+    "sub_path": "../All Songs/05 - Chhattisgarhi DJ Hits/Momo Ke Chatni - Sunil Soni, Kanchan Joshi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.4,
+    "sha256": "9bfd1a7f67568a24"
+  },
+  {
+    "id": 576,
+    "title": "Dekh Dekh Ke (CG DJ Remix)",
+    "artist": "Sunil Soni, DJ Nagesh BKS",
+    "movie": "CG Hard Bass",
+    "year": "Trending 2024-2026",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Dekh Dekh Ke - Sunil Soni DJ Remix.mp3",
+    "root_path": "All Songs/05 - Chhattisgarhi DJ Hits/Dekh Dekh Ke - Sunil Soni DJ Remix.mp3",
+    "sub_path": "../All Songs/05 - Chhattisgarhi DJ Hits/Dekh Dekh Ke - Sunil Soni DJ Remix.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 2.8,
+    "sha256": "ee6fa987d40f086e"
+  },
+  {
+    "id": 577,
+    "title": "Tor Deri Se Aana (CG DJ Dance)",
+    "artist": "Sunil Soni, Kanchan Joshi",
+    "movie": "Oh Teri CG",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Tor Deri Se Aana - Sunil Soni, Kanchan Joshi.mp3",
+    "root_path": "All Songs/05 - Chhattisgarhi DJ Hits/Tor Deri Se Aana - Sunil Soni, Kanchan Joshi.mp3",
+    "sub_path": "../All Songs/05 - Chhattisgarhi DJ Hits/Tor Deri Se Aana - Sunil Soni, Kanchan Joshi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.0,
+    "sha256": "7f70aa2d9316cb0e"
+  },
+  {
+    "id": 578,
+    "title": "Kaniha Le Beni (CG Folk DJ)",
+    "artist": "CG Folk DJ",
+    "movie": "CG Viral Dance",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Kaniha Le Beni - CG Folk DJ.mp3",
+    "root_path": "All Songs/05 - Chhattisgarhi DJ Hits/Kaniha Le Beni - CG Folk DJ.mp3",
+    "sub_path": "../All Songs/05 - Chhattisgarhi DJ Hits/Kaniha Le Beni - CG Folk DJ.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.4,
+    "sha256": "233f68767001daf3"
+  },
+  {
+    "id": 579,
+    "title": "Tola Bhawar Parana He (CG DJ)",
+    "artist": "Nitin Dubey",
+    "movie": "CG Superhit",
+    "year": "Trending 2024-2026",
+    "bpm": 126,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Tola Bhawar Parana He - Nitin Dubey.mp3",
+    "root_path": "All Songs/05 - Chhattisgarhi DJ Hits/Tola Bhawar Parana He - Nitin Dubey.mp3",
+    "sub_path": "../All Songs/05 - Chhattisgarhi DJ Hits/Tola Bhawar Parana He - Nitin Dubey.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 8.1,
+    "sha256": "6193ba06b64e005e"
+  },
+  {
+    "id": 580,
+    "title": "Afeem (Bhojpuri DJ Bass)",
+    "artist": "Khesari Lal Yadav, Shilpi Raj",
+    "movie": "Bhojpuri DJ 2025",
+    "year": "Trending 2024-2026",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Afeem - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Afeem - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Afeem - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.2,
+    "sha256": "3c6a59710cd37cb9"
+  },
+  {
+    "id": 581,
+    "title": "Kamar Me Dagi (Bhojpuri DJ)",
+    "artist": "Khesari Lal Yadav, Shilpi Raj",
+    "movie": "Bhojpuri Dance Hit",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Kamar Me Dagi - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Kamar Me Dagi - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Kamar Me Dagi - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.6,
+    "sha256": "c174e271e7ad1e0d"
+  },
+  {
+    "id": 582,
+    "title": "Aara Ke Babuaan (DJ Bass)",
+    "artist": "Pawan Singh",
+    "movie": "Bhojpuri Powerhouse",
+    "year": "Trending 2024-2026",
+    "bpm": 136,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Aara Ke Babuaan - Pawan Singh DJ.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Aara Ke Babuaan - Pawan Singh DJ.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Aara Ke Babuaan - Pawan Singh DJ.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.5,
+    "sha256": "0663ad2949206683"
+  },
+  {
+    "id": 583,
+    "title": "Beer Se Nahala Goriya (DJ)",
+    "artist": "Neelkamal Singh",
+    "movie": "Bhojpuri Party",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Beer Se Nahala Goriya - Neelkamal Singh.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Beer Se Nahala Goriya - Neelkamal Singh.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Beer Se Nahala Goriya - Neelkamal Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.5,
+    "sha256": "e4ae25d375c6b98e"
+  },
+  {
+    "id": 584,
+    "title": "Satat Naikha Raja (Bhojpuri DJ)",
+    "artist": "Khesari Lal Yadav, Shilpi Raj",
+    "movie": "Bhojpuri Arkestra",
+    "year": "Trending 2024-2026",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Satat Naikha Raja - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "root_path": "All Songs/02 - Bhojpuri DJ Taal Barat/Satat Naikha Raja - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/02 - Bhojpuri DJ Taal Barat/Satat Naikha Raja - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.1,
+    "sha256": "38b5da08d8eea04a"
+  },
+  {
+    "id": 585,
+    "title": "Winning Speech (DJ Bass)",
+    "artist": "Karan Aujla",
+    "movie": "Punjabi Trending 2025",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "day2",
+    "language": "Punjabi",
+    "filename": "Winning Speech - Karan Aujla.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Winning Speech - Karan Aujla.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Winning Speech - Karan Aujla.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.4,
+    "sha256": "e4e92c50aad7186f"
+  },
+  {
+    "id": 586,
+    "title": "Admirin You (Punjabi Party)",
+    "artist": "Karan Aujla, Ikky",
+    "movie": "Making Memories",
+    "year": "Trending 2024-2026",
+    "bpm": 124,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Friends & Bhangra",
+    "day_key": "day2",
+    "language": "Punjabi",
+    "filename": "Admirin You - Karan Aujla.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Admirin You - Karan Aujla.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Admirin You - Karan Aujla.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.8,
+    "sha256": "02a62904459396e4"
+  },
+  {
+    "id": 587,
+    "title": "Proper Patola (Bhangra DJ)",
+    "artist": "Diljit Dosanjh, Badshah",
+    "movie": "Namaste England",
+    "year": "Trending 2024-2026",
+    "bpm": 126,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Friends & Bhangra",
+    "day_key": "day2",
+    "language": "Punjabi",
+    "filename": "Proper Patola - Diljit Dosanjh, Badshah.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Proper Patola - Diljit Dosanjh, Badshah.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Proper Patola - Diljit Dosanjh, Badshah.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.7,
+    "sha256": "05a40c76997fb2fc"
+  },
+  {
+    "id": 588,
+    "title": "Hass Hass (Bhangra Mix)",
+    "artist": "Diljit Dosanjh, Sia",
+    "movie": "Global Bhangra",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "day2",
+    "language": "Punjabi",
+    "filename": "Hass Hass - Diljit Dosanjh, Sia.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/Hass Hass - Diljit Dosanjh, Sia.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/Hass Hass - Diljit Dosanjh, Sia.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.5,
+    "sha256": "493897964adc9107"
+  },
+  {
+    "id": 589,
+    "title": "For A Reason (Punjabi DJ)",
+    "artist": "Karan Aujla",
+    "movie": "Pop Culture",
+    "year": "Trending 2024-2026",
+    "bpm": 125,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "day2",
+    "language": "Punjabi",
+    "filename": "For A Reason - Karan Aujla.mp3",
+    "root_path": "All Songs/01 - DJ Band Baaja Full Taal/For A Reason - Karan Aujla.mp3",
+    "sub_path": "../All Songs/01 - DJ Band Baaja Full Taal/For A Reason - Karan Aujla.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.3,
+    "sha256": "253f7d2a22235638"
+  },
+  {
+    "id": 590,
+    "title": "DJ Wale Babu (Party Anthem)",
+    "artist": "Badshah, Aastha Gill",
+    "movie": "Badshah Classics",
+    "year": "Trending 2024-2026",
+    "bpm": 126,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "DJ Wale Babu - Badshah.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/DJ Wale Babu - Badshah.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/DJ Wale Babu - Badshah.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.6,
+    "sha256": "0174bd396b29cf5c"
+  },
+  {
+    "id": 591,
+    "title": "Jugnu (DJ Dance)",
+    "artist": "Badshah, Nikhita Gandhi",
+    "movie": "Retro Pop DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 122,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Jugnu - Badshah, Nikhita Gandhi.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Jugnu - Badshah, Nikhita Gandhi.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Jugnu - Badshah, Nikhita Gandhi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.4,
+    "sha256": "82dc58ae1d502efa"
+  },
+  {
+    "id": 592,
+    "title": "Paani Paani (Party Mix)",
+    "artist": "Badshah, Aastha Gill",
+    "movie": "Bollywood DJ",
+    "year": "Trending 2024-2026",
+    "bpm": 124,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Paani Paani - Badshah, Aastha Gill.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Paani Paani - Badshah, Aastha Gill.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Paani Paani - Badshah, Aastha Gill.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.4,
+    "sha256": "3ba28a504b5eb765"
+  },
+  {
+    "id": 593,
+    "title": "Cheque (Hard Bass DJ)",
+    "artist": "Shubh",
+    "movie": "Still Rollin",
+    "year": "Trending 2024-2026",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Club Anthems",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Cheque - Shubh.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Cheque - Shubh.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Cheque - Shubh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.3,
+    "sha256": "13f2d1caf637de8d"
+  },
+  {
+    "id": 594,
+    "title": "Still Rollin (Bass DJ)",
+    "artist": "Shubh",
+    "movie": "Still Rollin",
+    "year": "Trending 2024-2026",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Still Rollin - Shubh.mp3",
+    "root_path": "All Songs/04 - Trending Bollywood DJ Taal/Still Rollin - Shubh.mp3",
+    "sub_path": "../All Songs/04 - Trending Bollywood DJ Taal/Still Rollin - Shubh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.9,
+    "sha256": "646172263fe03cc5"
   }
 ];
 
@@ -16183,7 +17254,7 @@
         // 2. CONSTANTS & GROOM-SIDE WEDDING STRUCTURE
         // ==============================================
         const DAYS = [
-            { key: 'all', name: '✨ All 566 Songs' },
+            { key: 'all', name: '✨ All 594 Songs' },
             { key: 'day1', name: '10 Dec: Mayan, Tel & Haldi' },
             { key: 'day2', name: '11 Dec: Mehndi & Sangeet' },
             { key: 'day3', name: '12 Dec: Baraat & Wedding' },
@@ -16216,7 +17287,8 @@
             { id: 'Hindi & Bollywood', name: 'Hindi & Bollywood', icon: '🎬' },
             { id: 'Punjabi', name: 'Punjabi Bhangra', icon: '🪘' },
             { id: 'Bhojpuri', name: 'Bhojpuri Hits', icon: '🎉' },
-            { id: 'Bagheli', name: 'Bagheli Rewa Folk', icon: '🌾' }
+            { id: 'Bagheli', name: 'Bagheli Rewa Folk', icon: '🌾' },
+            { id: 'Chhattisgarhi', name: 'Chhattisgarhi DJ', icon: '🔥' }
         ];
 
         // Fast Dictionary for Popular Live Stream Searches (Instant Zero-Lag Streaming)
