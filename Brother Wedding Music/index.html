@@ -18,6 +18,7 @@
 
 
 
+
         :root {
             --bg-body: #07090e;
             --bg-surface: #0c101a;
@@ -5178,6 +5179,516 @@
             letter-spacing: 0.5px;
         }
 
+
+
+        /* =================================================== */
+        /* 👑 GROOM-SIDE PRO MOBILE DJ & SONG MANAGEMENT STYLES */
+        /* =================================================== */
+
+        /* Views */
+        .dj-deck-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 680px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dj-deck-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .manager-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .manager-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .favs-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .favs-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* Top Bar in Deck */
+        .deck-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .conn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            color: #10b981;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .conn-badge.reconnecting {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+        }
+        .conn-badge.direct {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #06b6d4;
+        }
+        .conn-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .playback-mode-toggle {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 2px;
+            gap: 2px;
+        }
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn.active {
+            background: var(--gold-gradient);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        .btn-emergency-stop {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border: 1px solid #f87171;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s ease;
+        }
+        .btn-emergency-stop:active {
+            transform: scale(0.95);
+        }
+
+        /* Hero DJ Deck Card */
+        .deck-hero-card {
+            background: linear-gradient(145deg, #13192c 0%, #090c16 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.75), 0 0 25px rgba(245, 158, 11, 0.15);
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .deck-vinyl-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .deck-vinyl {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #252a38 0%, #11141e 55%, #05070c 100%);
+            border: 3px solid rgba(245, 158, 11, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 25px rgba(245, 158, 11, 0.25);
+            transition: transform 0.2s ease;
+        }
+        .deck-vinyl.spinning {
+            animation: spin 3s linear infinite;
+        }
+        .deck-vinyl-center {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        .deck-song-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .deck-song-artist {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .deck-badges-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Scrubber */
+        .deck-scrubber {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .deck-time {
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 40px;
+        }
+        .deck-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            outline: none;
+            cursor: pointer;
+        }
+        .deck-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            cursor: pointer;
+        }
+
+        /* Big Thumb DJ Transports */
+        .deck-transports {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .deck-btn-play {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: #07090e;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 28px var(--gold-glow);
+            transition: transform 0.15s ease;
+        }
+        .deck-btn-play:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-ctrl {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-btn-ctrl:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-jump {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .deck-btn-jump:active {
+            transform: scale(0.95);
+        }
+
+        /* Volume Box */
+        .deck-volume-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 23, 38, 0.75);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-mute-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* DJ Module */
+        .deck-module {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-module-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .deck-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .deck-pill {
+            padding: 9px 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        /* Groom Jump Grid */
+        .groom-jump-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .groom-jump-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .groom-jump-btn:hover, .groom-jump-btn:active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-light);
+        }
+
+        /* Song Manager View */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+        .stat-lbl {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .upload-card {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px dashed var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .duplicate-banner {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #fff;
+            text-align: left;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .form-input {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 12px;
+            outline: none;
+        }
+        .form-label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .manager-song-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .manager-song-item.hidden-song {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        /* Favs & Recents View */
+        .favs-nav-pills {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .fav-pill {
+            flex: 1;
+            padding: 9px;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fav-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+        }
+
+        /* Brand Tag */
+        .groom-brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
 </style>
 </head>
 <body>
@@ -5269,7 +5780,7 @@
             <div class="search-actions-bar">
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="main-search-input" placeholder="Search 627+ tracks by title, singer, movie, ceremony..." autocomplete="off">
+                    <input type="text" id="main-search-input" placeholder="Search 654+ tracks by title, singer, movie, ceremony..." autocomplete="off">
                     <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" style="display:none;">✕</button>
                 </div>
 
@@ -5283,7 +5794,7 @@
             <div class="stage-header-stats">
                 <div>
                     <h2 class="stage-title" id="stage-title">All Wedding Tracks</h2>
-                    <p class="stage-subtitle" id="stage-meta">627 Songs • Instant High-Res Play</p>
+                    <p class="stage-subtitle" id="stage-meta">654 Songs • Instant High-Res Play</p>
                 </div>
             </div>
 
@@ -5458,15 +5969,15 @@
             <!-- Library Stats Row -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-total-songs">627</div>
+                    <div class="stat-val" id="stat-total-songs">654</div>
                     <div class="stat-lbl">Total Songs</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-groom-songs">503</div>
+                    <div class="stat-val" id="stat-groom-songs">530</div>
                     <div class="stat-lbl">Groom Focus</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-storage-size">~5.8 GB</div>
+                    <div class="stat-val" id="stat-storage-size">~6.0 GB</div>
                     <div class="stat-lbl">Storage Size</div>
                 </div>
                 <div class="stat-card">
@@ -18418,6 +18929,546 @@
     "yt_id": "",
     "size_mb": 5.8,
     "sha256": "c2364edb8cf32687"
+  },
+  {
+    "id": 628,
+    "title": "Chaudhvin Ka Chand Ho",
+    "artist": "Mohammed Rafi",
+    "movie": "Chaudhvin Ka Chand",
+    "year": "1960",
+    "bpm": 85,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Chaudhvin Ka Chand Ho - Mohammed Rafi.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Chaudhvin Ka Chand Ho - Mohammed Rafi.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Chaudhvin Ka Chand Ho - Mohammed Rafi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.8,
+    "sha256": "81455205b6b7d8dd"
+  },
+  {
+    "id": 629,
+    "title": "Mere Sapno Ki Rani",
+    "artist": "Kishore Kumar",
+    "movie": "Aradhana",
+    "year": "1969",
+    "bpm": 115,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Mere Sapno Ki Rani - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Mere Sapno Ki Rani - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Mere Sapno Ki Rani - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.2,
+    "sha256": "2f1b19b4d1826c70"
+  },
+  {
+    "id": 630,
+    "title": "Roop Tera Mastana",
+    "artist": "Kishore Kumar",
+    "movie": "Aradhana",
+    "year": "1969",
+    "bpm": 100,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Roop Tera Mastana - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Roop Tera Mastana - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Roop Tera Mastana - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.1,
+    "sha256": "b76dd8c1d68b267e"
+  },
+  {
+    "id": 631,
+    "title": "Kabhie Kabhie Mere Dil Mein",
+    "artist": "Mukesh, Lata Mangeshkar",
+    "movie": "Kabhi Kabhie",
+    "year": "1976",
+    "bpm": 80,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Kabhie Kabhie Mere Dil Mein - Mukesh, Lata Mangeshkar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Kabhie Kabhie Mere Dil Mein - Mukesh, Lata Mangeshkar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Kabhie Kabhie Mere Dil Mein - Mukesh, Lata Mangeshkar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.9,
+    "sha256": "81fac774b172ddb5"
+  },
+  {
+    "id": 632,
+    "title": "Lag Ja Gale",
+    "artist": "Lata Mangeshkar",
+    "movie": "Woh Kaun Thi",
+    "year": "1964",
+    "bpm": 78,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Lag Ja Gale - Lata Mangeshkar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Lag Ja Gale - Lata Mangeshkar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Lag Ja Gale - Lata Mangeshkar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.4,
+    "sha256": "1b717536d8465dc2"
+  },
+  {
+    "id": 633,
+    "title": "Likhe Jo Khat Tujhe",
+    "artist": "Mohammed Rafi",
+    "movie": "Kanyadaan",
+    "year": "1968",
+    "bpm": 105,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Likhe Jo Khat Tujhe - Mohammed Rafi.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Likhe Jo Khat Tujhe - Mohammed Rafi.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Likhe Jo Khat Tujhe - Mohammed Rafi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.8,
+    "sha256": "1e4cdd2ed35669cc"
+  },
+  {
+    "id": 634,
+    "title": "O Mere Dil Ke Chain",
+    "artist": "Kishore Kumar",
+    "movie": "Mere Jeevan Saathi",
+    "year": "1972",
+    "bpm": 98,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "O Mere Dil Ke Chain - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/O Mere Dil Ke Chain - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/O Mere Dil Ke Chain - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.3,
+    "sha256": "f0af4dc19276f75d"
+  },
+  {
+    "id": 635,
+    "title": "Ek Pyar Ka Nagma Hai",
+    "artist": "Lata Mangeshkar, Mukesh",
+    "movie": "Shor",
+    "year": "1972",
+    "bpm": 82,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Ek Pyar Ka Nagma Hai - Lata Mangeshkar, Mukesh.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Ek Pyar Ka Nagma Hai - Lata Mangeshkar, Mukesh.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Ek Pyar Ka Nagma Hai - Lata Mangeshkar, Mukesh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.8,
+    "sha256": "87cef843e4a50578"
+  },
+  {
+    "id": 636,
+    "title": "Yeh Sham Mastani",
+    "artist": "Kishore Kumar",
+    "movie": "Kati Patang",
+    "year": "1971",
+    "bpm": 95,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Evergreen Classics",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Yeh Sham Mastani - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Yeh Sham Mastani - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/01 - Old Bollywood & Legends Classics/Yeh Sham Mastani - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.3,
+    "sha256": "bd317ec8e3063508"
+  },
+  {
+    "id": 637,
+    "title": "Tujhe Dekha To",
+    "artist": "Kumar Sanu, Lata Mangeshkar",
+    "movie": "DDLJ",
+    "year": "1995",
+    "bpm": 92,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Couple Dance",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Tujhe Dekha To - Kumar Sanu, Lata Mangeshkar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Tujhe Dekha To - Kumar Sanu, Lata Mangeshkar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Tujhe Dekha To - Kumar Sanu, Lata Mangeshkar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.7,
+    "sha256": "69dbafc74dd7c6af"
+  },
+  {
+    "id": 638,
+    "title": "Ek Ladki Ko Dekha",
+    "artist": "Kumar Sanu",
+    "movie": "1942 A Love Story",
+    "year": "1994",
+    "bpm": 90,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Couple Dance",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Ek Ladki Ko Dekha - Kumar Sanu.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Ek Ladki Ko Dekha - Kumar Sanu.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Ek Ladki Ko Dekha - Kumar Sanu.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.9,
+    "sha256": "78bb51e1c2efb578"
+  },
+  {
+    "id": 639,
+    "title": "Chura Liya Hai Tumne Jo Dil Ko",
+    "artist": "Asha Bhosle, Mohammed Rafi",
+    "movie": "Yaadon Ki Baaraat",
+    "year": "1973",
+    "bpm": 96,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Couple Dance",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Chura Liya Hai Tumne Jo Dil Ko - Asha Bhosle, Mohammed Rafi.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Chura Liya Hai Tumne Jo Dil Ko - Asha Bhosle, Mohammed Rafi.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Chura Liya Hai Tumne Jo Dil Ko - Asha Bhosle, Mohammed Rafi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.8,
+    "sha256": "5188b1d2cd5c22bb"
+  },
+  {
+    "id": 640,
+    "title": "Baharon Phool Barsao",
+    "artist": "Mohammed Rafi",
+    "movie": "Suraj",
+    "year": "1966",
+    "bpm": 88,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Varmala & Jaimala",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Baharon Phool Barsao - Mohammed Rafi.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Baharon Phool Barsao - Mohammed Rafi.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Baharon Phool Barsao - Mohammed Rafi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.5,
+    "sha256": "d7f08220d2730621"
+  },
+  {
+    "id": 641,
+    "title": "Pal Pal Dil Ke Paas",
+    "artist": "Kishore Kumar",
+    "movie": "Blackmail",
+    "year": "1973",
+    "bpm": 90,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Couple Dance",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Pal Pal Dil Ke Paas - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Pal Pal Dil Ke Paas - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/02 - Romantic Evergreen Hindi/Pal Pal Dil Ke Paas - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.4,
+    "sha256": "f51761a5b339c30c"
+  },
+  {
+    "id": 642,
+    "title": "Mubarak Ho Tumko Ye Shaadi",
+    "artist": "Udit Narayan",
+    "movie": "Haan Maine Bhi Pyaar Kiya",
+    "year": "2002",
+    "bpm": 112,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Family Celebration",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Mubarak Ho Tumko Ye Shaadi - Udit Narayan.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/03 - Traditional Haldi Mehndi & Family/Mubarak Ho Tumko Ye Shaadi - Udit Narayan.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/03 - Traditional Haldi Mehndi & Family/Mubarak Ho Tumko Ye Shaadi - Udit Narayan.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.7,
+    "sha256": "5a6d29fcfb9fb29a"
+  },
+  {
+    "id": 643,
+    "title": "Yeh Dosti Hum Nahin Todenge",
+    "artist": "Kishore Kumar, Manna Dey",
+    "movie": "Sholay",
+    "year": "1975",
+    "bpm": 110,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Friends Dance",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Yeh Dosti Hum Nahin Todenge - Kishore Kumar, Manna Dey.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/03 - Traditional Haldi Mehndi & Family/Yeh Dosti Hum Nahin Todenge - Kishore Kumar, Manna Dey.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/03 - Traditional Haldi Mehndi & Family/Yeh Dosti Hum Nahin Todenge - Kishore Kumar, Manna Dey.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 8.6,
+    "sha256": "6af1d308562cbc35"
+  },
+  {
+    "id": 644,
+    "title": "Chaiyya Chaiyya",
+    "artist": "Sukhwinder Singh, Sapna Awasthi",
+    "movie": "Dil Se",
+    "year": "1998",
+    "bpm": 126,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Baraat & Groom Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Chaiyya Chaiyya - Sukhwinder Singh.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Chaiyya Chaiyya - Sukhwinder Singh.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Chaiyya Chaiyya - Sukhwinder Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.3,
+    "sha256": "7c3cc78e18a4c704"
+  },
+  {
+    "id": 645,
+    "title": "Om Shanti Om",
+    "artist": "Kishore Kumar",
+    "movie": "Karz",
+    "year": "1980",
+    "bpm": 128,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "DJ Party Hits",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Om Shanti Om - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Om Shanti Om - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Om Shanti Om - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.9,
+    "sha256": "a00d2b22e619da0f"
+  },
+  {
+    "id": 646,
+    "title": "Jumma Chumma De De",
+    "artist": "Sudesh Bhosle, Kavita Krishnamurthy",
+    "movie": "Hum",
+    "year": "1991",
+    "bpm": 130,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Baraat & Groom Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Jumma Chumma De De - Sudesh Bhosle.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Jumma Chumma De De - Sudesh Bhosle.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Jumma Chumma De De - Sudesh Bhosle.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 11.6,
+    "sha256": "1575d526d2470a66"
+  },
+  {
+    "id": 647,
+    "title": "Aaja Nachle",
+    "artist": "Sunidhi Chauhan",
+    "movie": "Aaja Nachle",
+    "year": "2007",
+    "bpm": 128,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Ladies Sangeet",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Aaja Nachle - Sunidhi Chauhan.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Aaja Nachle - Sunidhi Chauhan.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Aaja Nachle - Sunidhi Chauhan.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 2.7,
+    "sha256": "55d1926f49c523de"
+  },
+  {
+    "id": 648,
+    "title": "Dola Re Dola",
+    "artist": "Kavita Krishnamurthy, Shreya Ghoshal",
+    "movie": "Devdas",
+    "year": "2002",
+    "bpm": 130,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Ladies Sangeet",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Dola Re Dola - Shreya Ghoshal.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Dola Re Dola - Shreya Ghoshal.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Dola Re Dola - Shreya Ghoshal.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.1,
+    "sha256": "0fbad29911a39f6b"
+  },
+  {
+    "id": 649,
+    "title": "Zoobi Doobi",
+    "artist": "Sonu Nigam, Shreya Ghoshal",
+    "movie": "3 Idiots",
+    "year": "2009",
+    "bpm": 120,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Family Dance",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Zoobi Doobi - Sonu Nigam, Shreya Ghoshal.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Zoobi Doobi - Sonu Nigam, Shreya Ghoshal.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Zoobi Doobi - Sonu Nigam, Shreya Ghoshal.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.8,
+    "sha256": "050e15a644f5585f"
+  },
+  {
+    "id": 650,
+    "title": "Khaike Paan Banaras Wala",
+    "artist": "Kishore Kumar",
+    "movie": "Don",
+    "year": "1978",
+    "bpm": 124,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Baraat & Groom Entry",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Khaike Paan Banaras Wala - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Khaike Paan Banaras Wala - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Khaike Paan Banaras Wala - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.7,
+    "sha256": "6db7368e75993fcf"
+  },
+  {
+    "id": 651,
+    "title": "Aap Jaisa Koi",
+    "artist": "Nazia Hassan",
+    "movie": "Qurbani",
+    "year": "1980",
+    "bpm": 125,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "DJ Party Hits",
+    "day_key": "day2",
+    "language": "Hindi & Bollywood",
+    "filename": "Aap Jaisa Koi - Nazia Hassan.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Aap Jaisa Koi - Nazia Hassan.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/04 - Sangeet Baraat & Evergreen Dance/Aap Jaisa Koi - Nazia Hassan.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.7,
+    "sha256": "89d3f56921460b0a"
+  },
+  {
+    "id": 652,
+    "title": "Chalte Chalte Mere Ye Geet",
+    "artist": "Kishore Kumar",
+    "movie": "Chalte Chalte",
+    "year": "1976",
+    "bpm": 80,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Vidaai",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Chalte Chalte Mere Ye Geet - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/05 - Emotional Wedding & Vidaai/Chalte Chalte Mere Ye Geet - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/05 - Emotional Wedding & Vidaai/Chalte Chalte Mere Ye Geet - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.0,
+    "sha256": "6be57021e176a19b"
+  },
+  {
+    "id": 653,
+    "title": "Ruk Ja O Dil Deewane",
+    "artist": "Udit Narayan",
+    "movie": "DDLJ",
+    "year": "1995",
+    "bpm": 115,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Grand Reception",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Ruk Ja O Dil Deewane - Udit Narayan.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/05 - Emotional Wedding & Vidaai/Ruk Ja O Dil Deewane - Udit Narayan.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/05 - Emotional Wedding & Vidaai/Ruk Ja O Dil Deewane - Udit Narayan.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.5,
+    "sha256": "5e30d05af1d2ad4f"
+  },
+  {
+    "id": 654,
+    "title": "Tera Mujhse Hai Pehle Ka Nata Koi",
+    "artist": "Kishore Kumar, Sushma Shrestha",
+    "movie": "Aa Gale Lag Jaa",
+    "year": "1973",
+    "bpm": 88,
+    "duration": "4:15",
+    "intro_skip": 0,
+    "function": "Vidaai",
+    "day_key": "day3",
+    "language": "Hindi & Bollywood",
+    "filename": "Tera Mujhse Hai Pehle Ka Nata Koi - Kishore Kumar.mp3",
+    "root_path": "All Songs/Hindi Sadabahar Evergreen/05 - Emotional Wedding & Vidaai/Tera Mujhse Hai Pehle Ka Nata Koi - Kishore Kumar.mp3",
+    "sub_path": "../All Songs/Hindi Sadabahar Evergreen/05 - Emotional Wedding & Vidaai/Tera Mujhse Hai Pehle Ka Nata Koi - Kishore Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.8,
+    "sha256": "caf4269b5568ffea"
   }
 ];
 
@@ -18425,7 +19476,7 @@
         // 2. CONSTANTS & GROOM-SIDE WEDDING STRUCTURE
         // ==============================================
         const DAYS = [
-            { key: 'all', name: '✨ All 627 Songs' },
+            { key: 'all', name: '✨ All 654 Songs' },
             { key: 'day1', name: '10 Dec: Mayan, Tel & Haldi' },
             { key: 'day2', name: '11 Dec: Mehndi & Sangeet' },
             { key: 'day3', name: '12 Dec: Baraat & Wedding' },
