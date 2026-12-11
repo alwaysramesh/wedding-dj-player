@@ -1,5 +1,5 @@
 // Service Worker for Ramesh Wedding DJ Pro Console (Network-First Strategy)
-const CACHE_NAME = 'wedding-dj-cache-v17';
+const CACHE_NAME = 'wedding-dj-cache-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

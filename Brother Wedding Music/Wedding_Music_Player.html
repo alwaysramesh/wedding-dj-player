@@ -17,6 +17,7 @@
 
 
 
+
         :root {
             --bg-body: #07090e;
             --bg-surface: #0c101a;
@@ -4667,6 +4668,516 @@
             letter-spacing: 0.5px;
         }
 
+
+
+        /* =================================================== */
+        /* 👑 GROOM-SIDE PRO MOBILE DJ & SONG MANAGEMENT STYLES */
+        /* =================================================== */
+
+        /* Views */
+        .dj-deck-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 680px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dj-deck-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .manager-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .manager-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .favs-view {
+            display: none;
+            flex-direction: column;
+            padding: 14px 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: calc(var(--safe-bottom) + 94px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .favs-view.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* Top Bar in Deck */
+        .deck-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .conn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            color: #10b981;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .conn-badge.reconnecting {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+        }
+        .conn-badge.direct {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #06b6d4;
+        }
+        .conn-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .playback-mode-toggle {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 2px;
+            gap: 2px;
+        }
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn.active {
+            background: var(--gold-gradient);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        .btn-emergency-stop {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border: 1px solid #f87171;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s ease;
+        }
+        .btn-emergency-stop:active {
+            transform: scale(0.95);
+        }
+
+        /* Hero DJ Deck Card */
+        .deck-hero-card {
+            background: linear-gradient(145deg, #13192c 0%, #090c16 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.75), 0 0 25px rgba(245, 158, 11, 0.15);
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .deck-vinyl-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .deck-vinyl {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #252a38 0%, #11141e 55%, #05070c 100%);
+            border: 3px solid rgba(245, 158, 11, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 25px rgba(245, 158, 11, 0.25);
+            transition: transform 0.2s ease;
+        }
+        .deck-vinyl.spinning {
+            animation: spin 3s linear infinite;
+        }
+        .deck-vinyl-center {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        .deck-song-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .deck-song-artist {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .deck-badges-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Scrubber */
+        .deck-scrubber {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .deck-time {
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 40px;
+        }
+        .deck-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            outline: none;
+            cursor: pointer;
+        }
+        .deck-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            cursor: pointer;
+        }
+
+        /* Big Thumb DJ Transports */
+        .deck-transports {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .deck-btn-play {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: #07090e;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 28px var(--gold-glow);
+            transition: transform 0.15s ease;
+        }
+        .deck-btn-play:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-ctrl {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-btn-ctrl:active {
+            transform: scale(0.92);
+        }
+        .deck-btn-jump {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .deck-btn-jump:active {
+            transform: scale(0.95);
+        }
+
+        /* Volume Box */
+        .deck-volume-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 23, 38, 0.75);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-mute-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* DJ Module */
+        .deck-module {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .deck-module-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .deck-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .deck-pill {
+            padding: 9px 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .deck-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+            font-weight: 800;
+        }
+
+        /* Groom Jump Grid */
+        .groom-jump-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .groom-jump-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .groom-jump-btn:hover, .groom-jump-btn:active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-light);
+        }
+
+        /* Song Manager View */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+        .stat-lbl {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .upload-card {
+            background: rgba(18, 23, 38, 0.7);
+            border: 1px dashed var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .duplicate-banner {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #fff;
+            text-align: left;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .form-input {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 12px;
+            outline: none;
+        }
+        .form-label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .manager-song-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .manager-song-item.hidden-song {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        /* Favs & Recents View */
+        .favs-nav-pills {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .fav-pill {
+            flex: 1;
+            padding: 9px;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fav-pill.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold);
+            color: #07090e;
+        }
+
+        /* Brand Tag */
+        .groom-brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
 </style>
 </head>
 <body>
@@ -4758,7 +5269,7 @@
             <div class="search-actions-bar">
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="main-search-input" placeholder="Search 594+ tracks by title, singer, movie, ceremony..." autocomplete="off">
+                    <input type="text" id="main-search-input" placeholder="Search 627+ tracks by title, singer, movie, ceremony..." autocomplete="off">
                     <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" style="display:none;">✕</button>
                 </div>
 
@@ -4772,7 +5283,7 @@
             <div class="stage-header-stats">
                 <div>
                     <h2 class="stage-title" id="stage-title">All Wedding Tracks</h2>
-                    <p class="stage-subtitle" id="stage-meta">594 Songs • Instant High-Res Play</p>
+                    <p class="stage-subtitle" id="stage-meta">627 Songs • Instant High-Res Play</p>
                 </div>
             </div>
 
@@ -4947,15 +5458,15 @@
             <!-- Library Stats Row -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-total-songs">594</div>
+                    <div class="stat-val" id="stat-total-songs">627</div>
                     <div class="stat-lbl">Total Songs</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-groom-songs">470</div>
+                    <div class="stat-val" id="stat-groom-songs">503</div>
                     <div class="stat-lbl">Groom Focus</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-val" id="stat-storage-size">~5.6 GB</div>
+                    <div class="stat-val" id="stat-storage-size">~5.8 GB</div>
                     <div class="stat-lbl">Storage Size</div>
                 </div>
                 <div class="stat-card">
@@ -17247,6 +17758,666 @@
     "yt_id": "",
     "size_mb": 3.9,
     "sha256": "646172263fe03cc5"
+  },
+  {
+    "id": 595,
+    "title": "Aego Baat Batai",
+    "artist": "Khesari Lal Yadav, Shilpi Raj",
+    "movie": "Bhojpuri Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Aego Baat Batai - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Aego Baat Batai - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Aego Baat Batai - Khesari Lal Yadav, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.0,
+    "sha256": "08eacdb5d6cc8a57"
+  },
+  {
+    "id": 596,
+    "title": "Sadiya Ke Pin",
+    "artist": "Pawan Singh, Shilpi Raj",
+    "movie": "Bhojpuri Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Sadiya Ke Pin - Pawan Singh, Shilpi Raj.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Sadiya Ke Pin - Pawan Singh, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Sadiya Ke Pin - Pawan Singh, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.9,
+    "sha256": "5dc88fad19b88268"
+  },
+  {
+    "id": 597,
+    "title": "Nach Nagin Jaisan",
+    "artist": "Raushan Rohi, Khushi Kakkar",
+    "movie": "Bhojpuri DJ Remix",
+    "year": "Full Masti DJ",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Nach Nagin Jaisan - Raushan Rohi, Khushi Kakkar.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri DJ Remixes/Nach Nagin Jaisan - Raushan Rohi, Khushi Kakkar.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri DJ Remixes/Nach Nagin Jaisan - Raushan Rohi, Khushi Kakkar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.8,
+    "sha256": "7b378910aca984ea"
+  },
+  {
+    "id": 598,
+    "title": "Kamar Dabaadi",
+    "artist": "Pawan Singh, Shilpi Raj",
+    "movie": "Bhojpuri Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Kamar Dabaadi - Pawan Singh, Shilpi Raj.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Kamar Dabaadi - Pawan Singh, Shilpi Raj.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Kamar Dabaadi - Pawan Singh, Shilpi Raj.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.5,
+    "sha256": "d5be7c5c69ec88c4"
+  },
+  {
+    "id": 599,
+    "title": "Odhania Kamal Kare",
+    "artist": "Pawan Singh",
+    "movie": "Bhojpuri DJ Remixes",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Odhania Kamal Kare - Pawan Singh.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri DJ Remixes/Odhania Kamal Kare - Pawan Singh.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri DJ Remixes/Odhania Kamal Kare - Pawan Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.8,
+    "sha256": "1e7ea36ae1fce6f5"
+  },
+  {
+    "id": 600,
+    "title": "Dilwa Le Ja Rumal Me",
+    "artist": "Pankaj PDM, Pawan Singh",
+    "movie": "Bhojpuri DJ Remixes",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Dilwa Le Ja Rumal Me - Pawan Singh.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri DJ Remixes/Dilwa Le Ja Rumal Me - Pawan Singh.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri DJ Remixes/Dilwa Le Ja Rumal Me - Pawan Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.9,
+    "sha256": "d8937c114a763f86"
+  },
+  {
+    "id": 601,
+    "title": "Nachaniya Karan",
+    "artist": "Khesari Lal Yadav",
+    "movie": "Bhojpuri Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Nachaniya Karan - Khesari Lal Yadav.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Nachaniya Karan - Khesari Lal Yadav.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Nachaniya Karan - Khesari Lal Yadav.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.1,
+    "sha256": "70f2bffa3a983cd6"
+  },
+  {
+    "id": 602,
+    "title": "Chumma Le La Raja Ji",
+    "artist": "Akshara Singh",
+    "movie": "Bhojpuri Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bhojpuri",
+    "language": "Bhojpuri",
+    "filename": "Chumma Le La Raja Ji - Akshara Singh.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Chumma Le La Raja Ji - Akshara Singh.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bhojpuri Double Meaning & Naughty Hits/Chumma Le La Raja Ji - Akshara Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.0,
+    "sha256": "96b3b0101624fe0c"
+  },
+  {
+    "id": 603,
+    "title": "Mohni",
+    "artist": "Monika Verma, Toshant Kumar",
+    "movie": "CG Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Mohni - Monika Verma, Toshant Kumar.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Mohni - Monika Verma, Toshant Kumar.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Mohni - Monika Verma, Toshant Kumar.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.5,
+    "sha256": "aaa3ba739f7cc1f7"
+  },
+  {
+    "id": 604,
+    "title": "Tikli",
+    "artist": "Acharya Sahu, Kanchan Joshi",
+    "movie": "CG Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Tikli - Acharya Sahu, Kanchan Joshi.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Tikli - Acharya Sahu, Kanchan Joshi.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Tikli - Acharya Sahu, Kanchan Joshi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.0,
+    "sha256": "7c4a8de7ea6d2dd7"
+  },
+  {
+    "id": 605,
+    "title": "Jhumka Kangna",
+    "artist": "Toshant Kumar, Monika Verma",
+    "movie": "CG Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Jhumka Kangna - Toshant Kumar, Monika Verma.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Jhumka Kangna - Toshant Kumar, Monika Verma.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Jhumka Kangna - Toshant Kumar, Monika Verma.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.7,
+    "sha256": "ebf5cf8c109c34bc"
+  },
+  {
+    "id": 606,
+    "title": "Didi Go Didi",
+    "artist": "CG DJ Hits",
+    "movie": "CG Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Didi Go Didi - CG DJ Hits.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Didi Go Didi - CG DJ Hits.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/Didi Go Didi - CG DJ Hits.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 8.7,
+    "sha256": "04c4785dc5c11248"
+  },
+  {
+    "id": 607,
+    "title": "A Pan Wala",
+    "artist": "CG DJ Hits",
+    "movie": "CG Full Masti",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "A Pan Wala - CG DJ Hits.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/A Pan Wala - CG DJ Hits.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Chhattisgarhi Full Masti/A Pan Wala - CG DJ Hits.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.6,
+    "sha256": "0387f3f40a4a4142"
+  },
+  {
+    "id": 608,
+    "title": "Maar Daare (CG Remix)",
+    "artist": "CG DJ Remixer",
+    "movie": "CG DJ Remixes",
+    "year": "Full Masti DJ",
+    "bpm": 136,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Maar Daare - CG DJ Remix.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Maar Daare - CG DJ Remix.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Maar Daare - CG DJ Remix.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.9,
+    "sha256": "98bba675b168715e"
+  },
+  {
+    "id": 609,
+    "title": "Chal Ge Gangiya",
+    "artist": "CG DJ Remixer",
+    "movie": "CG DJ Remixes",
+    "year": "Full Masti DJ",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Chal Ge Gangiya - CG DJ Remix.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Chal Ge Gangiya - CG DJ Remix.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Chal Ge Gangiya - CG DJ Remix.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 9.5,
+    "sha256": "d1ac69b6119a5c2f"
+  },
+  {
+    "id": 610,
+    "title": "Selfi Bali Maar Daare",
+    "artist": "CG DJ Remixer",
+    "movie": "CG DJ Remixes",
+    "year": "Full Masti DJ",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Selfi Bali Maar Daare - CG DJ Remix.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Selfi Bali Maar Daare - CG DJ Remix.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Selfi Bali Maar Daare - CG DJ Remix.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 2.9,
+    "sha256": "85c1923e0c413721"
+  },
+  {
+    "id": 611,
+    "title": "Chham Chham Payel Baje",
+    "artist": "CG DJ Remixer",
+    "movie": "CG DJ Remixes",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Chhattisgarhi",
+    "filename": "Chham Chham Payel Baje - CG DJ Remix.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Chham Chham Payel Baje - CG DJ Remix.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/CG DJ Remixes/Chham Chham Payel Baje - CG DJ Remix.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 3.5,
+    "sha256": "e0c297b52a928365"
+  },
+  {
+    "id": 612,
+    "title": "Auto",
+    "artist": "Manish Patel Rewa",
+    "movie": "Bagheli Rewa Masti",
+    "year": "Full Masti DJ",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Auto - Manish Patel Rewa.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Auto - Manish Patel Rewa.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Auto - Manish Patel Rewa.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.0,
+    "sha256": "c293b559bf283ddb"
+  },
+  {
+    "id": 613,
+    "title": "Chat Phulki Wala",
+    "artist": "Manish Patel Rewa",
+    "movie": "Bagheli Rewa Masti",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Funny & Entertaining",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Chat Phulki Wala - Manish Patel Rewa.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Chat Phulki Wala - Manish Patel Rewa.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Chat Phulki Wala - Manish Patel Rewa.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.1,
+    "sha256": "952516f2275ef564"
+  },
+  {
+    "id": 614,
+    "title": "Daroo 3",
+    "artist": "Manish Patel Rewa",
+    "movie": "Bagheli Rewa Masti",
+    "year": "Full Masti DJ",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Daroo 3 - Manish Patel Rewa.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Daroo 3 - Manish Patel Rewa.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Daroo 3 - Manish Patel Rewa.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.7,
+    "sha256": "4b57b248d60ec69e"
+  },
+  {
+    "id": 615,
+    "title": "Thandi Ma Balam",
+    "artist": "Ashish Akela",
+    "movie": "Baghelkhandi Thumka",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Thandi Ma Balam - Ashish Akela.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Baghelkhandi Full Thumka/Thandi Ma Balam - Ashish Akela.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Baghelkhandi Full Thumka/Thandi Ma Balam - Ashish Akela.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.2,
+    "sha256": "e4704516b0688c33"
+  },
+  {
+    "id": 616,
+    "title": "Mosammi",
+    "artist": "Manish Patel Rewa",
+    "movie": "Bagheli Rewa Masti",
+    "year": "Full Masti DJ",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Mosammi - Manish Patel Rewa.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Mosammi - Manish Patel Rewa.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Mosammi - Manish Patel Rewa.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.8,
+    "sha256": "852e3830b56b5af5"
+  },
+  {
+    "id": 617,
+    "title": "Sajan",
+    "artist": "Ashish Akela",
+    "movie": "Baghelkhandi Thumka",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Sajan - Ashish Akela.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Baghelkhandi Full Thumka/Sajan - Ashish Akela.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Baghelkhandi Full Thumka/Sajan - Ashish Akela.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.6,
+    "sha256": "5f26834a8e43d831"
+  },
+  {
+    "id": 618,
+    "title": "Daru 2",
+    "artist": "Ashish Akela Panchu",
+    "movie": "Bagheli Rewa Masti",
+    "year": "Full Masti DJ",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Daru 2 - Ashish Akela Panchu.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Daru 2 - Ashish Akela Panchu.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Bagheli Naughty & Funny Songs/Daru 2 - Ashish Akela Panchu.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.6,
+    "sha256": "dcf752b78b96a751"
+  },
+  {
+    "id": 619,
+    "title": "Hain Rewa Ke Ham Chhora",
+    "artist": "Chandrakant Dwivedi",
+    "movie": "Baghelkhandi Thumka",
+    "year": "Full Masti DJ",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "Baraat Entry",
+    "day_key": "bagheli",
+    "language": "Bagheli",
+    "filename": "Hain Rewa Ke Ham Chhora - Chandrakant Dwivedi.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Baghelkhandi Full Thumka/Hain Rewa Ke Ham Chhora - Chandrakant Dwivedi.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Baghelkhandi Full Thumka/Hain Rewa Ke Ham Chhora - Chandrakant Dwivedi.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.4,
+    "sha256": "b96ab4338ffbb841"
+  },
+  {
+    "id": 620,
+    "title": "Munni Badnaam Hui",
+    "artist": "Mamta Sharma, Aishwarya",
+    "movie": "Dabangg",
+    "year": "Full Masti DJ",
+    "bpm": 130,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Munni Badnaam Hui - Mamta Sharma.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Munni Badnaam Hui - Mamta Sharma.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Munni Badnaam Hui - Mamta Sharma.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.7,
+    "sha256": "13e1c40d73900ec7"
+  },
+  {
+    "id": 621,
+    "title": "Sheila Ki Jawani",
+    "artist": "Sunidhi Chauhan, Vishal Dadlani",
+    "movie": "Tees Maar Khan",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Sheila Ki Jawani - Sunidhi Chauhan.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Sheila Ki Jawani - Sunidhi Chauhan.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Sheila Ki Jawani - Sunidhi Chauhan.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.4,
+    "sha256": "1722f2fce6c23d92"
+  },
+  {
+    "id": 622,
+    "title": "Fevicol Se",
+    "artist": "Mamta Sharma, Wajid",
+    "movie": "Dabangg 2",
+    "year": "Full Masti DJ",
+    "bpm": 132,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Fevicol Se - Mamta Sharma.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Fevicol Se - Mamta Sharma.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Fevicol Se - Mamta Sharma.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 6.3,
+    "sha256": "a8343a0a45278fb3"
+  },
+  {
+    "id": 623,
+    "title": "Chikni Chameli",
+    "artist": "Shreya Ghoshal",
+    "movie": "Agneepath",
+    "year": "Full Masti DJ",
+    "bpm": 134,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Chikni Chameli - Shreya Ghoshal.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Chikni Chameli - Shreya Ghoshal.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Chikni Chameli - Shreya Ghoshal.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.0,
+    "sha256": "b85a2a5593b677d5"
+  },
+  {
+    "id": 624,
+    "title": "Laila Main Laila",
+    "artist": "Pawni Pandey",
+    "movie": "Raees",
+    "year": "Full Masti DJ",
+    "bpm": 126,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Laila Main Laila - Pawni Pandey.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Laila Main Laila - Pawni Pandey.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Laila Main Laila - Pawni Pandey.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 7.3,
+    "sha256": "e43bd1755f2883db"
+  },
+  {
+    "id": 625,
+    "title": "Gandi Baat",
+    "artist": "Mika Singh, Kalpana Patowary",
+    "movie": "R... Rajkumar",
+    "year": "Full Masti DJ",
+    "bpm": 135,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Gandi Baat - Mika Singh.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Gandi Baat - Mika Singh.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Gandi Baat - Mika Singh.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.7,
+    "sha256": "24979c869db5a0d7"
+  },
+  {
+    "id": 626,
+    "title": "Choli Ke Peeche (Crew DJ)",
+    "artist": "Diljit Dosanjh, IP Singh, Alka Yagnik",
+    "movie": "Crew",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Choli Ke Peeche - Diljit Dosanjh, Alka Yagnik.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Choli Ke Peeche - Diljit Dosanjh, Alka Yagnik.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Choli Ke Peeche - Diljit Dosanjh, Alka Yagnik.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 4.0,
+    "sha256": "777730a76732a94a"
+  },
+  {
+    "id": 627,
+    "title": "Hookah Bar",
+    "artist": "Himesh Reshammiya, Vineet Singh",
+    "movie": "Khiladi 786",
+    "year": "Full Masti DJ",
+    "bpm": 128,
+    "duration": "3:45",
+    "intro_skip": 5,
+    "function": "DJ Party Hits",
+    "day_key": "dj",
+    "language": "Hindi & Bollywood",
+    "filename": "Hookah Bar - Himesh Reshammiya.mp3",
+    "root_path": "All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Hookah Bar - Himesh Reshammiya.mp3",
+    "sub_path": "../All Songs/FULL MASTI - BHOJPURI + CG + BAGHELI/Hindi Full Masti DJ/Hookah Bar - Himesh Reshammiya.mp3",
+    "audio_url": "",
+    "yt_id": "",
+    "size_mb": 5.8,
+    "sha256": "c2364edb8cf32687"
   }
 ];
 
@@ -17254,7 +18425,7 @@
         // 2. CONSTANTS & GROOM-SIDE WEDDING STRUCTURE
         // ==============================================
         const DAYS = [
-            { key: 'all', name: '✨ All 594 Songs' },
+            { key: 'all', name: '✨ All 627 Songs' },
             { key: 'day1', name: '10 Dec: Mayan, Tel & Haldi' },
             { key: 'day2', name: '11 Dec: Mehndi & Sangeet' },
             { key: 'day3', name: '12 Dec: Baraat & Wedding' },
